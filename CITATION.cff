@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "Please cite the version of this audit you used."
+title: "Subject identity in incremental DANDI organization"
+authors:
+  - family-names: Lee
+    given-names: John
+version: 1.0.0
+date-released: 2026-12-15
+repository-code: "https://github.com/leej3/dandi-subject-identity"

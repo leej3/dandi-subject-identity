@@ -1,0 +1,13 @@
+[workspace]
+name = "dandi-subject-identity"
+channels = ["conda-forge"]
+platforms = ["linux-64", "osx-arm64", "osx-64", "win-64"]
+
+[dependencies]
+python = "3.12.*"
+ijson = ">=3.3,<4"
+
+[tasks]
+verify = "python scripts/analyze.py"
+rebuild = "python scripts/prepare.py"
+test = "python -m unittest discover -s scripts"
