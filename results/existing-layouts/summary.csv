@@ -1,0 +1,10 @@
+scenario,order,policy,affected_files,bids,drafts,excluded,files,folders,grouped_files,grouped_folders,hints,missing_session,mixed,moves,nwb,path_error,rejected,required_moves,session_clashes,subject_clashes,units,unknown_id,warnings,with_affected_files,with_bids,with_excluded,with_files,with_folders,with_grouped_files,with_grouped_folders,with_hints,with_missing_session,with_mixed,with_moves,with_nwb,with_path_error,with_rejected,with_required_moves,with_session_clashes,with_subject_clashes,with_unknown_id,with_warnings,with_would_relocate,would_relocate
+all-batch,primary,pr,4520,0,637,12,240158,20422,0,0,0,49475,0,73755,240170,0,6,0,0,27,637,12,0,6,0,4,637,618,0,0,0,262,0,256,637,0,6,0,0,6,4,0,262,78264
+all-batch,primary,proposal,4520,0,637,12,240158,20422,0,0,0,49475,0,73755,240170,0,6,0,0,27,637,12,0,6,0,4,637,618,0,0,0,262,0,256,637,0,6,0,0,6,4,0,262,78264
+all-batch,primary,release,0,0,637,12,240158,20422,69,2,0,49475,0,6390,240170,0,0,0,0,2,637,12,0,0,0,4,637,618,2,2,0,262,0,42,637,0,0,0,0,2,4,0,42,6390
+observed,primary,pr,0,731,639,0,240172,20424,0,0,175305,49488,52,0,240172,4336,0,0,0,0,639,14,3639,0,7,0,639,619,0,0,357,266,6,0,639,24,0,0,0,0,6,28,0,0
+observed,primary,proposal,0,731,639,0,240172,20424,0,0,175305,49488,52,0,240172,4336,0,0,0,0,639,14,3639,0,7,0,639,619,0,0,357,266,6,0,639,24,0,0,0,0,6,28,0,0
+observed,primary,release,0,731,639,0,240172,20424,0,0,0,49488,52,0,240172,4336,0,0,0,0,639,14,0,0,7,0,639,619,0,0,0,266,6,0,639,24,0,0,0,0,6,0,0,0
+root-batch,primary,pr,3498,0,618,138,235579,20422,0,0,0,48249,0,70198,235717,0,5,0,0,19,618,1,0,5,0,5,618,618,0,0,0,258,0,237,618,0,5,0,0,5,1,0,242,73685
+root-batch,primary,proposal,3498,0,618,138,235579,20422,0,0,0,48249,0,70198,235717,0,5,0,0,19,618,1,0,5,0,5,618,618,0,0,0,258,0,237,618,0,5,0,0,5,1,0,242,73685
+root-batch,primary,release,0,0,618,138,235579,20422,69,2,0,48249,0,1811,235717,0,0,0,0,2,618,1,0,0,0,5,618,618,2,2,0,258,0,20,618,0,0,0,0,2,1,0,20,1811

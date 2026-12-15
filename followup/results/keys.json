@@ -1,0 +1,100 @@
+{
+  "command": "python -m followup.keys --manifests DIR --output FILE",
+  "dandiset": null,
+  "git": "git version 2.56.1",
+  "inputs": {
+    "data/index.json": "4482a953d2b84387e94caebd626df2a8adf52bb8f0e33893518fc912722590e0",
+    "experiments/annex/pixi.lock": "de9e2da690f45860a403c29b61b1407281e56950372a159ee811c75f036aa7ab",
+    "followup/archive/fixtures.py": "55e12ec2749ba3473489a199a01665cf04b0e870ac1bf3fec8e9ff75064370ec",
+    "followup/keys.py": "8379e22063d2709ea76d168148f4affaaeab390e2a401268dc57caa15fb65df6",
+    "lookup/acquire.py": "e9c1419e85cc33dece492344552bf3b39cf82d4a782d2b4d861513b9f9b1e36d"
+  },
+  "results": {
+    "000246": {
+      "SHA256E": 2840,
+      "commit": "7bf898ab07a517baefed08d1102aee4949f38e7e",
+      "digest_missing": 3,
+      "git_links": 2840,
+      "missing_path": 28,
+      "nwb": 2868,
+      "sampled": 1,
+      "sampled_match": 1,
+      "verified": 2837
+    },
+    "000552": {
+      "SHA256E": 115,
+      "commit": "1bfadb7a80923ae91ad0d8870f5f74051a0d134b",
+      "digest_missing": 1,
+      "git_links": 115,
+      "nwb": 115,
+      "sampled": 0,
+      "sampled_match": 0,
+      "verified": 114
+    },
+    "001092": {
+      "SHA256E": 3,
+      "commit": "cfd542950d029894b70ba4e01511c4c8aeee7bec",
+      "git_links": 3,
+      "nwb": 3,
+      "sampled": 3,
+      "sampled_match": 3,
+      "verified": 3
+    },
+    "001211": {
+      "SHA256E": 77,
+      "commit": "62d4a6c251a32961e1457f7eaff7a664f35abd9f",
+      "digest_missing": 34,
+      "git_links": 77,
+      "nwb": 77,
+      "sampled": 0,
+      "sampled_match": 0,
+      "verified": 43
+    },
+    "001250": {
+      "SHA256E": 121,
+      "commit": "64b835481a28668b52bf3781f061ec749774deaf",
+      "git_links": 121,
+      "nwb": 121,
+      "sampled": 2,
+      "sampled_match": 2,
+      "verified": 121
+    },
+    "001460": {
+      "SHA256E": 2,
+      "commit": "6077c40db005906078ff33a64782676a66a491b8",
+      "git_links": 2,
+      "nwb": 2,
+      "sampled": 2,
+      "sampled_match": 2,
+      "verified": 2
+    },
+    "001538": {
+      "SHA256E": 391,
+      "commit": "6b58213494b11118e3108cb874e4b8b910c9880a",
+      "git_links": 391,
+      "nwb": 391,
+      "sampled": 1,
+      "sampled_match": 1,
+      "verified": 391
+    },
+    "001706": {
+      "SHA256E": 2,
+      "commit": "c13a9e2defb19b9c5c467c04ed2585736735e84c",
+      "git_links": 2,
+      "nwb": 2,
+      "sampled": 2,
+      "sampled_match": 2,
+      "verified": 2
+    },
+    "002105": {
+      "SHA256E": 26,
+      "commit": "f2631ec47356260b9e59ab52e5b1010dd5af6631",
+      "digest_missing": 3,
+      "git_links": 26,
+      "nwb": 26,
+      "sampled": 0,
+      "sampled_match": 0,
+      "verified": 23
+    }
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "base": "72b3188abaeb2a2700b52585c76a557abb80e42d",
+  "command": "pixi run --locked existing-layouts",
+  "ijson": "3.6.0",
+  "implementation": {
+    "audit/common.py": "b194479fd91f8a85aa1b959139550001cf010a3cdf91649249cc0acce44a2d6e",
+    "audit/existing.py": "a16c4b9cb0a878b4012a8b3ce35621e8d32572ffc25af417b100263b71b137b1",
+    "audit/model.py": "1ed1932c5e47f62ec760bdca2ccc902e20ec559cf556904abb14d15a1ea8db19",
+    "audit/report.py": "b3e933af7de10fd399c94c4b3ca9f5d99ec4e630f0a20eaef5b60939d67da1b0",
+    "audit/run.py": "c94666f346d9c7ccad2744aa7c65c7256a39cd3f7208b2119c30a94cb963436a",
+    "audit/tally.py": "6c6373137f010f978e582add888cabd99c0901834ebbc9194c452f3cca700bf9",
+    "lookup/__init__.py": "810c1bd04eaeee6013e3e8a41a1b613f6492fa007218c496ab770225f70cf8ec",
+    "pixi.lock": "5afba123ca189f5ba80610ab5028c35115b501d875e27d8791de07c7cc8aa6b9",
+    "pixi.toml": "47355f1b74442c050c2de7343df824ae3ab3b7e66d8b6e15112e65a3902e7815"
+  },
+  "inputs": {
+    "data/layouts.jsonl.gz": "4d36da6226a18eedec0161ca21524ad1be03bf78cb5928598508f2a84ce5bb00"
+  },
+  "outputs": {
+    "README.md": "10ed4335f836511951335943738450c9eaf4cbe64fb79b8adfedd15f2bc2c268",
+    "layouts.csv": "1e8730356767ab193d12bea641e10cf8ea2f05b58aa2264092e78a6a314b9959",
+    "summary.csv": "f3727ba1b23698624bedf048729abe76c503a726c7a3ae9a1b520cc8ea440925"
+  },
+  "parameters": {
+    "cases": null,
+    "dandisets": [],
+    "scenario": null
+  },
+  "python": "3.12.16",
+  "seed": null
+}

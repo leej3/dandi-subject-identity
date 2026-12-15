@@ -1,0 +1,49 @@
+{
+  "command": "python -m followup.io_cost --cli CLI --out OUT",
+  "fixtures": {
+    "batch": "8d608507945d8080c29c199dfaa7d3036442ab433fc80a9d741ba7d03a252a56",
+    "collision": "d5b28ffff05158b4e9dbfd17e4359c477c00b5a227bd3e3f593b1de94d6ad867",
+    "dense": "eca7f3d8e8ed334decb8702d1562f32339350854fb7114219bc405a82176bc5a",
+    "from-scratch": "d7b024a7b04b14239e99df6caebec4e2150c92d128658a55b7fc800bdb4c5b61",
+    "grown": "1ea15907c0a4be90521b728dcc19c9e0dec7a500268c8dee42650aa275661f7c",
+    "in-place": "736b1922f4aea45962d62035956ba7f36253b56f995d418e4978080c3e4e87ac",
+    "initial": "b559c306eebf16c627d0e0d1aadec34fa991cd097e851b801a6355b2da1581b6",
+    "large-tree": "6b3999aa12f7b315396b0ae707829a135814dffce0668355b874aa20fc15340d",
+    "legacy": "3c0e18e415f4dc45b90b6e4f1d850738fabdb29841be9787012c3802f1b06200",
+    "second": "c45c89d37a91a6ea0d1ea54cb0e71b919f53daaeb1f0dd9b064afb4cc334c851",
+    "unseen": "06ce898ccb0e11594c116c95601d14b995f6166e2f66fecb162006c033280729"
+  },
+  "inputs": {
+    "audit/common.py": "b194479fd91f8a85aa1b959139550001cf010a3cdf91649249cc0acce44a2d6e",
+    "bench/cases.py": "79cb3bffbf74556568fafcdfdc25cba11ca8ca8a94cbdc07a8606b63a33d2695",
+    "bench/evidence.py": "c2904781dab2581e823a5d40145b5e1211ef01cdff9301a90011cd6b3d56cfce",
+    "bench/run.py": "41401051bcc384352057a3636be4348a6e4f2b9bd1fb45b2292ecbc3f00e4bdc",
+    "data/features.json.gz": "d6e2f0169ebe7f84a0172e07f687b809186e91f2223d602124a195e67700e7b8",
+    "experiments/pixi.lock": "72b91d4a151f60c17a8bd26d857e8e65181813fdb3adaa0e3a8d8cfd90fbfe38",
+    "experiments/support.py": "5b98fffe9923919db460cf0433f1eb15280b1e47c0fec1c5fcd9b4d133a9f1e5",
+    "followup/io_cost.py": "2ff2c372534357d6559b156e1dd40b527014415d0745e743e255e7f71b0bf0b1",
+    "followup/pin.py": "5f34b60363c535a2665efc2afc2132599743c245d3f11f01193d07f7c394b48d",
+    "followup/timing/worker.py": "657c1adc710c90fe0dd3bb16eefd785d73bb64516fcfb0575a55aa762a53010d",
+    "results/public-drafts.csv": "ebee91ffa0d50d14021dee72ae7f992dda961c633af0bcf912f38f9fe780300c"
+  },
+  "outputs": {
+    "reads.csv": "5995ec18b975c8479ef4d4b1116b36af831ace408a0612bd8940d3eec1dc80fc"
+  },
+  "pin": {
+    "base": "7ef60307792c08d32bf47cc1ea9f8bd4c56d1b18",
+    "diff_sha256": "fe67bafad5c36c47730f2bc1f975df72c88a70f64d98c9c541531789505559dd",
+    "runtime": {
+      "dandi/cli/cmd_organize.py": "f4622b6defbcdf61d40691bc8f6373459c5f51540c1c53de83e042e1eb5356f3",
+      "dandi/organize.py": "16082a646ad3fd6377ce092c5edc878b2470ce4f5cb75a3c5e254277a65270ad"
+    },
+    "tracked_test": {
+      "dandi/tests/test_organize.py": "752fc21448bf5dee072261f32e93bc65b1741e553f4fdfee6685a560ae26fbce"
+    },
+    "untracked": {
+      "dandi/tests/test_organize_identity.py": "bab4961fea0d1bd99b4c0144b4c7d5224c564873f5af7dc94891a917dd160d20"
+    }
+  },
+  "python": "3.12.16",
+  "seed": 1981,
+  "workflow": null
+}

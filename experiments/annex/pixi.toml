@@ -1,0 +1,15 @@
+[workspace]
+name = "subject-identity-annex-fixtures"
+channels = ["conda-forge"]
+platforms = [{ name = "osx-arm64-14", platform = "osx-arm64", macos = "14.0" }, "linux-64"]
+
+[dependencies]
+python = "3.12.*"
+git = "*"
+
+[pypi-dependencies]
+datalad = "*"
+git-annex = "*"
+
+[tasks]
+missing = "python missing.py"

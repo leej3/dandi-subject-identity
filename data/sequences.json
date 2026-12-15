@@ -1,0 +1,7 @@
+{
+  "punctuation": ["A_B", "A-B"],
+  "case": ["Mice", "mice"],
+  "literal": ["A+B", "A_B"],
+  "spacing": ["Q R", "Q,R"],
+  "distinct": ["Atlas", "Birch"]
+}

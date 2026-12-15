@@ -1,0 +1,13 @@
+policy,kind,plan,exit,reason,files,session_labels
+release,plain,separate,1,already exist,1,0
+release,plain,batch,0,ok,2,2
+release,ambiguous,separate,1,already exist,1,0
+release,ambiguous,batch,0,ok,2,2
+pr,plain,separate,1,already exist,1,0
+pr,plain,batch,0,ok,2,2
+pr,ambiguous,separate,1,subject_id,1,0
+pr,ambiguous,batch,0,ok,2,2
+proposal,plain,separate,1,already exist,1,0
+proposal,plain,batch,0,ok,2,2
+proposal,ambiguous,separate,1,subject_id,1,0
+proposal,ambiguous,batch,0,ok,2,2

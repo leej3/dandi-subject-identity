@@ -1,0 +1,23 @@
+{
+  "base": "72b3188abaeb2a2700b52585c76a557abb80e42d",
+  "command": "pixi run --locked report",
+  "ijson": "3.6.0",
+  "implementation": {
+    "audit/common.py": "b194479fd91f8a85aa1b959139550001cf010a3cdf91649249cc0acce44a2d6e",
+    "audit/report.py": "b3e933af7de10fd399c94c4b3ca9f5d99ec4e630f0a20eaef5b60939d67da1b0",
+    "pixi.lock": "5afba123ca189f5ba80610ab5028c35115b501d875e27d8791de07c7cc8aa6b9",
+    "pixi.toml": "47355f1b74442c050c2de7343df824ae3ab3b7e66d8b6e15112e65a3902e7815"
+  },
+  "inputs": {
+    "results/public-drafts.csv": "ebee91ffa0d50d14021dee72ae7f992dda961c633af0bcf912f38f9fe780300c",
+    "results/returning-subjects/counts.csv": "593e9cc75500e3c1dbdb4b0ae97ab921b8c2eacb6160304f65ff89641d6833e4",
+    "results/returning-subjects/reconciliation.csv": "ebe524b651f5f70b1305869a548f4f44b8a0476fe856b4f124c8564eef0c63b1"
+  },
+  "outputs": {
+    "membership.csv": "0f8f1ae22fbc90e7e2480da666a33601f53a2db69ede78d2af980e7aaa2c17fd",
+    "overlap.csv": "bfd31dab9ef004113c9f47a1fc66a006d6731442eb7ea6176e3d1133cfbeef2a"
+  },
+  "parameters": {},
+  "python": "3.12.16",
+  "seed": null
+}

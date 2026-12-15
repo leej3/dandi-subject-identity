@@ -1,0 +1,23 @@
+{
+  "budgets_ms": [
+    1,
+    10,
+    100,
+    500,
+    1000
+  ],
+  "command": "python bench/report.py --output <output>",
+  "environment": "Python standard library, root pixi.lock",
+  "inputs": {
+    "bench/report.py": "fea4beedb15862d3fd8c1c6f9f904f523477eb1a7a6d67320a490b04a7ca352d",
+    "lookup/sample.json": "e5804921405549d748f1a72f67ee2e337a22fdca7ca9e232398ddb16aaca1e61",
+    "pixi.lock": "5afba123ca189f5ba80610ab5028c35115b501d875e27d8791de07c7cc8aa6b9",
+    "run.json": "40928014045ea65f48445ef516c12cacd2badda22562f1fe221e9f295fe32bf4",
+    "samples.csv": "c3066dae43a6bd4c72b5dd2922fc26c7399ec6070692787c567a5d7b66e80f38"
+  },
+  "outputs": {
+    "README.md": "db2d9b0d2340d2bd3e2f5d79c21956f52c61d4cdafa23f8fef9127e6e13f5d2a",
+    "cheapest.csv": "e04d2b22745ceaad3a0eba1a4c9469303929a6f7cfa3d7fa449ebc1f8bf91f91",
+    "summary.csv": "299548e0ed958dc29a9f850b0a94cf2b4f656c91755ce51380a7d31aa160e5e7"
+  }
+}

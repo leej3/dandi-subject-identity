@@ -1,0 +1,61 @@
+{
+  "baseline": "72b3188abaeb2a2700b52585c76a557abb80e42d",
+  "date": "2026-12-15T20:46:33.990485+00:00",
+  "environment": {
+    "cpu": "Apple M4",
+    "memory_bytes": 34359738368,
+    "network": "offline, socket.connect blocked",
+    "os": "macOS-27.0.1-arm64-arm-64bit",
+    "packages": {
+      "click": "8.5.1",
+      "dandi": "0.85.0",
+      "fscacher": "0.5.0",
+      "h5py": "3.16.0",
+      "joblib": "1.6.0",
+      "pynwb": "4.2.0"
+    },
+    "python": "3.12.16",
+    "storage": {
+      "BusProtocol": "PCI-Express",
+      "FilesystemName": "Case-sensitive APFS",
+      "Internal": false,
+      "SolidState": true
+    }
+  },
+  "inputs": {
+    "bench/cases.py": "79cb3bffbf74556568fafcdfdc25cba11ca8ca8a94cbdc07a8606b63a33d2695",
+    "bench/evidence.py": "c2904781dab2581e823a5d40145b5e1211ef01cdff9301a90011cd6b3d56cfce",
+    "bench/run.py": "41401051bcc384352057a3636be4348a6e4f2b9bd1fb45b2292ecbc3f00e4bdc",
+    "data/features.json.gz": "d6e2f0169ebe7f84a0172e07f687b809186e91f2223d602124a195e67700e7b8",
+    "experiments/pixi.lock": "72b91d4a151f60c17a8bd26d857e8e65181813fdb3adaa0e3a8d8cfd90fbfe38",
+    "experiments/pixi.toml": "d6f8ff2445bf95c33f2324ebfac52bdcbd3544130e8fccb322f4544883732c1e",
+    "experiments/support.py": "5b98fffe9923919db460cf0433f1eb15280b1e47c0fec1c5fcd9b4d133a9f1e5",
+    "lookup/__init__.py": "810c1bd04eaeee6013e3e8a41a1b613f6492fa007218c496ab770225f70cf8ec",
+    "results/public-drafts.csv": "ebee91ffa0d50d14021dee72ae7f992dda961c633af0bcf912f38f9fe780300c"
+  },
+  "invocation": "pixi run --locked benchmark --cli <proposal> --workflow all --repetitions 20 --launches 3 --output <output>",
+  "outputs": {
+    "samples.csv": "c3066dae43a6bd4c72b5dd2922fc26c7399ec6070692787c567a5d7b66e80f38"
+  },
+  "proposal": [
+    "7ef60307792c08d32bf47cc1ea9f8bd4c56d1b18",
+    "071c8018ca234c4385275f326b174d84781b82ced40f23615683f38cd9372aa0",
+    "ed3d2f4d5c4b94e89e6c6fb58e9f2fab9c61dcbee1dfe3b986be2f039e77d3e5"
+  ],
+  "scenarios": [
+    "in-place",
+    "from-scratch",
+    "plain",
+    "legacy",
+    "unavailable",
+    "large-tree",
+    "dense",
+    "batch",
+    "unseen",
+    "collision",
+    "initial",
+    "second",
+    "grown"
+  ],
+  "seed": 1981
+}

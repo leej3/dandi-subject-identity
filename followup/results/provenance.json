@@ -1,0 +1,78 @@
+{
+  "base": "72b3188abaeb2a2700b52585c76a557abb80e42d",
+  "command": "pixi run --locked python -m followup.report --out followup/results",
+  "ijson": "3.6.0",
+  "implementation": {
+    "audit/common.py": "b194479fd91f8a85aa1b959139550001cf010a3cdf91649249cc0acce44a2d6e",
+    "followup/report.py": "aefe8a7be6bba0379455500c876a16aa677c086f93d954c436fbb86180cbc4c2",
+    "pixi.lock": "5afba123ca189f5ba80610ab5028c35115b501d875e27d8791de07c7cc8aa6b9",
+    "pixi.toml": "47355f1b74442c050c2de7343df824ae3ab3b7e66d8b6e15112e65a3902e7815"
+  },
+  "inputs": {
+    "followup/results/archive/README.md": "79a446d9801e411c8d6dc361f3125c911078f20c047cb192f6a2c63865023157",
+    "followup/results/archive/provenance.json": "a4d1cf452fe180dfebb20dbe179515b3c068b03bac6b0f51c7b2ef2b4c7ff556",
+    "followup/results/archive/requests.csv": "4030d5aed67dbad3c50d67ee6baea8ba942d4c5f2b23c4a568cba536245dafd8",
+    "followup/results/archive/trials.csv": "2f64d62111e6e39dbb8276f5dfea1045683dfcef0f62b1f6250ff5d633af0411",
+    "followup/results/arrivals/README.md": "d7fca01113aa0230ed8fba583bf8fcfd9c64911579d8dab8ca6461e4ec7074f0",
+    "followup/results/arrivals/arrivals.csv": "8c12a97e6004ca9685cb0ab76e647e60ed3619d3511c37849f795ca5276c1fce",
+    "followup/results/arrivals/provenance.json": "db80c3243c3598dd5a609f2d2eadcb1c93bf4c158f0f21b29bbb2c7cb62cb39c",
+    "followup/results/growth/README.md": "31eae993aa07a6f98fe9ab8492a3863eea8db8418b9cb50dac67244f56580bd4",
+    "followup/results/growth/batches.csv": "89e227fdf7040102381fbb21bc79453ac37c18fa4792bd27ae75b9832a2d3034",
+    "followup/results/growth/paired.csv": "768a62e2d2bb9d8328c3f5f4140dac36ac42f746acb65e6ae2415ef588cdf171",
+    "followup/results/growth/provenance.json": "14c4a2d76b5e62154e0bb356279a1c6ae492495963641c67b0a840ab20f1edfd",
+    "followup/results/independent.json": "94b3615119719b67e77d351ea675b90c42910b5eff7d1dd2ffcff51af70b72c9",
+    "followup/results/io/provenance.json": "8870d01b9869b09a623b99b66c5d42972062494e03e5cedf4e4bdce89bc11db1",
+    "followup/results/io/reads.csv": "5995ec18b975c8479ef4d4b1116b36af831ace408a0612bd8940d3eec1dc80fc",
+    "followup/results/keys.json": "9e00cb87659ebc567471d7b79cbac0ea708c6f3e5451c89697e629eba85daf44",
+    "followup/results/layouts.json": "898663d05e757e0778a77804170091f433cf7621c418bc7d36bcf9c22b49abec",
+    "followup/results/mixed/README.md": "3cbc93c780e714e02b12cd2c662fa2a89aad029a35dd7a71ca0b24a6dbb1439d",
+    "followup/results/mixed/provenance.json": "207075dc4a1138748b312ed964ad38b7099b0ddd7d80c17984a8202b5e960f47",
+    "followup/results/mixed/trials.csv": "d59ec77b1dab537b3f01692b3871e045d011271f9870c28ab42433a502f8f4ca",
+    "followup/results/native/decisions.csv": "8d482d31142150e6c8497dc16e7d5d04cff02d8f2ea0735bba5801ea08b9019e",
+    "followup/results/native/native.csv": "2f940e6e39202abb43be2b30f4c24c7e66ff0676fe39fec660819dd74fa9a155",
+    "followup/results/native/provenance.json": "d1277e7fff900618816d5c7cf889b670da4a4cf993805f1855c8fc0d512b3b3d",
+    "followup/results/timing/README.md": "2ca5867e3a643fcf4912e7b721ea6c279d510361e71c163b4cd96b34eebce509",
+    "followup/results/timing/provenance.json": "364b893b5ff57f9421bf8c7378848e2d72ab6fc080a634734453f52556305bc6",
+    "followup/results/timing/run.json": "41fee290c17bd645613dc5d7ae96337f1fb8a0da833db2acea43123bb43b7340",
+    "followup/results/timing/samples.csv": "7249f20a3e0149a02f43f7c54084f7dc34637e202c134cc802bbe8e1a155a775",
+    "followup/results/timing/summary.csv": "39b2f2e251c172b9e0de71b2c1badcf4fa64aa1b052867e585324d67371c0385",
+    "followup/results/trials/README.md": "fa1d4207c387e5af0ace92d52fda384f2440791e60d4005c715304bee8311221",
+    "followup/results/trials/cache.csv": "48a25893b17ed81cc1e594eff8f2d390e391e93f44e9ca70aaa5edb78ca050b5",
+    "followup/results/trials/cli.csv": "9d1cc50a05ec88ef1329a772c32bd08e0218b7cbb0c4d039c905355b5dedec8f",
+    "followup/results/trials/defaults.csv": "18e3b89691583975c0917cac67376789f8ed1431aade15c2cad48a1a156f1739",
+    "followup/results/trials/paired.csv": "d07863359dac603094d521c951302694b2547da4d50d77a47ce89b963eea5b21",
+    "followup/results/trials/provenance.json": "0f67815380fa789d700a2e67d34332ab1840b62bbf1333b41b348796858088b0",
+    "followup/results/trials/scenarios.csv": "173bf8a90e97f1b02ef229a3bca05adc538ac6e0c2a9c31716a9e38642d8052d",
+    "results/existing-layouts/layouts.csv": "1e8730356767ab193d12bea641e10cf8ea2f05b58aa2264092e78a6a314b9959",
+    "results/experiments/provenance.json": "aaf4264feb3a30e6481169890cd55a0a9fd93c351ec31b2a34b9fba6fd73e5e0",
+    "results/returning-subjects/paired.csv": "ca34e16e47553166d3e83688ccd5025c00c4094d5a1aa7d16a7c78c83e34296d",
+    "results/returning-subjects/snapshot.csv": "801779c211f0d6b9bca5f5727df1156ed05bb1cadea1b27b6821f8dd3e3614b2"
+  },
+  "outputs": {
+    "availability.csv": "98ba6b8fc40d072f2bf8e4e96bce77ddc0db0711d4b1a45aeef3020a81449889",
+    "comparison.csv": "db631cb2d2c4639bc760cb346b0f14e899e1c9c4cf26a3cb095537a8d2b3a683",
+    "live.csv": "ef1d3bff9c98a3276d687f2e9c602fcb8adf5835e3d55aa0c0fd340d10147662",
+    "reads.csv": "7bf2afdebd940f9e235600f7b888ebf45c20a446d92ae399668cb3082ca55654",
+    "summary.json": "1392b2ee66c4101e222017fae74a6ebdd5f9ff734903879af14dd8b90f0e8783"
+  },
+  "parameters": {
+    "live": false,
+    "previous_diff": "071c8018ca234c4385275f326b174d84781b82ced40f23615683f38cd9372aa0",
+    "proposal": {
+      "base": "7ef60307792c08d32bf47cc1ea9f8bd4c56d1b18",
+      "diff_sha256": "fe67bafad5c36c47730f2bc1f975df72c88a70f64d98c9c541531789505559dd",
+      "runtime": {
+        "dandi/cli/cmd_organize.py": "f4622b6defbcdf61d40691bc8f6373459c5f51540c1c53de83e042e1eb5356f3",
+        "dandi/organize.py": "16082a646ad3fd6377ce092c5edc878b2470ce4f5cb75a3c5e254277a65270ad"
+      },
+      "tracked_test": {
+        "dandi/tests/test_organize.py": "752fc21448bf5dee072261f32e93bc65b1741e553f4fdfee6685a560ae26fbce"
+      },
+      "untracked": {
+        "dandi/tests/test_organize_identity.py": "bab4961fea0d1bd99b4c0144b4c7d5224c564873f5af7dc94891a917dd160d20"
+      }
+    }
+  },
+  "python": "3.12.16",
+  "seed": null
+}

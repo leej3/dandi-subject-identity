@@ -1,0 +1,861 @@
+{
+  "provenance": {
+    "base": "72b3188abaeb2a2700b52585c76a557abb80e42d",
+    "code_sha256": {
+      "__init__.py": "810c1bd04eaeee6013e3e8a41a1b613f6492fa007218c496ab770225f70cf8ec",
+      "provenance.py": "774748c14f7e1a04931aa32f0e11063d6d62a8816f99fa7fcdd765ae96c1c9e4",
+      "acquire.py": "e9c1419e85cc33dece492344552bf3b39cf82d4a782d2b4d861513b9f9b1e36d"
+    },
+    "command": "pixi run --locked archive-sample --manifests DIR --output FILE",
+    "parameters": {
+      "host": "api.dandiarchive.org",
+      "plan": [
+        [
+          "001460",
+          false,
+          20
+        ],
+        [
+          "001706",
+          false,
+          1
+        ],
+        [
+          "001250",
+          false,
+          20
+        ],
+        [
+          "001250",
+          true,
+          20
+        ]
+      ],
+      "ssl": "OpenSSL 3.6.5 29 Sep 2026",
+      "system": "Darwin",
+      "machine": "arm64",
+      "started": "2026-12-15T20:44:22.596992+00:00",
+      "manifest_sha256": {
+        "001460": "4be0d87b20db026211972fa90dd107d6dfdb146d38b1924154e423d83f07a8e2",
+        "001706": "be5e6294e7072f3f93d6913397becda30bb7049b6d21286ed99d517260a0a1cb",
+        "001250": "e942c759c269ef6a4250781e84b560702746fe347f69e6051f00ada6303ed531"
+      },
+      "timeout_seconds": 12,
+      "pause_seconds": 1,
+      "retries": 0,
+      "pages_per_query_limit": 2
+    },
+    "seed": null,
+    "python": "3.12.16",
+    "pixi_lock_sha256": "5afba123ca189f5ba80610ab5028c35115b501d875e27d8791de07c7cc8aa6b9",
+    "input_sha256": {
+      "index.json": "4482a953d2b84387e94caebd626df2a8adf52bb8f0e33893518fc912722590e0"
+    },
+    "output_sha256": {
+      "cases": "1be877b964c5f0caf3d4554a2ebbf904af92983bdd83175189bb38e5afb02556"
+    }
+  },
+  "cases": [
+    {
+      "dandiset": "001460",
+      "version": "draft",
+      "mixed": false,
+      "expected": [
+        {
+          "path": "file1",
+          "metadata": {
+            "path": "file1",
+            "digest": {
+              "dandi:sha2-256": "0000000000000000000000000000000000000000000000000000000000000001"
+            },
+            "wasAttributedTo": [
+              {
+                "schemaKey": "Participant",
+                "identifier": "p1"
+              }
+            ]
+          }
+        },
+        {
+          "path": "file2",
+          "metadata": {
+            "path": "file2",
+            "digest": {
+              "dandi:sha2-256": "0000000000000000000000000000000000000000000000000000000000000002"
+            },
+            "wasAttributedTo": [
+              {
+                "schemaKey": "Participant",
+                "identifier": "p1"
+              }
+            ]
+          }
+        }
+      ],
+      "single": [
+        {
+          "scope": [
+            "001460",
+            "draft"
+          ],
+          "pages": [
+            {
+              "response_sha256": "a5a225f82540bc3ee3e17076f71e7427a98f34f441f8cc59a5368899cb168fd0",
+              "bytes": 2860,
+              "ms": 120.295,
+              "count": 1,
+              "more": false,
+              "results": [
+                {
+                  "path": "file1",
+                  "metadata": {
+                    "path": "file1",
+                    "digest": {
+                      "dandi:sha2-256": "0000000000000000000000000000000000000000000000000000000000000001"
+                    },
+                    "wasAttributedTo": [
+                      {
+                        "schemaKey": "Participant",
+                        "identifier": "p1"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "page_size": 20
+        },
+        {
+          "scope": [
+            "001460",
+            "draft"
+          ],
+          "pages": [
+            {
+              "response_sha256": "ce5b409ec34091196eaaa5ca04d83d52f90424c9ae5127448c26b82993cb12ac",
+              "bytes": 2858,
+              "ms": 85.844,
+              "count": 1,
+              "more": false,
+              "results": [
+                {
+                  "path": "file2",
+                  "metadata": {
+                    "path": "file2",
+                    "digest": {
+                      "dandi:sha2-256": "0000000000000000000000000000000000000000000000000000000000000002"
+                    },
+                    "wasAttributedTo": [
+                      {
+                        "schemaKey": "Participant",
+                        "identifier": "p1"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "page_size": 20
+        }
+      ],
+      "batch": {
+        "scope": [
+          "001460",
+          "draft"
+        ],
+        "pages": [
+          {
+            "response_sha256": "b032a4d3242f596cec58cebab8cc7bfa70c77437097d1c5087a03ffe4e82b699",
+            "bytes": 5667,
+            "ms": 80.121,
+            "count": 2,
+            "more": false,
+            "results": [
+              {
+                "path": "file1",
+                "metadata": {
+                  "path": "file1",
+                  "digest": {
+                    "dandi:sha2-256": "0000000000000000000000000000000000000000000000000000000000000001"
+                  },
+                  "wasAttributedTo": [
+                    {
+                      "schemaKey": "Participant",
+                      "identifier": "p1"
+                    }
+                  ]
+                }
+              },
+              {
+                "path": "file2",
+                "metadata": {
+                  "path": "file2",
+                  "digest": {
+                    "dandi:sha2-256": "0000000000000000000000000000000000000000000000000000000000000002"
+                  },
+                  "wasAttributedTo": [
+                    {
+                      "schemaKey": "Participant",
+                      "identifier": "p1"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ],
+        "page_size": 20
+      }
+    },
+    {
+      "dandiset": "001706",
+      "version": "draft",
+      "mixed": false,
+      "expected": [
+        {
+          "path": "file1",
+          "metadata": {
+            "path": "file1",
+            "digest": {
+              "dandi:sha2-256": "0000000000000000000000000000000000000000000000000000000000000001"
+            },
+            "wasAttributedTo": [
+              {
+                "schemaKey": "Participant",
+                "identifier": "p1"
+              }
+            ]
+          }
+        },
+        {
+          "path": "file2",
+          "metadata": {
+            "path": "file2",
+            "digest": {
+              "dandi:sha2-256": "0000000000000000000000000000000000000000000000000000000000000001"
+            },
+            "wasAttributedTo": [
+              {
+                "schemaKey": "Participant",
+                "identifier": "p1"
+              }
+            ]
+          }
+        }
+      ],
+      "single": [
+        {
+          "scope": [
+            "001706",
+            "draft"
+          ],
+          "pages": [
+            {
+              "response_sha256": "16c10a4133178f9c9e03333a513005217a1b717ec70e50178e742601db40ec92",
+              "bytes": 2337,
+              "ms": 99.08,
+              "count": 1,
+              "more": false,
+              "results": [
+                {
+                  "path": "file1",
+                  "metadata": {
+                    "path": "file1",
+                    "digest": {
+                      "dandi:sha2-256": "0000000000000000000000000000000000000000000000000000000000000001"
+                    },
+                    "wasAttributedTo": [
+                      {
+                        "schemaKey": "Participant",
+                        "identifier": "p1"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "page_size": 20
+        },
+        {
+          "scope": [
+            "001706",
+            "draft"
+          ],
+          "pages": [
+            {
+              "response_sha256": "5a687474ef6509b46df9bd72e5616785e9b5281f83c3d20cf0ca156b01fa2e22",
+              "bytes": 2377,
+              "ms": 79.39,
+              "count": 1,
+              "more": false,
+              "results": [
+                {
+                  "path": "file2",
+                  "metadata": {
+                    "path": "file2",
+                    "digest": {
+                      "dandi:sha2-256": "0000000000000000000000000000000000000000000000000000000000000001"
+                    },
+                    "wasAttributedTo": [
+                      {
+                        "schemaKey": "Participant",
+                        "identifier": "p1"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "page_size": 20
+        }
+      ],
+      "batch": {
+        "scope": [
+          "001706",
+          "draft"
+        ],
+        "pages": [
+          {
+            "response_sha256": "08cfa086cb6c6eb98ab0df9852fdc285841e65329ede8a96a99758a6442b6006",
+            "bytes": 2470,
+            "ms": 78.278,
+            "count": 2,
+            "more": true,
+            "results": [
+              {
+                "path": "file1",
+                "metadata": {
+                  "path": "file1",
+                  "digest": {
+                    "dandi:sha2-256": "0000000000000000000000000000000000000000000000000000000000000001"
+                  },
+                  "wasAttributedTo": [
+                    {
+                      "schemaKey": "Participant",
+                      "identifier": "p1"
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "response_sha256": "5d91d55468691f9d9cff015a5fb151287d4648915c892e96ba806e5b107e701d",
+            "bytes": 2506,
+            "ms": 87.272,
+            "count": null,
+            "more": false,
+            "results": [
+              {
+                "path": "file2",
+                "metadata": {
+                  "path": "file2",
+                  "digest": {
+                    "dandi:sha2-256": "0000000000000000000000000000000000000000000000000000000000000001"
+                  },
+                  "wasAttributedTo": [
+                    {
+                      "schemaKey": "Participant",
+                      "identifier": "p1"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ],
+        "page_size": 1
+      }
+    },
+    {
+      "dandiset": "001250",
+      "version": "draft",
+      "mixed": false,
+      "expected": [
+        {
+          "path": "file1",
+          "metadata": {
+            "path": "file1",
+            "digest": {
+              "dandi:sha2-256": "0000000000000000000000000000000000000000000000000000000000000001"
+            },
+            "wasAttributedTo": [
+              {
+                "schemaKey": "Participant",
+                "identifier": "p1"
+              }
+            ]
+          }
+        },
+        {
+          "path": "file2",
+          "metadata": {
+            "path": "file2",
+            "digest": {
+              "dandi:sha2-256": "0000000000000000000000000000000000000000000000000000000000000002"
+            },
+            "wasAttributedTo": [
+              {
+                "schemaKey": "Participant",
+                "identifier": "p1"
+              }
+            ]
+          }
+        }
+      ],
+      "single": [
+        {
+          "scope": [
+            "001250",
+            "draft"
+          ],
+          "pages": [
+            {
+              "response_sha256": "75fa26c626c6c7c4992b74486147f71eb54847b9665f8523d5cd45e83953c684",
+              "bytes": 3492,
+              "ms": 88.919,
+              "count": 1,
+              "more": false,
+              "results": [
+                {
+                  "path": "file1",
+                  "metadata": {
+                    "path": "file1",
+                    "digest": {
+                      "dandi:sha2-256": "0000000000000000000000000000000000000000000000000000000000000001"
+                    },
+                    "wasAttributedTo": [
+                      {
+                        "schemaKey": "Participant",
+                        "identifier": "p1"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "page_size": 20
+        },
+        {
+          "scope": [
+            "001250",
+            "draft"
+          ],
+          "pages": [
+            {
+              "response_sha256": "b2521b3b8e1afe38480fe3d536f1f629028b81f8dadd1f64777fd82c335ace56",
+              "bytes": 3218,
+              "ms": 79.229,
+              "count": 1,
+              "more": false,
+              "results": [
+                {
+                  "path": "file2",
+                  "metadata": {
+                    "path": "file2",
+                    "digest": {
+                      "dandi:sha2-256": "0000000000000000000000000000000000000000000000000000000000000002"
+                    },
+                    "wasAttributedTo": [
+                      {
+                        "schemaKey": "Participant",
+                        "identifier": "p1"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "page_size": 20
+        }
+      ],
+      "batch": {
+        "scope": [
+          "001250",
+          "draft"
+        ],
+        "pages": [
+          {
+            "response_sha256": "ef2a8f7a0a1ee9c08f010863a7e22cb815764fcb10f5f9859a636f03a9dcfff0",
+            "bytes": 6659,
+            "ms": 81.389,
+            "count": 2,
+            "more": false,
+            "results": [
+              {
+                "path": "file1",
+                "metadata": {
+                  "path": "file1",
+                  "digest": {
+                    "dandi:sha2-256": "0000000000000000000000000000000000000000000000000000000000000001"
+                  },
+                  "wasAttributedTo": [
+                    {
+                      "schemaKey": "Participant",
+                      "identifier": "p1"
+                    }
+                  ]
+                }
+              },
+              {
+                "path": "file2",
+                "metadata": {
+                  "path": "file2",
+                  "digest": {
+                    "dandi:sha2-256": "0000000000000000000000000000000000000000000000000000000000000002"
+                  },
+                  "wasAttributedTo": [
+                    {
+                      "schemaKey": "Participant",
+                      "identifier": "p1"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ],
+        "page_size": 20
+      }
+    },
+    {
+      "dandiset": "001250",
+      "version": "draft",
+      "mixed": true,
+      "expected": [
+        {
+          "path": "file1",
+          "metadata": {
+            "path": "file1",
+            "digest": {
+              "dandi:sha2-256": "0000000000000000000000000000000000000000000000000000000000000001"
+            },
+            "wasAttributedTo": [
+              {
+                "schemaKey": "Participant",
+                "identifier": "p1"
+              }
+            ]
+          }
+        },
+        {
+          "path": "file2",
+          "metadata": {
+            "path": "file2",
+            "digest": {
+              "dandi:sha2-256": "0000000000000000000000000000000000000000000000000000000000000002"
+            },
+            "wasAttributedTo": [
+              {
+                "schemaKey": "Participant",
+                "identifier": "p2"
+              }
+            ]
+          }
+        }
+      ],
+      "single": [
+        {
+          "scope": [
+            "001250",
+            "draft"
+          ],
+          "pages": [
+            {
+              "response_sha256": "676e7dd5d120b7e8d941e69cf271af5020b9c5f1e374e24ba413dc2672b1688a",
+              "bytes": 3306,
+              "ms": 86.212,
+              "count": 1,
+              "more": false,
+              "results": [
+                {
+                  "path": "file1",
+                  "metadata": {
+                    "path": "file1",
+                    "digest": {
+                      "dandi:sha2-256": "0000000000000000000000000000000000000000000000000000000000000001"
+                    },
+                    "wasAttributedTo": [
+                      {
+                        "schemaKey": "Participant",
+                        "identifier": "p1"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "page_size": 20
+        },
+        {
+          "scope": [
+            "001250",
+            "draft"
+          ],
+          "pages": [
+            {
+              "response_sha256": "921994c5ece5df9a55b0e582c2349018c43356cd9e1181b8509d86fdd9235611",
+              "bytes": 3250,
+              "ms": 99.197,
+              "count": 1,
+              "more": false,
+              "results": [
+                {
+                  "path": "file2",
+                  "metadata": {
+                    "path": "file2",
+                    "digest": {
+                      "dandi:sha2-256": "0000000000000000000000000000000000000000000000000000000000000002"
+                    },
+                    "wasAttributedTo": [
+                      {
+                        "schemaKey": "Participant",
+                        "identifier": "p2"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "page_size": 20
+        }
+      ],
+      "batch": {
+        "scope": [
+          "001250",
+          "draft"
+        ],
+        "pages": [
+          {
+            "response_sha256": "b185e011a29eb42530aea7493c67cb3d01bc584be4a1b9e91856142c92989311",
+            "bytes": 44877,
+            "ms": 127.168,
+            "count": 14,
+            "more": false,
+            "results": [
+              {
+                "path": "file1",
+                "metadata": {
+                  "path": "file1",
+                  "digest": {
+                    "dandi:sha2-256": "0000000000000000000000000000000000000000000000000000000000000001"
+                  },
+                  "wasAttributedTo": [
+                    {
+                      "schemaKey": "Participant",
+                      "identifier": "p1"
+                    }
+                  ]
+                }
+              },
+              {
+                "path": "file2",
+                "metadata": {
+                  "path": "file2",
+                  "digest": {
+                    "dandi:sha2-256": "0000000000000000000000000000000000000000000000000000000000000002"
+                  },
+                  "wasAttributedTo": [
+                    {
+                      "schemaKey": "Participant",
+                      "identifier": "p2"
+                    }
+                  ]
+                }
+              },
+              {
+                "path": "file3",
+                "metadata": {
+                  "path": "file3",
+                  "digest": {
+                    "dandi:sha2-256": "0000000000000000000000000000000000000000000000000000000000000003"
+                  },
+                  "wasAttributedTo": [
+                    {
+                      "schemaKey": "Participant",
+                      "identifier": "p2"
+                    }
+                  ]
+                }
+              },
+              {
+                "path": "file4",
+                "metadata": {
+                  "path": "file4",
+                  "digest": {
+                    "dandi:sha2-256": "0000000000000000000000000000000000000000000000000000000000000004"
+                  },
+                  "wasAttributedTo": [
+                    {
+                      "schemaKey": "Participant",
+                      "identifier": "p2"
+                    }
+                  ]
+                }
+              },
+              {
+                "path": "file5",
+                "metadata": {
+                  "path": "file5",
+                  "digest": {
+                    "dandi:sha2-256": "0000000000000000000000000000000000000000000000000000000000000005"
+                  },
+                  "wasAttributedTo": [
+                    {
+                      "schemaKey": "Participant",
+                      "identifier": "p2"
+                    }
+                  ]
+                }
+              },
+              {
+                "path": "file6",
+                "metadata": {
+                  "path": "file6",
+                  "digest": {
+                    "dandi:sha2-256": "0000000000000000000000000000000000000000000000000000000000000006"
+                  },
+                  "wasAttributedTo": [
+                    {
+                      "schemaKey": "Participant",
+                      "identifier": "p2"
+                    }
+                  ]
+                }
+              },
+              {
+                "path": "file7",
+                "metadata": {
+                  "path": "file7",
+                  "digest": {
+                    "dandi:sha2-256": "0000000000000000000000000000000000000000000000000000000000000007"
+                  },
+                  "wasAttributedTo": [
+                    {
+                      "schemaKey": "Participant",
+                      "identifier": "p2"
+                    }
+                  ]
+                }
+              },
+              {
+                "path": "file8",
+                "metadata": {
+                  "path": "file8",
+                  "digest": {
+                    "dandi:sha2-256": "0000000000000000000000000000000000000000000000000000000000000008"
+                  },
+                  "wasAttributedTo": [
+                    {
+                      "schemaKey": "Participant",
+                      "identifier": "p2"
+                    }
+                  ]
+                }
+              },
+              {
+                "path": "file9",
+                "metadata": {
+                  "path": "file9",
+                  "digest": {
+                    "dandi:sha2-256": "0000000000000000000000000000000000000000000000000000000000000009"
+                  },
+                  "wasAttributedTo": [
+                    {
+                      "schemaKey": "Participant",
+                      "identifier": "p2"
+                    }
+                  ]
+                }
+              },
+              {
+                "path": "file10",
+                "metadata": {
+                  "path": "file10",
+                  "digest": {
+                    "dandi:sha2-256": "000000000000000000000000000000000000000000000000000000000000000a"
+                  },
+                  "wasAttributedTo": [
+                    {
+                      "schemaKey": "Participant",
+                      "identifier": "p2"
+                    }
+                  ]
+                }
+              },
+              {
+                "path": "file11",
+                "metadata": {
+                  "path": "file11",
+                  "digest": {
+                    "dandi:sha2-256": "000000000000000000000000000000000000000000000000000000000000000b"
+                  },
+                  "wasAttributedTo": [
+                    {
+                      "schemaKey": "Participant",
+                      "identifier": "p2"
+                    }
+                  ]
+                }
+              },
+              {
+                "path": "file12",
+                "metadata": {
+                  "path": "file12",
+                  "digest": {
+                    "dandi:sha2-256": "000000000000000000000000000000000000000000000000000000000000000c"
+                  },
+                  "wasAttributedTo": [
+                    {
+                      "schemaKey": "Participant",
+                      "identifier": "p2"
+                    }
+                  ]
+                }
+              },
+              {
+                "path": "file13",
+                "metadata": {
+                  "path": "file13",
+                  "digest": {
+                    "dandi:sha2-256": "000000000000000000000000000000000000000000000000000000000000000d"
+                  },
+                  "wasAttributedTo": [
+                    {
+                      "schemaKey": "Participant",
+                      "identifier": "p2"
+                    }
+                  ]
+                }
+              },
+              {
+                "path": "file14",
+                "metadata": {
+                  "path": "file14",
+                  "digest": {
+                    "dandi:sha2-256": "000000000000000000000000000000000000000000000000000000000000000e"
+                  },
+                  "wasAttributedTo": [
+                    {
+                      "schemaKey": "Participant",
+                      "identifier": "p2"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ],
+        "page_size": 20
+      }
+    }
+  ]
+}

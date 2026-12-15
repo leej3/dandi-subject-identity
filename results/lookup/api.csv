@@ -1,0 +1,9 @@
+case,dandiset,mixed,request,targets,matching_targets,expected,observed,calls,pages,retries,assets_returned,body_bytes,live_ms,fastest_page_ms,slowest_page_ms
+1,001460,0,single,2,2,match,match,2,2,0,2,5718,206.139,85.844,120.295
+1,001460,0,batch,2,2,match,match,1,1,0,2,5667,80.121,80.121,80.121
+2,001706,0,single,2,2,match,match,2,2,0,2,4714,178.47,79.39,99.08
+2,001706,0,batch,2,2,match,match,2,2,0,2,4976,165.55,78.278,87.272
+3,001250,0,single,2,2,match,match,2,2,0,2,6710,168.148,79.229,88.919
+3,001250,0,batch,2,2,match,match,1,1,0,2,6659,81.389,81.389,81.389
+4,001250,1,single,2,2,conflict,conflict,2,2,0,2,6556,185.409,86.212,99.197
+4,001250,1,batch,2,2,conflict,conflict,1,1,0,14,44877,127.168,127.168,127.168

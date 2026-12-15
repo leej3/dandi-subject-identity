@@ -1,0 +1,13 @@
+{
+  "command": "python -m followup.timing.report --output <directory>",
+  "inputs": {
+    "followup/timing/report.py": "53eed3fa95dff2715fcca3cee6b0394e082665da77e355b0bebb9c93c7465405",
+    "pixi.lock": "5afba123ca189f5ba80610ab5028c35115b501d875e27d8791de07c7cc8aa6b9",
+    "run.json": "41fee290c17bd645613dc5d7ae96337f1fb8a0da833db2acea43123bb43b7340",
+    "samples.csv": "7249f20a3e0149a02f43f7c54084f7dc34637e202c134cc802bbe8e1a155a775"
+  },
+  "outputs": {
+    "README.md": "2ca5867e3a643fcf4912e7b721ea6c279d510361e71c163b4cd96b34eebce509",
+    "summary.csv": "39b2f2e251c172b9e0de71b2c1badcf4fa64aa1b052867e585324d67371c0385"
+  }
+}

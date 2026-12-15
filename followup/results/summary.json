@@ -1,0 +1,29 @@
+{
+  "keys": {
+    "SHA256E": 3577,
+    "digest_missing": 41,
+    "git_links": 3577,
+    "missing_path": 28,
+    "nwb": 3605,
+    "sampled": 11,
+    "sampled_match": 11,
+    "trees": 9,
+    "verified": 3536
+  },
+  "live": {
+    "checkout_links": 83,
+    "gets": 15,
+    "matches": 5,
+    "median_ms": 91.825,
+    "pairs": 10,
+    "range_ms": [
+      82.576,
+      148.289
+    ]
+  },
+  "native": {
+    "batch_drafts": 618,
+    "batch_refused": 5,
+    "label_calls": 171162
+  }
+}

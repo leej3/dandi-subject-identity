@@ -1,0 +1,91 @@
+{
+  "dandiset": "001203",
+  "git_commit": "709e791c1c205a1736cb0d8964a5693f21531145",
+  "commit_time": "2026-11-03T13:01:25-05:00",
+  "observed_dropped_sha256e": 83,
+  "repeated_groups": 2,
+  "trials": [
+    {
+      "case": "same",
+      "archive": false,
+      "exit": 1,
+      "placed": false,
+      "old_preserved": true,
+      "wall_ms": 5.532,
+      "calls": [],
+      "synthetic_sha256": "5278c472f67c013e354bb5bfd1dc3d25addc5f5b59e9ff0c97307f4959ff7100"
+    },
+    {
+      "case": "same",
+      "archive": true,
+      "exit": 0,
+      "placed": true,
+      "old_preserved": true,
+      "wall_ms": 167.609,
+      "calls": [
+        {
+          "status": 200,
+          "ms": 137.674,
+          "bytes": 3904,
+          "exact_path": true,
+          "digest_match": true,
+          "participant_agrees": true
+        }
+      ],
+      "synthetic_sha256": "5278c472f67c013e354bb5bfd1dc3d25addc5f5b59e9ff0c97307f4959ff7100"
+    },
+    {
+      "case": "different",
+      "archive": false,
+      "exit": 1,
+      "placed": false,
+      "old_preserved": true,
+      "wall_ms": 1.277,
+      "calls": [],
+      "synthetic_sha256": "6044d08aa2918122b66bfaf8fe2cb1dba1c8c43bf05abceaffd14448e45cbbd4"
+    },
+    {
+      "case": "different",
+      "archive": true,
+      "exit": 1,
+      "placed": false,
+      "old_preserved": true,
+      "wall_ms": 93.709,
+      "calls": [
+        {
+          "status": 200,
+          "ms": 91.825,
+          "bytes": 3904,
+          "exact_path": true,
+          "digest_match": true,
+          "participant_agrees": false
+        }
+      ],
+      "synthetic_sha256": "6044d08aa2918122b66bfaf8fe2cb1dba1c8c43bf05abceaffd14448e45cbbd4"
+    }
+  ],
+  "command": "python -m followup.independent --live --repo REPO --cli CLI --manifests DIR --output FILE",
+  "pin": {
+    "base": "7ef60307792c08d32bf47cc1ea9f8bd4c56d1b18",
+    "diff_sha256": "fe67bafad5c36c47730f2bc1f975df72c88a70f64d98c9c541531789505559dd",
+    "runtime": {
+      "dandi/organize.py": "16082a646ad3fd6377ce092c5edc878b2470ce4f5cb75a3c5e254277a65270ad",
+      "dandi/cli/cmd_organize.py": "f4622b6defbcdf61d40691bc8f6373459c5f51540c1c53de83e042e1eb5356f3"
+    },
+    "tracked_test": {
+      "dandi/tests/test_organize.py": "752fc21448bf5dee072261f32e93bc65b1741e553f4fdfee6685a560ae26fbce"
+    },
+    "untracked": {
+      "dandi/tests/test_organize_identity.py": "bab4961fea0d1bd99b4c0144b4c7d5224c564873f5af7dc94891a917dd160d20"
+    }
+  },
+  "python": "3.12.16",
+  "seed": null,
+  "inputs": {
+    "data/index.json": "4482a953d2b84387e94caebd626df2a8adf52bb8f0e33893518fc912722590e0",
+    "experiments/pixi.lock": "72b91d4a151f60c17a8bd26d857e8e65181813fdb3adaa0e3a8d8cfd90fbfe38",
+    "experiments/support.py": "5b98fffe9923919db460cf0433f1eb15280b1e47c0fec1c5fcd9b4d133a9f1e5",
+    "followup/pin.py": "5f34b60363c535a2665efc2afc2132599743c245d3f11f01193d07f7c394b48d",
+    "followup/independent.py": "a2c3a02ef6a28aea76802dc17256c42c97bbf1926191fb4fb6936da06729ee60"
+  }
+}

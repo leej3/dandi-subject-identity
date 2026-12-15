@@ -1,0 +1,89 @@
+{
+  "cli": {
+    "base": "7ef60307792c08d32bf47cc1ea9f8bd4c56d1b18",
+    "diff_sha256": "fe67bafad5c36c47730f2bc1f975df72c88a70f64d98c9c541531789505559dd",
+    "runtime": {
+      "dandi/cli/cmd_organize.py": "f4622b6defbcdf61d40691bc8f6373459c5f51540c1c53de83e042e1eb5356f3",
+      "dandi/organize.py": "16082a646ad3fd6377ce092c5edc878b2470ce4f5cb75a3c5e254277a65270ad"
+    },
+    "tracked_test": {
+      "dandi/tests/test_organize.py": "752fc21448bf5dee072261f32e93bc65b1741e553f4fdfee6685a560ae26fbce"
+    },
+    "untracked": {
+      "dandi/tests/test_organize_identity.py": "bab4961fea0d1bd99b4c0144b4c7d5224c564873f5af7dc94891a917dd160d20"
+    }
+  },
+  "command": "pixi run --manifest-path experiments/pixi.toml --locked python -m followup.timing --cli <checkout> --repetitions 20 --launches 3 --output <output>",
+  "created": "2026-12-15T21:28:45.075843+00:00",
+  "environment": {
+    "cpu": "Apple M4",
+    "memory_bytes": 34359738368,
+    "network": "offline, socket.connect blocked",
+    "os": "macOS-27.0.1-arm64-arm-64bit",
+    "packages": {
+      "click": "8.5.1",
+      "dandi": "0.85.0",
+      "fscacher": "0.5.0",
+      "h5py": "3.16.0",
+      "joblib": "1.6.0",
+      "pynwb": "4.2.0"
+    },
+    "python": "3.12.16",
+    "storage": {
+      "BusProtocol": "PCI-Express",
+      "FilesystemName": "Case-sensitive APFS",
+      "Internal": false,
+      "SolidState": true
+    }
+  },
+  "fixtures": {
+    "legacy-1": {
+      "earlier": "fcdd12ff8821faf8d5fb9a7748d062573b1489333cdb14273df5240f4fa3684a",
+      "incoming": "030d0d15b096bacda8dc35177766ec948993625b7f6a6a5d93dd010bdfa8102e"
+    },
+    "legacy-100": {
+      "earlier": "acc89f6013453c46b1a90200972662a4520059f6c1c184173794b4f2924db740",
+      "incoming": "1a97ebd4585f8bd0ff75491b9165d112e93b0c8e8f874caa233badffe3d6cecd"
+    },
+    "legacy-43": {
+      "earlier": "abc2f8f0e3e33d66cd462fd8810600da6502f2c0477376a49c8be3d0799d72c5",
+      "incoming": "93ab657a0e54902b9c8b3187beff7eec2abeb0c100cf1da7b675cf0daec89180"
+    },
+    "legacy-5": {
+      "earlier": "f2f9db873afcfc991057645bab2af20aeffdd3f26827274d18cc5c21c123746c",
+      "incoming": "64832d4129e3ce23c90d8b4fd47ba42e4453c6b57dc1bff0518f58666b7927ee"
+    },
+    "plain-5": {
+      "earlier": "6a3082857be4c3a702847d8e1ad8bfb144c24ba24d8976804852c8aee2806b5f",
+      "incoming": "62ec31c7f66d710bb95bc6adf8d1c60d0cf80645e8b4471bd9ce0722447ca8b5"
+    },
+    "plus-1": {
+      "earlier": "d2554d2fd7d8923de11f7d4254378e2cee78b6d58c5bd44d7e0591ba182f01ad",
+      "incoming": "3d5c0221fd16446eb64bece536043606c79a8195e4162b2e82f9bfe161c968ab"
+    },
+    "plus-100": {
+      "earlier": "c10d9f80285a7a3befa5f84b7a75463283b6dc9b4cc3bf6d2e21af3dd5156278",
+      "incoming": "857befcf4d59d650bdb6d75f229a0da9406e66594b5980403c20a49890c81679"
+    },
+    "plus-43": {
+      "earlier": "7b8411fef7f7fdceb9e7fee1b0ec518ab42f60c659b1755c7f747f11f8a8c47b",
+      "incoming": "4e362dc25caec2551259b16b17c04b4bd51251c2e0dcca3418242a4d92e55531"
+    },
+    "plus-5": {
+      "earlier": "55589ba716cf666bcde7ef776499835966a1a96b8b9b902162a6dc546d44b06d",
+      "incoming": "b24b53728c60f9f42cc8b51a4f7b3d65d9e888dea7b5de624c6d0851cfb45472"
+    }
+  },
+  "inputs": {
+    "bench/cases.py": "79cb3bffbf74556568fafcdfdc25cba11ca8ca8a94cbdc07a8606b63a33d2695",
+    "bench/run.py": "41401051bcc384352057a3636be4348a6e4f2b9bd1fb45b2292ecbc3f00e4bdc",
+    "experiments/pixi.lock": "72b91d4a151f60c17a8bd26d857e8e65181813fdb3adaa0e3a8d8cfd90fbfe38",
+    "experiments/pixi.toml": "d6f8ff2445bf95c33f2324ebfac52bdcbd3544130e8fccb322f4544883732c1e",
+    "experiments/support.py": "5b98fffe9923919db460cf0433f1eb15280b1e47c0fec1c5fcd9b4d133a9f1e5",
+    "followup/pin.py": "5f34b60363c535a2665efc2afc2132599743c245d3f11f01193d07f7c394b48d",
+    "followup/timing/__main__.py": "01ea7fca8e3b149f59619386c66f00e3b83ee0e5969540ef86e15cb656badce8",
+    "followup/timing/worker.py": "657c1adc710c90fe0dd3bb16eefd785d73bb64516fcfb0575a55aa762a53010d"
+  },
+  "samples_sha256": "7249f20a3e0149a02f43f7c54084f7dc34637e202c134cc802bbe8e1a155a775",
+  "seed": 1981
+}

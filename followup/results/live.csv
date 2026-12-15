@@ -1,0 +1,11 @@
+case,key_source,priors,match,flag_exit,gets,default_ms,flag_ms,request_ms,delta_ms
+repeat-001460,manifest,2,1,0,2,9.936,225.263,211.24,215.327
+repeat-001706,manifest,2,1,0,2,8.834,198.902,187.115,190.068
+repeat-001092,manifest,3,1,0,3,8.878,340.974,327.811,332.096
+different-000246,manifest,1,0,1,1,8.366,96.228,86.269,87.862
+different-001250,manifest,1,0,1,1,8.964,104.324,93.287,95.36
+mixed,manifest,2,0,1,2,9.549,199.173,186.603,189.624
+session-match,manifest,1,1,0,1,9.424,119.236,108.351,109.812
+session-conflict,manifest,1,0,1,1,8.338,94.675,85.593,86.337
+001203-same,checkout,1,1,0,1,5.532,167.609,137.674,162.077
+001203-different,checkout,1,0,1,1,1.277,93.709,91.825,92.432

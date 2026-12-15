@@ -1,0 +1,16 @@
+folder,mode,priors,dropped,cache_hits,local_reads,opens,hdf5,mock_gets,network,exit,added,preserved
+mixed,off,5,1,2,1,4,4,0,0,1,0,1
+mixed,match,5,1,2,2,8,8,1,0,0,1,1
+mixed,first-conflict,5,1,2,1,4,4,1,0,1,0,1
+dropped-5,off,5,5,0,0,0,0,0,0,1,0,1
+dropped-5,match,5,5,0,0,0,0,5,0,0,1,1
+dropped-5,first-conflict,5,5,0,0,0,0,1,0,1,0,1
+dropped-5,last-conflict,5,5,0,0,0,0,5,0,1,0,1
+dropped-43,off,43,43,0,0,0,0,0,0,1,0,1
+dropped-43,match,43,43,0,0,0,0,43,0,0,1,1
+dropped-43,first-conflict,43,43,0,0,0,0,1,0,1,0,1
+dropped-43,last-conflict,43,43,0,0,0,0,43,0,1,0,1
+dropped-100,off,100,100,0,0,0,0,0,0,1,0,1
+dropped-100,match,100,100,0,0,0,0,100,0,0,1,1
+dropped-100,first-conflict,100,100,0,0,0,0,1,0,1,0,1
+dropped-100,last-conflict,100,100,0,0,0,0,100,0,1,0,1

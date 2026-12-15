@@ -1,0 +1,38 @@
+{
+  "command": "pixi run --manifest-path experiments/pixi.toml --locked python -m followup.growth --cli CLI --manifests DIR --out OUT",
+  "inputs": {
+    "audit/common.py": "b194479fd91f8a85aa1b959139550001cf010a3cdf91649249cc0acce44a2d6e",
+    "data/index.json": "4482a953d2b84387e94caebd626df2a8adf52bb8f0e33893518fc912722590e0",
+    "experiments/pixi.lock": "72b91d4a151f60c17a8bd26d857e8e65181813fdb3adaa0e3a8d8cfd90fbfe38",
+    "experiments/pixi.toml": "d6f8ff2445bf95c33f2324ebfac52bdcbd3544130e8fccb322f4544883732c1e",
+    "experiments/support.py": "5b98fffe9923919db460cf0433f1eb15280b1e47c0fec1c5fcd9b4d133a9f1e5",
+    "followup/growth.py": "74577edb1a25b9d47ed7db6f2f02a18ce15133c6c19d8be613b1f35ee645649f",
+    "followup/pin.py": "5f34b60363c535a2665efc2afc2132599743c245d3f11f01193d07f7c394b48d",
+    "results/new-dandisets/batches.csv": "a20cb37c5b9e39d2437247fa4151e25ed52835007729946528cb155f4b92441d",
+    "results/new-dandisets/paired.csv": "f9809c2eb2b37712a6f29523ff699503ebfb20e6c1b10d21f8e1930098baefb2",
+    "results/public-drafts.csv": "ebee91ffa0d50d14021dee72ae7f992dda961c633af0bcf912f38f9fe780300c"
+  },
+  "manifests_checked": 639,
+  "order": "manifest then reversed",
+  "outputs": {
+    "README.md": "31eae993aa07a6f98fe9ab8492a3863eea8db8418b9cb50dac67244f56580bd4",
+    "batches.csv": "89e227fdf7040102381fbb21bc79453ac37c18fa4792bd27ae75b9832a2d3034",
+    "paired.csv": "768a62e2d2bb9d8328c3f5f4140dac36ac42f746acb65e6ae2415ef588cdf171"
+  },
+  "pin": {
+    "base": "7ef60307792c08d32bf47cc1ea9f8bd4c56d1b18",
+    "diff_sha256": "fe67bafad5c36c47730f2bc1f975df72c88a70f64d98c9c541531789505559dd",
+    "runtime": {
+      "dandi/cli/cmd_organize.py": "f4622b6defbcdf61d40691bc8f6373459c5f51540c1c53de83e042e1eb5356f3",
+      "dandi/organize.py": "16082a646ad3fd6377ce092c5edc878b2470ce4f5cb75a3c5e254277a65270ad"
+    },
+    "tracked_test": {
+      "dandi/tests/test_organize.py": "752fc21448bf5dee072261f32e93bc65b1741e553f4fdfee6685a560ae26fbce"
+    },
+    "untracked": {
+      "dandi/tests/test_organize_identity.py": "bab4961fea0d1bd99b4c0144b4c7d5224c564873f5af7dc94891a917dd160d20"
+    }
+  },
+  "python": "3.12.16",
+  "seed": null
+}

@@ -1,0 +1,15 @@
+{
+  "observed": "2026-12-15T20:49:33+00:00",
+  "command": [
+    "git",
+    "ls-remote",
+    "https://github.com/dandi/dandi-cli.git",
+    "refs/pull/1981/head",
+    "refs/tags/*"
+  ],
+  "response_sha256": "ddc32846e78d3cb809a102ac0eadedf5fc502b91b237d0ec5e3be76e60b56bdb",
+  "release_tag": "cce0e87a486df89b9be238529d5d3be934a1265a",
+  "release_commit": "fe0e3d15f3de2bc403f98fe1fc8563a3222cb9bf",
+  "pr_head": "7ef60307792c08d32bf47cc1ea9f8bd4c56d1b18",
+  "newest_stable_tag": "0.85.0"
+}

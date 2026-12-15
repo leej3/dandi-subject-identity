@@ -1,0 +1,36 @@
+{
+  "base": "72b3188abaeb2a2700b52585c76a557abb80e42d",
+  "command": "pixi run --locked returning-subjects",
+  "ijson": "3.6.0",
+  "implementation": {
+    "audit/common.py": "b194479fd91f8a85aa1b959139550001cf010a3cdf91649249cc0acce44a2d6e",
+    "audit/model.py": "1ed1932c5e47f62ec760bdca2ccc902e20ec559cf556904abb14d15a1ea8db19",
+    "audit/report.py": "b3e933af7de10fd399c94c4b3ca9f5d99ec4e630f0a20eaef5b60939d67da1b0",
+    "audit/returning.py": "c807e0b4b9678daa216540980e86407223f7dbd1c91f2b0f87a0afa1e610540b",
+    "audit/run.py": "c94666f346d9c7ccad2744aa7c65c7256a39cd3f7208b2119c30a94cb963436a",
+    "audit/tally.py": "6c6373137f010f978e582add888cabd99c0901834ebbc9194c452f3cca700bf9",
+    "lookup/__init__.py": "810c1bd04eaeee6013e3e8a41a1b613f6492fa007218c496ab770225f70cf8ec",
+    "pixi.lock": "5afba123ca189f5ba80610ab5028c35115b501d875e27d8791de07c7cc8aa6b9",
+    "pixi.toml": "47355f1b74442c050c2de7343df824ae3ab3b7e66d8b6e15112e65a3902e7815"
+  },
+  "inputs": {
+    "data/layouts.jsonl.gz": "4d36da6226a18eedec0161ca21524ad1be03bf78cb5928598508f2a84ce5bb00"
+  },
+  "outputs": {
+    "README.md": "b3d8eb1a9844143ebbb3d7aa694854fc4bc1f0edc8bb3b93bb0d285c69429745",
+    "availability.csv": "fc69a1294c6c7d65fffbbe586564388f3c4b51d57b8de7d553355bbae0ccab92",
+    "blocked.csv": "8db54f7fe358cdeacda3f5664f78f1c3aaa15770091a4d55c2db1b4243702a2c",
+    "counts.csv": "593e9cc75500e3c1dbdb4b0ae97ab921b8c2eacb6160304f65ff89641d6833e4",
+    "paired.csv": "ca34e16e47553166d3e83688ccd5025c00c4094d5a1aa7d16a7c78c83e34296d",
+    "reconciliation.csv": "ebe524b651f5f70b1305869a548f4f44b8a0476fe856b4f124c8564eef0c63b1",
+    "snapshot.csv": "801779c211f0d6b9bca5f5727df1156ed05bb1cadea1b27b6821f8dd3e3614b2",
+    "summary.csv": "b78e7d003e03401069494e7512d81eee79ed52c4e2bedfd38d48abfacb941ed1"
+  },
+  "parameters": {
+    "cases": null,
+    "dandisets": [],
+    "scenario": null
+  },
+  "python": "3.12.16",
+  "seed": null
+}

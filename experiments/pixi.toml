@@ -1,0 +1,13 @@
+[workspace]
+name = "subject-identity-experiments"
+channels = ["conda-forge"]
+platforms = ["osx-arm64", "linux-64"]
+
+[dependencies]
+python = "3.12.*"
+
+[pypi-dependencies]
+dandi = "==0.85.0"
+
+[tasks]
+validate = {cmd = "python experiments/validate.py", cwd = ".."}

@@ -1,0 +1,13 @@
+kind,plan,arm,exit,reason,placement,incoming,added,files,session_labels,preserved,old_opens,old_hdf5,attempts,connections
+plain,separate,release,1,already exist,reject,1,0,1,0,1,0,0,0,0
+plain,batch,release,0,ok,"A,A",2,2,2,2,1,0,0,0,0
+ambiguous,separate,release,1,already exist,reject,1,0,1,0,1,0,0,0,0
+ambiguous,batch,release,0,ok,"A-B,A-B",2,2,2,2,1,0,0,0,0
+plain,separate,default,1,already exist,reject,1,0,1,0,1,0,0,0,0
+plain,batch,default,0,ok,"A,A",2,2,2,2,1,0,0,0,0
+ambiguous,separate,default,1,already exist,reject,1,0,1,0,1,4,4,0,0
+ambiguous,batch,default,0,ok,"A+B,A+B",2,2,2,2,1,0,0,0,0
+plain,separate,opt-in,1,already exist,reject,1,0,1,0,1,0,0,0,0
+plain,batch,opt-in,0,ok,"A,A",2,2,2,2,1,0,0,0,0
+ambiguous,separate,opt-in,1,already exist,reject,1,0,1,0,1,4,4,0,0
+ambiguous,batch,opt-in,0,ok,"A+B,A+B",2,2,2,2,1,0,0,0,0

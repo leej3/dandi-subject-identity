@@ -1,0 +1,158 @@
+{
+  "annex": "10.20260901-g29d2c4f5723a6bc5dc380b5fd75b4e60aad6e4e1",
+  "earlier_sha": "3e84b5ab07798c54b4cc993ce190591b672afe9f88090a8c1e0c395f9d9a0dbb",
+  "incoming_sha": "996d8546b9cc540d7ebeb8f32c5839ff5f597324124bc3ac7c58b862b90301d3",
+  "trials": [
+    {
+      "directory": "nested",
+      "backend": "SHA256E",
+      "flag": false,
+      "inside": true,
+      "mock_gets": 0,
+      "exit": 1
+    },
+    {
+      "directory": "nested",
+      "backend": "SHA256E",
+      "flag": true,
+      "inside": true,
+      "mock_gets": 1,
+      "exit": 0
+    },
+    {
+      "directory": "nested",
+      "backend": "SHA256",
+      "flag": false,
+      "inside": true,
+      "mock_gets": 0,
+      "exit": 1
+    },
+    {
+      "directory": "nested",
+      "backend": "SHA256",
+      "flag": true,
+      "inside": true,
+      "mock_gets": 1,
+      "exit": 0
+    },
+    {
+      "directory": "nested",
+      "backend": "SHA512E",
+      "flag": false,
+      "inside": true,
+      "mock_gets": 0,
+      "exit": 1
+    },
+    {
+      "directory": "nested",
+      "backend": "SHA512E",
+      "flag": true,
+      "inside": true,
+      "mock_gets": 0,
+      "exit": 1
+    },
+    {
+      "directory": "nested",
+      "backend": "MD5E",
+      "flag": false,
+      "inside": true,
+      "mock_gets": 0,
+      "exit": 1
+    },
+    {
+      "directory": "nested",
+      "backend": "MD5E",
+      "flag": true,
+      "inside": true,
+      "mock_gets": 0,
+      "exit": 1
+    },
+    {
+      "directory": "external",
+      "backend": "SHA256E",
+      "flag": false,
+      "inside": true,
+      "mock_gets": 0,
+      "exit": 1
+    },
+    {
+      "directory": "external",
+      "backend": "SHA256E",
+      "flag": true,
+      "inside": true,
+      "mock_gets": 1,
+      "exit": 0
+    },
+    {
+      "directory": "external",
+      "backend": "SHA256",
+      "flag": false,
+      "inside": true,
+      "mock_gets": 0,
+      "exit": 1
+    },
+    {
+      "directory": "external",
+      "backend": "SHA256",
+      "flag": true,
+      "inside": true,
+      "mock_gets": 1,
+      "exit": 0
+    },
+    {
+      "directory": "external",
+      "backend": "SHA512E",
+      "flag": false,
+      "inside": true,
+      "mock_gets": 0,
+      "exit": 1
+    },
+    {
+      "directory": "external",
+      "backend": "SHA512E",
+      "flag": true,
+      "inside": true,
+      "mock_gets": 0,
+      "exit": 1
+    },
+    {
+      "directory": "external",
+      "backend": "MD5E",
+      "flag": false,
+      "inside": true,
+      "mock_gets": 0,
+      "exit": 1
+    },
+    {
+      "directory": "external",
+      "backend": "MD5E",
+      "flag": true,
+      "inside": true,
+      "mock_gets": 0,
+      "exit": 1
+    }
+  ],
+  "pin": {
+    "base": "7ef60307792c08d32bf47cc1ea9f8bd4c56d1b18",
+    "diff_sha256": "fe67bafad5c36c47730f2bc1f975df72c88a70f64d98c9c541531789505559dd",
+    "runtime": {
+      "dandi/organize.py": "16082a646ad3fd6377ce092c5edc878b2470ce4f5cb75a3c5e254277a65270ad",
+      "dandi/cli/cmd_organize.py": "f4622b6defbcdf61d40691bc8f6373459c5f51540c1c53de83e042e1eb5356f3"
+    },
+    "tracked_test": {
+      "dandi/tests/test_organize.py": "752fc21448bf5dee072261f32e93bc65b1741e553f4fdfee6685a560ae26fbce"
+    },
+    "untracked": {
+      "dandi/tests/test_organize_identity.py": "bab4961fea0d1bd99b4c0144b4c7d5224c564873f5af7dc94891a917dd160d20"
+    }
+  },
+  "seed": 0,
+  "command": "python -m followup.layouts --cli CLI --out FILE",
+  "inputs": {
+    "followup/layouts.py": "d12db3c194dedda65e9d27ee3e4a624585393822f8f3ba5214860c341c74b349",
+    "followup/pin.py": "5f34b60363c535a2665efc2afc2132599743c245d3f11f01193d07f7c394b48d",
+    "experiments/support.py": "5b98fffe9923919db460cf0433f1eb15280b1e47c0fec1c5fcd9b4d133a9f1e5",
+    "experiments/pixi.lock": "72b91d4a151f60c17a8bd26d857e8e65181813fdb3adaa0e3a8d8cfd90fbfe38",
+    "experiments/annex/pixi.lock": "de9e2da690f45860a403c29b61b1407281e56950372a159ee811c75f036aa7ab"
+  }
+}

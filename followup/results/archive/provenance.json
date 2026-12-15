@@ -1,0 +1,109 @@
+{
+  "baseline": "72b3188abaeb2a2700b52585c76a557abb80e42d",
+  "code": {
+    "experiments/annex/pixi.lock": "de9e2da690f45860a403c29b61b1407281e56950372a159ee811c75f036aa7ab",
+    "experiments/annex/pixi.toml": "7c2d1093c6008c0e02780a621b44e94aa591f7aac7a49b6775c2030999ca80e6",
+    "experiments/pixi.lock": "72b91d4a151f60c17a8bd26d857e8e65181813fdb3adaa0e3a8d8cfd90fbfe38",
+    "experiments/pixi.toml": "d6f8ff2445bf95c33f2324ebfac52bdcbd3544130e8fccb322f4544883732c1e",
+    "experiments/support.py": "5b98fffe9923919db460cf0433f1eb15280b1e47c0fec1c5fcd9b4d133a9f1e5",
+    "followup/archive/__init__.py": "c3baad1e7c2654289e852e096e643d5d17dc3111a7421ac975b0b2793ee66c8b",
+    "followup/archive/annex.py": "a99de7a4ff469d20a39796c73c9ec1930b6e8754120466f7f3a56f8a792590de",
+    "followup/archive/check.py": "04bc89f891c0c15d774542bf0774406afd12f86351271b8e729389d29be3f9a9",
+    "followup/archive/fixtures.py": "55e12ec2749ba3473489a199a01665cf04b0e870ac1bf3fec8e9ff75064370ec",
+    "followup/archive/observe.py": "11bacb47411be1e56ef635557c176edbaef2e3b9eb72081fd3acea56e359d852",
+    "followup/archive/run.py": "ecc05911e1c3401df8c1043ebecd7fc15676b4c3f0d7795737d48f38fc262a1b",
+    "followup/archive/test_archive.py": "5b8916be7425cf07066bb8c203dc7be5ea41b433533f24c061f37e80ea937dcb",
+    "followup/pin.py": "5f34b60363c535a2665efc2afc2132599743c245d3f11f01193d07f7c394b48d",
+    "lookup/acquire.py": "e9c1419e85cc33dece492344552bf3b39cf82d4a782d2b4d861513b9f9b1e36d",
+    "lookup/provenance.py": "774748c14f7e1a04931aa32f0e11063d6d62a8816f99fa7fcdd765ae96c1c9e4"
+  },
+  "command": "pixi run --locked --manifest-path experiments/pixi.toml python -m followup.archive.run --cli CLI --manifests DIR --live --output OUT",
+  "cpu": "arm64",
+  "environment": {
+    "click": "8.5.1",
+    "dandi": "0.85.0",
+    "h5py": "3.16.0",
+    "pynwb": "4.2.0",
+    "requests": "2.34.2"
+  },
+  "fixtures_sha256": {
+    "different-000246": "8e25693b4f89f612945aecc65c7fb2f592143d02653a41ed8a66fc90bcc068b0",
+    "different-001250": "60fa1bf0640098b2e01d9e28d995e827f5e1ce4cf35f753f05a36c70e47ae17e",
+    "mixed": "7c114bb8666e6bdce1cba00acc01a35ffe60b02c577eb316abadbfcb3d5128f1",
+    "repeat-001092": "4d259a3f7842501ed7b9c9be60f7946688dbb84141f64ad08e121578e1054b1f",
+    "repeat-001460": "8f71a14f9d6e3f0091e32756cf30a005b7d9ffefb63d5f484e123d7ac8a9232f",
+    "repeat-001706": "ac5aba2b90f48944f4430b83b792aeeadd881d91b3b4e61957c8655e53d229d4",
+    "session-conflict": "2eee26010cff069c74816977f5277eaa67636d92c3c28a8b47d311f127881f05",
+    "session-match": "b2353500073c67da3e40add7edf9fe45346ccf977865e7e82b222203bd71595b",
+    "synthetic": "144dcd5e747ea9de9badf24b28aaf91a1d2fc22cc726b0dcd46e9c8a1d1cfc30",
+    "synthetic-prior": "bc4ee3cc8499a855acc1b6754de700890c3dde455f4ca1ab4853f04cddf66480"
+  },
+  "flags": [
+    "--required-field=session_id",
+    "-J 1",
+    "-f copy"
+  ],
+  "git_annex": "10.20260901-g29d2c4f5723a6bc5dc380b5fd75b4e60aad6e4e1",
+  "index_sha256": "4482a953d2b84387e94caebd626df2a8adf52bb8f0e33893518fc912722590e0",
+  "interval_seconds": 1.01,
+  "limit": 13,
+  "live": true,
+  "manifests": {
+    "000246": [
+      2868,
+      "248d31da2c44e8688eec5f97472a886bc87b39cee3e84dc1d832b0bf48997175"
+    ],
+    "001092": [
+      3,
+      "1ff85281d2f77b1b1f81982f5631b28fbeb93072915d3eaa550a5761372a89a6"
+    ],
+    "001250": [
+      121,
+      "e942c759c269ef6a4250781e84b560702746fe347f69e6051f00ada6303ed531"
+    ],
+    "001460": [
+      2,
+      "4be0d87b20db026211972fa90dd107d6dfdb146d38b1924154e423d83f07a8e2"
+    ],
+    "001538": [
+      1288,
+      "46c5b289cc83df497aa4bd07736f0b75945ef1b396f22345c0f688dc3ce5e8c5"
+    ],
+    "001706": [
+      2,
+      "be5e6294e7072f3f93d6913397becda30bb7049b6d21286ed99d517260a0a1cb"
+    ]
+  },
+  "offline_report_refresh": {
+    "at_acquisition": {
+      "README.md": "48918034fe264560fbb921a8deba29f2964bd35b9fe96145e24041629e86e5d6",
+      "followup/archive/check.py": "6cf04e7b4d3c7dd29964d9699a91de0bf95a740beefee2027f183edf0dbd1c10"
+    },
+    "change": "Format the report generator and clarify the limits of this sample. Retain both measurement tables.",
+    "command": "python -c 'from followup.archive.check import DEFAULT, report; report(DEFAULT)'"
+  },
+  "os": "Darwin",
+  "outputs": {
+    "README.md": "79a446d9801e411c8d6dc361f3125c911078f20c047cb192f6a2c63865023157",
+    "requests.csv": "4030d5aed67dbad3c50d67ee6baea8ba942d4c5f2b23c4a568cba536245dafd8",
+    "trials.csv": "2f64d62111e6e39dbb8276f5dfea1045683dfcef0f62b1f6250ff5d633af0411"
+  },
+  "pin": {
+    "base": "7ef60307792c08d32bf47cc1ea9f8bd4c56d1b18",
+    "diff_sha256": "fe67bafad5c36c47730f2bc1f975df72c88a70f64d98c9c541531789505559dd",
+    "runtime": {
+      "dandi/cli/cmd_organize.py": "f4622b6defbcdf61d40691bc8f6373459c5f51540c1c53de83e042e1eb5356f3",
+      "dandi/organize.py": "16082a646ad3fd6377ce092c5edc878b2470ce4f5cb75a3c5e254277a65270ad"
+    },
+    "tracked_test": {
+      "dandi/tests/test_organize.py": "752fc21448bf5dee072261f32e93bc65b1741e553f4fdfee6685a560ae26fbce"
+    },
+    "untracked": {
+      "dandi/tests/test_organize_identity.py": "bab4961fea0d1bd99b4c0144b4c7d5224c564873f5af7dc94891a917dd160d20"
+    }
+  },
+  "python": "3.12.16",
+  "seed": null,
+  "started": "2026-12-15T21:31:21.292768+00:00",
+  "timeout_seconds": 10
+}
