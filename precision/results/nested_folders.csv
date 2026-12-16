@@ -1,0 +1,12 @@
+dandiset,scope,label,occupants,any_difference,folders,nwbs,differing_nwbs
+000341,inside-collection,plain,single,0,315,787,0
+000892,inside-collection,other,single,1,1,1,1
+000892,inside-collection,plain,single,0,175,993,0
+000892,inside-collection,plain,single,1,6,6,6
+001470,inside-collection,plain,single,0,20,89,0
+001689,inside-collection,other,single,0,86,86,0
+001765,inside-collection,plain,single,0,8,8,0
+001765,inside-collection,plain,unknown,0,1,1,0
+001840,below-root,plain,single,1,2,10,10
+001893,inside-collection,plain,single,0,28,96,0
+002029,inside-collection,plain,single,0,33,202,0

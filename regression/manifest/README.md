@@ -1,13 +1,15 @@
 # Does preserving dots in labels change decisions in archived layouts?
 
-**Parsing changed for 36 of 240,172 NWBs, with no change to a placement, split or refusal.** The [revised parser](results/summary/parsing.csv) recovered the dotted subject spelling and a previously hidden session label on each of the 36 files.
+**Preserving dots in filenames did not change where the organizer would put a recording or which additions it would refuse.** The [revised parser](results/summary/parsing.csv) recognized the full subject label and a previously hidden session label in 36 of 240,172 NWB filenames.
 All came from Dandiset 000288.
 The earlier [snapshot scan](../../recheck/results/sessions/coverage.csv) found no punctuation in any of these session labels.
-The [nine recorded subject IDs](results/summary/affected.csv) in that draft still had no match to any of its nine folders after normalizing both to the plus spelling.
-All three recording holdouts, three session holdouts and nine new sessions there still split in the primary order.
+The change could not resolve a separate problem in that draft.
+None of its [nine recorded subject IDs](results/summary/affected.csv) matched any of its nine folder names even after allowing for punctuation.
+In the first order we tested, both versions still used a different folder for all three returning recordings, three returning sessions and nine new sessions.
 
-The two working trees gave identical results for all 56,848 holdouts and additions across both orders and all three evidence conditions.
-With readable evidence, 43 of 10,538 recording holdouts still split in each order.
+Across the full snapshot, the two revisions agreed on all 56,848 simulated additions in both orders and under all three assumptions about access to earlier IDs.
+When the organizer could read those IDs, it still put 43 of 10,538 returning recordings in a different folder in each order.
+The table shows the results with earlier IDs available.
 
 | Trial | Eligible | Reused | Split | Blocked |
 | --- | ---: | ---: | ---: | ---: |
@@ -15,7 +17,8 @@ With readable evidence, 43 of 10,538 recording holdouts still split in each orde
 | Whole session, each order | 7,420 | 7,416 | 3 | 1 |
 | New session, primary | 20,651 | 20,360 | 282 | 9 |
 
-Both versions refused 5 of 618 existing-layout batches and 77 of 281 mixed arrivals.
+Both versions stopped in five of 618 attempts to organize a Dandiset from scratch.
+They also blocked 77 of 281 simulated additions to folders that had held recordings with different IDs.
 All 637 ordinary new subjects stayed separate and then reused their folders.
 Incremental placement matched the batch result for all 21,337 simulated subjects across 637 new Dandisets in each order.
 Both versions refused all 596 deliberately conflicting session IDs, which the initial lookup revision accepted.

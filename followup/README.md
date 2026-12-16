@@ -12,6 +12,10 @@ Different IDs alone cannot establish whether two recordings came from different 
 
 ## What changed in the four workflows?
 
+The revised organizer kept ordinary additions for new subjects separate and reused the right folder when those subjects returned.
+When the organizer could read earlier IDs, adding files in stages produced the same layout as adding them all at once.
+This held for all 637 ordinary sequences in new Dandisets.
+
 | Workflow | Actual CLI on synthetic NWB files | Actual label routine with modeled metadata |
 | --- | --- | --- |
 | [Existing layouts](results/trials/README.md#existing-layouts) | The validators gave four hints and one warning for five files. A conflicting batch stopped. | [Five of 618 root-level batches](results/native/native.csv) stopped, the same five as before. The original 357 drafts with hints still have no required moves from those hints. |
@@ -33,8 +37,11 @@ Correct subject placement can still end in a [filename collision](results/trials
 
 ## How many repeat additions remain blocked?
 
-The table isolates trials where the release reused the correct folder but the earlier proposal blocked the addition.
-It counts each scenario in the primary order only.
+**Reading IDs from earlier recordings restored all 3,402 single-recording additions that the previous proposal blocked and CLI 0.85.0 handled correctly.** Across all 10,538 single-recording trials, the revised organizer still blocked four additions.
+It reused the right folder in 10,491 cases and placed the same ID in a different folder in 43.
+
+The final column below counts only the additions that the earlier proposal newly blocked.
+It shows how many of those would remain blocked with readable IDs or, separately, under favorable assumptions about archive access.
 
 | Trial | Eligible | Release correct | Earlier proposal newly blocked | Readable prior IDs restored | Optimistic archive restored | Still blocked with readable IDs / archive |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -44,20 +51,19 @@ It counts each scenario in the primary order only.
 
 Two new-session blocks in 001428 concern capitalization.
 Of the 3,402 recording blocks, 3,366 required subject evidence and 36 required only session evidence.
-[Across all eligible trials](results/comparison.csv), including pre-existing conflicts and release splits, readable evidence still leaves 4, 1 and 9 blocked additions respectively, plus 43, 3 and 282 splits.
-For one recording, correct reuse rises to 10,491 because 35 cases the release split also recover.
+[Across all eligible trials](results/comparison.csv), readable IDs also left one whole session and nine new sessions blocked.
+The organizer placed the same ID in a different folder for three whole sessions and 282 new sessions.
+It corrected 35 cases where the release split a returning subject’s recordings across folders.
 
-The CLI’s label routine reproduced the earlier no-evidence and complete-evidence model in all 56,848 comparisons across both orders.
-The revision changes what evidence the CLI can obtain.
-The archive column assumes every needed path is visible as a suitable dropped link and every eligible snapshot record was already available.
+The [archive estimate](METHODS.md#interpret-the-lookup-scenarios) assumes every needed path is visible as a git-annex link with missing content and every eligible snapshot record was already available.
 It describes an optimistic recovery scenario.
 The snapshot cannot tell us how often a user has those links, has uploaded the files or has a usable cache.
 
 ## What did the public API verify?
 
-In [ten paired live tests](results/live.csv) across seven public drafts, default mode made zero requests and refused every addition with dropped content.
-With `--archive-lookup`, the CLI accepted **four matching subjects and one matching session** and rejected **all five conflicts**.
-The 15 GETs covered 12 distinct paths.
+**Opting in to archive lookup let five valid additions proceed and stopped all five conflicts.** In [ten paired live tests](results/live.csv) across seven public drafts, the CLI verified four matching subjects and one matching session with `--archive-lookup`.
+With lookup off, it made zero requests and refused all ten additions because the earlier files were unavailable locally.
+With lookup enabled, the CLI made 15 requests covering 12 distinct paths.
 Median request time was 91.8 ms, with a range of 82.6–148.3 ms.
 Successful commands with one, two and three prior links took 119–168, 199–225 and 341 ms respectively, excluding deliberate rate limiting and interpreter startup.
 
@@ -75,12 +81,16 @@ A conflict on the first request stopped further work.
 
 ## What does the local check cost?
 
-[Measured medians](results/timing/README.md) for a hyphenated subject label, in milliseconds.
-Getter time covers prior files in a running interpreter.
-Fresh processes include startup and copying.
-The paired change uses successful additions on the unchanged PR at `7ef60307` as the control.
+**Caching helped most when a folder already held many recordings.** With 100 earlier files, adding one more took 2.03 seconds with an empty cache and 0.80 seconds with the metadata cached.
+With five earlier files, it took 0.94 and 0.70 seconds respectively.
+The 100-file case had only one run per condition.
 
-| Prior files | Getter cold / primed | Fresh default cold / primed | Fresh flag cold / primed | Cold default change |
+The [table](results/timing/README.md) shows times in milliseconds for a hyphenated subject label.
+The first column of times covers the metadata check alone.
+The next two include startup and copying with archive lookup off or on.
+The last compares the default command with the original proposal.
+
+| Prior files | ID check, cold / cached | Default command, cold / cached | With lookup, cold / cached | Change with an empty cache |
 | ---: | ---: | ---: | ---: | ---: |
 | 1 | 9.13 / 0.14 | 960 / 759 | 935 / 740 | +39 ms (+4.2%) |
 | 5 | 40.35 / 0.64 | 942 / 701 | 937 / 721 | +57 ms (+6.4%) |
@@ -88,7 +98,6 @@ The paired change uses successful additions on the unchanged PR at `7ef60307` as
 | 100 | 864.09 / 12.96 | 2,026 / 797 | 1,955 / 709 | +1,034 ms (+104%) |
 
 Five and 43 approximate the median and 95th percentile of the earlier repeat-folder sample.
-Fresh runs had three repetitions per arm, and only one at 100 files.
 Small differences can reflect startup noise.
 The unchanged PR refused the plus cases, so the [complete timing table](results/timing/summary.csv) labels that comparison separately.
 No readable-file trial needed a network request.

@@ -1,0 +1,15 @@
+scope,participant,session,groups,nwbs,drafts
+across,agree,agree,1459,2924,37
+across,agree,missing,50,101,9
+across,all,all,1509,3025,45
+one-draft,agree,agree,9,18,8
+one-draft,agree,missing,928,1858,18
+one-draft,all,all,937,1876,26
+overlap,agree,missing,1,3,2
+overlap,all,all,1,3,2
+repeated,agree,agree,1468,2942,44
+repeated,agree,missing,978,1959,27
+repeated,all,all,2446,4901,69
+within,agree,agree,9,18,8
+within,agree,missing,929,1860,19
+within,all,all,938,1878,27

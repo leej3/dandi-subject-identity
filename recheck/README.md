@@ -12,10 +12,11 @@ It cannot identify individual animals or estimate the frequency of interrupted u
 
 ## Repeated additions
 
-I ran each version on identical synthetic NWBs, retaining the private cache between commands.
-Each row starts with one real copy operation for the indicated batch, then adds one file at a time.
-Each invocation launched a fresh Python process.
-Values are medians of three paired runs, in milliseconds.
+**Saving metadata during import made the next addition faster, especially after a large batch.** After 100 files, the first repeat took 834 ms including startup, down from 1,700 ms.
+The CLI could check all 100 earlier IDs without reopening any of the earlier files.
+The initial import took a little longer.
+
+The [table](METHODS.md#timing-and-io) gives median times in milliseconds for each batch size.
 Arrows go from the previous CLI to the revision.
 
 | Initial batch | First repeat including startup | First repeat inside the CLI | Second repeat inside the CLI | Initial batch inside the CLI |
@@ -26,15 +27,15 @@ Arrows go from the previous CLI to the revision.
 | 100 | 1,700 → 834 | 907 → 42 | 49 → 41 | 971 → 1,026 |
 
 [Fresh-process measurements](results/summary/fresh.csv) include a plain-label control.
-The first repeat after 100 files went from 100 earlier NWBs read to zero.
-The previous CLI cached those 100 reads, so on the second repeat it had only the newest file left to read.
+The previous CLI read all 100 earlier files on the first repeat and cached the results.
+On the second repeat it had only the newest file left to read.
 The revision pays some of that cost up front.
 Priming took about 61 ms for the 100-file batch and about 1 ms for a single file.
 The plain control needed no earlier-file checks and showed about 1 ms of extra command time per addition.
 Small differences in process time are sensitive to startup noise.
 
-**One new recording a week.** I organized one file and then made 52 separate Click calls in the same interpreter, with a new session each time.
-[Five paired sequences](results/summary/weekly.csv) produced these results for the 52 additions, excluding the initial file.
+**For 52 successive additions, caching cut total command time by 38%.** The [median time](results/summary/weekly.csv) fell from 1.211 to 0.753 seconds in a running Python process.
+The revised organizer read all earlier IDs from the cache.
 
 | Measure | Previous | Revised |
 | --- | ---: | ---: |
@@ -45,7 +46,6 @@ Small differences in process time are sensitive to startup noise.
 | Prior-file cache hits out of 1,378 checks per sequence | 1,326 | 1,378 |
 | Earlier files read / file opens per sequence | 52 / 208 | 0 / 0 |
 
-That is a **38% reduction in total command time** inside a running interpreter.
 The CLI still checks every earlier recording, so the number of checks grows with the folder.
 In separate fresh-process controls, all four normal transfer modes reused cached metadata, up from symlink alone.
 Changed files invalidated the cache.
@@ -59,10 +59,9 @@ These [legacy-folder tests](results/summary/legacy.csv) exclude live network tra
 
 ## Results from the four workflows
 
-[The actual command tests](controls/README.md) used small, real synthetic NWBs.
-The larger replay called each CLI's label routine with metadata derived from the frozen December 15 manifests.
-The latter measures assignment decisions under explicit evidence assumptions.
-It does not reconstruct original NWB contents or historical cache availability.
+**The revised organizer caught conflicts in older session names while preserving the earlier placements for returning subjects with readable IDs.** The [command tests](controls/README.md) and [snapshot comparison](METHODS.md#what-the-comparison-counts) cover different parts of that decision.
+The snapshot shows how the organizer would place files under the stated assumptions about earlier IDs.
+It cannot tell us what was in a user’s cache.
 
 | Workflow | Result with readable evidence |
 | --- | --- |
@@ -79,7 +78,8 @@ The original synthetic controls also reused all nine matching ambiguous labels a
 
 ### Remaining blocks and splits
 
-These are primary-order results with all earlier IDs readable.
+**When the earlier IDs were readable, the organizer never put a returning recording in a folder for a different ID.** A small number of additions still stopped or went into a second folder.
+The table shows the first order we tested.
 A split places the same ID in a different folder.
 A blocked addition stops without placement.
 The scenarios overlap, so adding their denominators would count subjects more than once.
@@ -90,14 +90,15 @@ The scenarios overlap, so adding their denominators would count subjects more th
 | Whole-session holdout | 7,420 | 7,416 | 3 | 1 | 0 |
 | New session | 20,651 | 20,360 | 282 | 9 | 0 |
 
-**What the legacy fix buys.** With no usable prior metadata, recording holdouts blocked rose from 3,441 to 4,037.
-The additional 596 cases span 23 drafts.
-Every one was a valid repeat when the earlier IDs were available.
-I then deliberately changed one character of each incoming session ID while preserving both filename spellings.
-The [previous routine](results/sessions/prior.csv) wrongly reused the session in all 596 tests.
-The [revised routine](results/sessions/proposal.csv) refused all 596.
-This stress test measures protection against a constructed collision.
-None of the 596 original recordings had that injected conflict.
+**Checking older session names prevented conflicts but blocked 596 more valid repeats when earlier IDs were unavailable.** In that situation, the number of blocked recording additions rose from 3,441 to 4,037.
+Those 596 additions spanned 23 drafts.
+All succeeded when the earlier IDs were readable.
+
+We also tested what would happen if each incoming recording had a different session ID that produced the same filename label.
+The [previous organizer](results/sessions/prior.csv) grouped the two IDs together in all 596 cases.
+The [revision](results/sessions/proposal.csv) blocked all 596.
+We [introduced those conflicts for the test](METHODS.md#what-the-comparison-counts).
+None was present in the original recordings.
 
 Reversing the holdout order added 588 blocks without evidence.
 With optimistic snapshot evidence, the primary results stayed unchanged and four reversed recording holdouts became blocked.
@@ -131,7 +132,7 @@ With default filename selection, two otherwise valid additions still targeted th
 
 ## What changed for the archive?
 
-[Ten live pairs](results/summary/live.csv) across seven public drafts retained all five matches and five refusals.
+**Looking up a whole subject reduced the number of requests but increased the amount of data transferred.** In [ten live comparisons](results/summary/live.csv) across seven public drafts, both versions accepted five matches and refused five conflicts.
 Each revised flag invocation made one GET, down from 15 total GETs to 10, with no retries.
 The default made zero GETs and refused all ten dropped-link additions.
 The opt-in command also checks an ambiguous subject when the local files are readable.

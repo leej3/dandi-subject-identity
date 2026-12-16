@@ -1,0 +1,12 @@
+comparison,outcome,drafts,pairs,ids,nwbs,shared_pairs,separate_pairs,one_literal_plus
+observed,same_folder,6,10211,281,573,10211,0,0
+exact,legacy,2,2,4,69,2,0,0
+exact,plus,3,17,34,351,2,15,15
+exact,both,2,2,4,69,2,0,0
+exact,only_legacy,0,0,0,0,0,0,0
+exact,only_plus,1,15,30,282,0,15,15
+lower,legacy,4,4,8,73,3,1,0
+lower,plus,5,19,38,355,3,16,15
+lower,both,4,4,8,73,3,1,0
+lower,only_legacy,0,0,0,0,0,0,0
+lower,only_plus,1,15,30,282,0,15,15

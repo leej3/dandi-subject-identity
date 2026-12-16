@@ -5,24 +5,21 @@ Only the data owner can say whether two recorded IDs refer to one animal.
 
 ## Where the proposed checks help
 
-The December 15 snapshot covers 982 public drafts, including 639 with NWB files.
-The [357 drafts with naming hints](results/existing-layouts/README.md) need no moves because of those hints.
-Organizing from scratch is different.
-Of 618 drafts with known IDs in root subject folders, five would stop for collisions.
-CLI 0.85.0 would group distinct IDs in two.
+**The proposal would stop users from accidentally grouping different IDs when organizing a Dandiset from scratch.** Of 618 drafts with known IDs in top-level subject folders, five would stop because different IDs could produce the same label.
+CLI 0.85.0 would group distinct IDs together in two of those drafts.
+For existing files, the [spelling suggestions in 357 drafts](results/existing-layouts/README.md) require no moves.
 
-In [mixed-folder holdouts](results/returning-subjects/README.md), the release would put a different ID into an occupied folder in five of 281 trials across three drafts.
-The proposal prevented all five.
-These include both directions of each collision in 000246 and 001250.
-These trials simulate alternative histories of the same folders.
+**The proposal also prevented five wrong placements when we added recordings to existing folders.** In [281 simulated additions](results/returning-subjects/README.md) across folders that had held several IDs, CLI 0.85.0 grouped different IDs five times across three drafts.
+These included adding the recordings in either order in 000246 and 001250.
 
-A [deliberate test](results/new-subjects/README.md) also exposed a gap.
-In nine drafts, 101 plain folder names differed from every recorded ID in their draft.
-When we used each name as a new ID, both policies grouped it with a different ID in all 101 trials.
-Checking every candidate with complete evidence caught all 101.
-We do not know how often anyone would choose those IDs.
+**The proposal could still put recordings with different IDs together when the folder label contained only letters and digits.** We found 101 such labels in nine drafts that differed from every recorded participant ID in the same draft.
+When we [simulated adding a recording for each label](results/new-subjects/README.md), both policies chose the conflicting folder all 101 times.
+A separate model that checked every candidate folder blocked all 101 additions when the earlier IDs were readable.
+We cannot tell how often someone would choose those IDs.
 
 ## What happens to repeat recordings?
+
+**Without the IDs of existing recordings, the proposal would block thousands of additions the release handled correctly.** For a single recording, access to the archive could resolve up to 3,392 of 3,402 such cases under the assumptions below.
 
 | Separate trials | Eligible | Release reuses correctly | Proposal newly blocks | Optimistic Archive restores |
 | --- | ---: | ---: | ---: | ---: |
@@ -44,6 +41,13 @@ At 50% independent coverage per file for each source, a cache alone would restor
 Adding the Archive raises that to 1,259.
 Actual coverage is unknown.
 The [cache experiment](results/experiments/README.md) found a normal hit only for symlinks among four explicit modes.
+
+## Scope of this comparison
+
+The [December 15 snapshot](METHODS-v2.md) covers 982 public drafts, including 639 with NWB files.
+We simulated different orders of arrival for the same recordings.
+The trials show where the original proposal would place a file under each condition.
+They cannot tell us how users originally organized those files.
 
 ## Recommendation
 

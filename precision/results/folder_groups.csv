@@ -1,0 +1,11 @@
+label,occupants,missing_participant,any_difference,literal_id,folders,nwbs,differing_nwbs
+other,mixed,0,0,absent,1,55,0
+other,mixed,0,0,here,1,14,0
+other,mixed,0,1,here,1,2,1
+other,single,0,0,absent,7684,25272,0
+other,single,0,0,here,1633,47752,0
+other,single,0,1,absent,67,94,94
+plain,mixed,0,1,absent,49,430,430
+plain,single,0,0,here,10934,161894,0
+plain,single,0,1,absent,52,66,66
+plain,unknown,1,0,absent,2,2,0

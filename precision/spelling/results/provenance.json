@@ -1,0 +1,30 @@
+{
+  "base": "72b3188abaeb2a2700b52585c76a557abb80e42d",
+  "command": "pixi run --locked python -m precision.spelling --out OUT",
+  "ijson": "3.6.0",
+  "implementation": {
+    "audit/common.py": "b194479fd91f8a85aa1b959139550001cf010a3cdf91649249cc0acce44a2d6e",
+    "audit/prepare.py": "cee74b01fa4e23ef719a246f5963ce4760040455991516454c4e2707a75b3f1d",
+    "pixi.lock": "5afba123ca189f5ba80610ab5028c35115b501d875e27d8791de07c7cc8aa6b9",
+    "pixi.toml": "47355f1b74442c050c2de7343df824ae3ab3b7e66d8b6e15112e65a3902e7815",
+    "precision/spelling/__init__.py": "412ecd244599d2155a55e7b51a3036456c5ce4011074ac2bd2c8726ad4f85ca7",
+    "precision/spelling/__main__.py": "335b0bb7b571cc9293ae4823f88535e19da1d5c80ca22aa57421c35ebde74ef7",
+    "precision/spelling/test_spelling.py": "10ada312f3fe2f2e6b146c355c619d888c17fc74f34378eb2944a44e5503d39e",
+    "scripts/prepare.py": "44122246ba274abf27520c9820bc9d0ede27d83f7d9d91103c19a80c198e0f3d"
+  },
+  "inputs": {
+    "data/layouts.jsonl.gz": "4d36da6226a18eedec0161ca21524ad1be03bf78cb5928598508f2a84ce5bb00",
+    "data/provenance.json": "49a644ca1d06b39e242a31c0897c735b6e1b0a7975e93e648e0581c7b5999270"
+  },
+  "outputs": {
+    "drafts.csv": "b582aa761bb0b0a36786edaf1ac32d1b8f13711cd09f7049c01672c743f975bd",
+    "summary.csv": "0e7e74a41ba3360cd86f1da5671b830768d64cce3caf448e728229eaed37f641",
+    "transitions.csv": "220caa0e64d8d54929c77ec82f8ecac7b955554fdb8c6b98c589b33462cade45"
+  },
+  "parameters": {
+    "audit_revision": "5d4f73ea289786aa437cefcecdcb9770a6c3a90f",
+    "scope": "Every pair of known participant IDs on direct root subject NWBs per draft"
+  },
+  "python": "3.12.16",
+  "seed": null
+}

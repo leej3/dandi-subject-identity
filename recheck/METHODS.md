@@ -66,6 +66,11 @@ The archive fixtures use the [locked annex environment](../experiments/annex/pix
 
 ## What the comparison counts
 
+The command tests ran on small synthetic NWB files.
+For the larger comparison we supplied each version of the CLI with IDs derived from the December 15 archive records.
+These trials examine how the label assignment code responds to the IDs available in each scenario.
+They cannot establish what IDs an original NWB file contained or whether a user had already cached them.
+
 - The [replay](replay.py) uses the earlier scenario generators and scoring routines.
   It verifies each relevant manifest against the original index.
   The additional [scan](sessions.py) verified all 982 indexed counts and hashes, including the drafts without NWBs.
@@ -100,8 +105,12 @@ The archive fixtures use the [locked annex environment](../experiments/annex/pix
 
 The [weekly driver](weekly.py) pairs identical input bytes with separate cache homes for each revision and repetition.
 Both commands use copy mode, one job, an explicit session field and no Git index.
-Three fresh-process pairs per size start with one batch and add two more recordings, one at a time.
-A separate five-pair test uses 53 successive one-file invocations in a running interpreter.
+For each batch size we ran three pairs of tests.
+Each test copied the initial batch and added two more recordings, one at a time.
+Every command started a fresh Python process but retained the same private cache for that test.
+To simulate one new recording a week, we ran five pairs of tests in running Python interpreters.
+Each test organized one file and then made 52 more calls to the CLI, each with a new session.
+The total excludes the initial recording.
 The 52 subsequent calls per sequence supply the pooled median and interpolated 95th percentile.
 There is no simulated week-long cache expiration.
 The sequence totals are medians across the five chains.

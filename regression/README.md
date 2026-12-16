@@ -1,20 +1,16 @@
 # Did the two identity fixes change other decisions or slow down additions?
 
-**Both failures now stop before an incorrect placement.** The four workflows produced the same placements, splits and refusals as before.
+**The CLI now stops when an old JSON export gives the wrong ID or a dot in a filename hides a session conflict.** The four workflows produced the same placements, splits and refusals as before.
 For 52 successive NWB additions, median total command time changed from 754 to 755 ms.
 Verifying a supplied JSON export has a separate cost.
 With 101 records it added 15 ms with a warm metadata cache and 833 ms with an empty one.
 
-This December 16 comparison uses the [previous working tree](../recheck/revision.json) and the [revised working tree](revision.json) at the same CLI base, `3cac2f91`.
-The respective diff hashes begin with `ee21d7e9` and `92bb2df0`.
-The [previous report](../recheck/README.md) measures the gains from cache priming and the legacy session check.
-This run isolates the two subsequent fixes.
+The [previous report](../recheck/README.md) covers the gains from caching and checking older session names.
+This December 16 comparison isolates the two subsequent fixes.
 
 ## Direct tests of both failures
 
-I ran the organizer on real synthetic NWBs using the [same 17 scenarios](../recheck/edge/README.md) with archive lookup off and on.
-[Four of 34 outcomes changed](results/summary/resolved.csv), exactly the two cases below in both modes.
-Each refused addition left the original recording intact and added no file.
+**Both fixes protected the original recording and prevented the new file from being added, whether archive lookup was on or off.** [Four of 34 outcomes changed](results/summary/resolved.csv), exactly the two cases below in both modes.
 
 - An old JSON Lines export identified a recording as `A_B` after its ID changed to `A-B`.
   The organizer used to group it with another `A_B` file.
@@ -26,23 +22,19 @@ Each refused addition left the original recording intact and added no file.
   The parser now strips only the final `.nwb`, preserving dots within labels and all later entities.
   It catches the conflict between `D_1` and `D-1` even when different modalities give the recordings distinct filenames.
 
-The [larger synthetic suite](results/controls/) also preserved every decision in 300 Click calls, including setup, with 106 refusals and 129 simulated requests.
-In [five refused calls](results/summary/refusal_order.csv), a different order of checking two files changed the number of HDF5 opens by four, equivalent to one metadata read.
+The [larger set of command tests](results/controls/) also found no change in which additions the organizer accepted or refused.
 
-**Remaining false reuses.** In the [17 scenarios](results/edge/cases.csv), five incomplete-layout cases still grouped different IDs by default.
+**An incomplete checkout can still cause the organizer to group different IDs together.** This happened by default in five of the [17 scenarios](results/edge/cases.csv).
 With lookup enabled, two of those still did so when the draft lacked the missing recording or listed another version of it.
-A Git-tracked omission stopped in both modes.
-One deliberately misfiled plain subject also grouped different IDs in both modes.
-Checking plain subject folders remains outside this comparison.
+If Git tracked the missing path, both modes stopped.
+When we deliberately placed a recording in a folder with the wrong subject ID and a label made up of letters and digits, both modes still put different IDs together.
+The [separate folder audit](../precision/policy/README.md) examines this risk across the snapshot.
 These tests demonstrate failure modes and cannot estimate their frequency.
 
 ## Four workflows
 
-The [manifest replay](manifest/README.md) verified all 982 frozen December 15 manifests and used each CLI's actual filename parser and label assignment with modeled evidence.
-No original NWBs were downloaded.
-[36 of 240,172 filenames](manifest/results/summary/parsing.csv) regained session labels, all in Dandiset 000288.
-None of the 36 had a conflicting session in the replay.
-The [seven outcome tables](manifest/results/capture.json) matched the previous results byte for byte.
+**The fixes preserved every placement and refusal in all four workflows.** The revised CLI recognized session labels that it had missed in [36 of 240,172 filenames](manifest/results/summary/parsing.csv), all in Dandiset 000288.
+None of those sessions conflicted with an existing one in the [simulated additions](manifest/README.md).
 
 | Workflow | Result with prior IDs available |
 | --- | --- |
@@ -54,7 +46,8 @@ The [seven outcome tables](manifest/results/capture.json) matched the previous r
 The [returning-subject trials](manifest/results/summary/paired.csv) below use the primary order with readable evidence.
 A split puts the same ID into another folder.
 A block leaves the incoming recording unplaced.
-The trials overlap and measure recorded IDs, not biological identity.
+The trials overlap.
+They compare recorded IDs and cannot establish biological identity.
 
 | Trial | Eligible | Correct reuse | Split | Blocked |
 | --- | ---: | ---: | ---: | ---: |
@@ -64,10 +57,8 @@ The trials overlap and measure recorded IDs, not biological identity.
 
 ## Repeated additions and JSON verification
 
-The [timing runs](results/weekly/additions.csv) used the same small synthetic files for both revisions on an [Apple M4](results/weekly/machine.json).
-I randomized run order within each pair, used one worker in copy mode, required the session label and kept a separate cache for each chain.
-Archive lookup was off.
-Medians below are in milliseconds.
+**We found no clear slowdown for repeated additions of NWB files.** The median time for 52 additions changed by about 1.5 ms, and neither version reopened earlier files.
+Times in the tables are in milliseconds.
 
 | 52 additions in one running interpreter | Before | After |
 | --- | ---: | ---: |
@@ -90,17 +81,12 @@ The organizer still consults each earlier recording's cache entry.
 | 43 | 905 → 950 | 34.6 → 38.1 |
 | 100 | 929 → 933 | 47.7 → 49.8 |
 
-Each [fresh-process cell](results/summary/fresh.csv) uses five paired runs.
+Starting a [fresh process](results/summary/fresh.csv) also showed no consistent slowdown.
 The largest shift was at 43 files, where paired process times changed by −35 to +141 ms.
-Process times include Python startup and instrumentation.
-Some other computation ran concurrently.
-These small samples can miss modest changes.
+The small samples could miss modest changes.
 
-**A cold export now incurs a real cost.** The [separate cold and warm runs](results/summary/evidence.csv) timed three pairs per condition in running interpreters.
-The cold condition cleared the metadata cache.
-The warm condition populated it before timing.
-The export contains all earlier files and one incoming file.
-The NWB control supplies only the incoming file and checks a legacy folder.
+**Checking an export costs more when the cache is empty.** For 101 records, verifying the IDs added about 833 ms with an empty cache and 15 ms with a warm cache.
+Each missing cache entry requires the organizer to read an NWB file, so the cost depends on file size and storage.
 
 | Input | Cold before → after | Warm before → after |
 | --- | ---: | ---: |
@@ -109,21 +95,46 @@ The NWB control supplies only the incoming file and checks a legacy folder.
 | 101 JSON records | 7.8 → 841.0 | 7.9 → 22.8 |
 | One NWB with 100 earlier files | 822.9 → 838.0 | 25.3 → 24.6 |
 
-The old JSON path trusted the supplied IDs without opening the source files.
-The new path uses the ordinary cached NWB metadata reader on every retained row.
-Each miss reads an NWB, so results depend on the files and storage.
-All 144 trials checked the copied file and original contents by SHA-256.
-The [raw observations](results/evidence/cost.csv) include a separate simulated opt-in NWB control.
+The earlier version trusted the IDs in the JSON export.
+The revised organizer checks every retained row against the current NWB metadata.
 
 ## Public archive
 
-Default mode made no requests and refused all ten additions involving dropped content in the public sample.
+**The fixes preserved all five successful archive matches and all five refusals.** With lookup off, the CLI made no requests and refused all ten additions because earlier files were unavailable locally.
 With `--archive-lookup`, [ten live checks](results/summary/live.csv) returned the same five matches and five refusals, one GET each, no retries and the same decoded response sizes.
 These are single observations per case and include network variation.
 [Snapshot replay](results/replay/trials.csv) used simulated responses.
 In [separate annex tests](results/mixed/trials.csv), a single simulated page covered 5, 43 or 100 dropped links.
 Conflicts in the first or last link still stopped the command.
 The [earlier methods](../recheck/METHODS.md) explain the independently sourced links in 001203 and the limits of snapshot-derived evidence.
+
+## Methods
+
+The [previous working tree](../recheck/revision.json) and [revised working tree](revision.json) both started from CLI commit `3cac2f91`.
+The respective diff hashes begin with `ee21d7e9` and `92bb2df0`.
+
+We ran the organizer on synthetic NWB files in the [same 17 scenarios](../recheck/edge/README.md) with archive lookup off and on.
+The larger suite included 300 CLI calls counting setup, 106 refusals and 129 simulated requests.
+In [five refused calls](results/summary/refusal_order.csv), the order of checking two files changed the number of HDF5 opens by four, equivalent to one metadata read.
+
+For the four workflows, we verified all 982 December 15 manifests and ran each CLI’s filename parser and label assignment code with IDs supplied from the snapshot.
+We did not download original NWB files.
+The [seven outcome tables](manifest/results/capture.json) matched the previous results byte for byte.
+
+The [timing runs](results/weekly/additions.csv) used the same small synthetic files for both revisions on an [Apple M4](results/weekly/machine.json).
+We randomized run order within each pair, used one worker in copy mode, required the session label and kept a separate cache for each sequence.
+Archive lookup was off.
+
+We started a fresh process for each of five paired runs at each initial folder size.
+Process times include Python startup and instrumentation.
+Some other computation ran concurrently.
+
+For the [export tests](results/summary/evidence.csv), we timed three pairs per condition in running interpreters.
+We cleared the cache before cold runs and populated it before warm runs.
+The export included all earlier files and one incoming file.
+For comparison, we supplied only the incoming NWB file and checked a folder with an older spelling.
+All 144 trials checked the copied file and original contents by SHA-256.
+The [raw observations](results/evidence/cost.csv) include a separate simulation with archive lookup enabled.
 
 ## Verify or rerun
 

@@ -1,0 +1,9 @@
+dandiset,legacy,plus,location,pairs,ids,nwbs,shared_pairs,separate_pairs,one_literal_plus
+000246,exact,exact,shared,1,2,55,1,0,0
+000952,distinct,distinct,shared,161,61,216,161,0,0
+001063,distinct,distinct,shared,36,72,144,36,0,0
+001250,exact,exact,shared,1,2,14,1,0,0
+001347,distinct,distinct,shared,10011,142,142,10011,0,0
+001428,case_only,case_only,separate,1,2,2,0,1,0
+001702,distinct,exact,separate,15,30,282,0,15,15
+001791,case_only,case_only,shared,1,2,2,1,0,0

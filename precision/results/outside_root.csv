@@ -1,0 +1,11 @@
+scope,label,comparison,layout,nwbs
+below-root,plain,different,outside,10
+inside-collection,other,different,outside,1
+inside-collection,other,exact,outside,86
+inside-collection,plain,different,outside,6
+inside-collection,plain,exact,bids,306
+inside-collection,plain,exact,outside,1869
+inside-collection,plain,unknown,bids,1
+multiple,unassessed,unassessed,bids,212
+none,unassessed,unassessed,bids,3
+none,unassessed,unassessed,outside,2097

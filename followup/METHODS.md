@@ -75,6 +75,11 @@ pixi run --locked --manifest-path experiments/pixi.toml python -m followup.archi
   The [growth replay](growth.py) starts empty, excludes both sides of ordinary label collisions and compares incremental outcomes and a complete batch with [the earlier sequences](../results/new-dandisets/batches.csv).
   The synthetic CLI tests cover difficult growth sequences separately.
 - The [timing harness](timing/README.md) pairs identical fixtures across three arms.
+  The [local timing table](README.md#what-does-the-local-check-cost) reports median times for a hyphenated subject label.
+  We timed the metadata reader alone in a running interpreter and the full command in fresh processes.
+  Each fresh process included startup and copying.
+  We used three runs per condition except at 100 files, where we used one.
+  For the change with an empty cache we compared paired successful additions against the unchanged proposal at `7ef60307`.
   The [byte counter](io_cost.py) separately exercises eleven of the earlier benchmark cases across all four workflows.
   It skips the deferred plain-label test and the earlier generic broken-link simulation.
   Use `--workflow new-dandisets` to measure a single workflow.
@@ -91,6 +96,11 @@ The three other columns use actual revised label assignment with different callb
 The routine tests the field or fields required for that label.
 A recorded Participant identifier proxies for the NWB subject ID and an explicit Session identifier proxies for its session ID.
 These fields cannot establish what the local getter, BIDS context, extensions or filename generation would have produced for every actual file.
+
+The [repeat table](README.md#how-many-repeat-additions-remain-blocked) counts each scenario in the primary order only.
+We also checked the revised CLI’s decisions against the earlier model with and without readable IDs.
+The results agreed in all 56,848 comparisons across both orders.
+The revision changes how the CLI obtains the IDs it needs.
 
 The [callback counts](results/native/native.csv) cover the root batches and the primary trials that the release handled correctly but the previous proposal blocked for missing evidence.
 They count calls to the modeled provider.

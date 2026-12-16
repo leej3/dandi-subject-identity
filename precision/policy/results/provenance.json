@@ -1,0 +1,40 @@
+{
+  "base": "72b3188abaeb2a2700b52585c76a557abb80e42d",
+  "command": "pixi run --locked python -m precision.policy --cli CLI --manifests DIR --out OUT",
+  "ijson": "3.6.0",
+  "implementation": {
+    "audit/common.py": "b194479fd91f8a85aa1b959139550001cf010a3cdf91649249cc0acce44a2d6e",
+    "audit/prepare.py": "cee74b01fa4e23ef719a246f5963ce4760040455991516454c4e2707a75b3f1d",
+    "experiments/pixi.lock": "72b91d4a151f60c17a8bd26d857e8e65181813fdb3adaa0e3a8d8cfd90fbfe38",
+    "experiments/pixi.toml": "d6f8ff2445bf95c33f2324ebfac52bdcbd3544130e8fccb322f4544883732c1e",
+    "experiments/support.py": "5b98fffe9923919db460cf0433f1eb15280b1e47c0fec1c5fcd9b4d133a9f1e5",
+    "pixi.lock": "5afba123ca189f5ba80610ab5028c35115b501d875e27d8791de07c7cc8aa6b9",
+    "pixi.toml": "47355f1b74442c050c2de7343df824ae3ab3b7e66d8b6e15112e65a3902e7815",
+    "precision/policy/__main__.py": "f118a5e755f43802961800ee092bc7fa1a0ffd9a91f6fdca0617f19d8cc1dbe3",
+    "regression/manifest/stream.py": "a209cdbf4098aaf2bda7efc3665d1188b06208aa57f5533506900059ed308fac",
+    "scripts/prepare.py": "44122246ba274abf27520c9820bc9d0ede27d83f7d9d91103c19a80c198e0f3d"
+  },
+  "inputs": {
+    "data/index.json": "4482a953d2b84387e94caebd626df2a8adf52bb8f0e33893518fc912722590e0",
+    "data/layouts.jsonl.gz": "4d36da6226a18eedec0161ca21524ad1be03bf78cb5928598508f2a84ce5bb00",
+    "regression/revision.json": "716ffd03b71407e14ff8c0fdbd5146b1d1f5eabd6f5900dbcf2f74c4cf1b5cd6",
+    "results/new-subjects/paired.csv": "1fd48e0ef0478e695ceb6e5c18e640317854582c604a2730ab2842d0df333c78"
+  },
+  "outputs": {
+    "placements.csv": "4cf1278d3e342e43b46f776887ab30a7c9a2cf1285b7471f67fe50585775c6ee"
+  },
+  "parameters": {
+    "naming": [
+      "required-session",
+      "default"
+    ],
+    "organize": {
+      "release": "ea1e824cc2aa8a6d80ce5fb25a965698aff1df26b41c6441de7551de57597663",
+      "revised": "39ae4c176bce114b94536c2525dcc268419aa7225e1340d3908e3cc359043288"
+    },
+    "release": "fe0e3d15f3de2bc403f98fe1fc8563a3222cb9bf",
+    "revised": "89499b0c30ce25110b466f7b860583a5282d48b5"
+  },
+  "python": "3.12.16",
+  "seed": null
+}
