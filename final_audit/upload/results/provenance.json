@@ -1,0 +1,27 @@
+{
+  "commits": {
+    "prior": "8c66d49ef1588110eac015ce5d629c6a0eeee316",
+    "revised": "7f05857b26057c715b69ee683a081eed010b152f"
+  },
+  "hashes": {
+    "experiments/support.py": "5b98fffe9923919db460cf0433f1eb15280b1e47c0fec1c5fcd9b4d133a9f1e5",
+    "final_audit/annex/measure.py": "db7b6cfa0b2396705e5278aeb3744444a522d90f12d7525378120606bcca4511",
+    "final_audit/upload/run.py": "d8235ed077c3aecfb6f60fc410cf606fe96766cbbe6295054a45093a2101404c"
+  },
+  "outputs": {
+    "trials.csv": "2a083aeb6359c649ac47e10bab3526afb0fb047f0abd3df8e8cbd64a0094b3e4"
+  },
+  "setup": {
+    "organized": 56,
+    "python": "3.12.9",
+    "requests": 0,
+    "versions": {
+      "click": "8.5.1",
+      "dandischema": "0.14.0",
+      "fscacher": "0.5.0",
+      "nwbinspector": "0.7.2",
+      "pynwb": "4.2.0",
+      "requests": "2.34.2"
+    }
+  }
+}
