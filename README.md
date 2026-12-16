@@ -1,90 +1,169 @@
-# When can DANDI reuse a subject folder?
+# When can `dandi organize` reuse a subject folder?
 
-**[Latest results from the CLI with metadata lookup](followup/README.md)**
+**Keep existing folder names.** When a label could stand for more than one ID, compare the incoming ID with the original IDs on every recording that uses that label.
+If the IDs conflict or the evidence is incomplete, stop and explain what needs checking.
 
-The organizer reused the correct folder in all nine repeat tests and stopped all eleven tests with different IDs.
-In ten live tests with unavailable recordings, opt-in archive lookup accepted five matches and rejected five conflicts.
-Each request took a median of 92 ms.
-The CLI checks one path per request, so a folder with many unavailable recordings can take several seconds.
-[Recreate the two CLI revisions](CLI-REVISIONS.md) or [inspect the live results](followup/results/live.csv).
+In our replay, the proposed checks prevented all five wrong matches in 281 simulated additions to previously mixed folders.
+For returning subjects, looking up earlier IDs reduced blocked additions from **4,037 to four** across 10,538 single-recording trials.
 
-## What happens when only the input metadata is available?
+[Latest results](regression/README.md) · [Guide to the investigation](#guide-to-the-investigation) · [Reproduce the results](#reproduce-the-results)
 
-**Keep existing names and check the original ID before reusing an occupied folder.** In a replay of 10,538 repeat additions, the proposed checks blocked 3,402 cases where CLI 0.85.0 would have reused the right folder.
-A separate test found that even plain alphanumeric folder names can conceal a different recorded ID.
+## Why the folder name can be misleading
 
-[Read the short reviewer summary](REVIEW.md) · [Methods and denominators](METHODS-v2.md) · [Original December 15 audit](https://github.com/leej3/dandi-subject-identity/tree/v1.0.0)
+In [Dandiset 001250](https://dandiarchive.org/dandiset/001250/draft), two subject IDs that differ only in their separators shared a folder.
+Consider two shorter, invented IDs.
+Both `Mouse-7` and `Mouse_7` can produce the older folder name `sub-Mouse-7`.
+[DANDI CLI #1981](https://github.com/dandi/dandi-cli/pull/1981) proposes using `+` for punctuation in new labels while preserving existing names.
+Both IDs would still produce `sub-Mouse+7`.
 
-These are metadata simulations and controlled CLI experiments for [DANDI CLI #1981](https://github.com/dandi/dandi-cli/pull/1981).
-No user activity was observed.
-Different recorded IDs can describe one biological subject.
+When both recordings arrive together, the organizer can compare their original IDs.
+When one arrives later, the folder name alone cannot tell us which ID was used for the first recording.
+Only the data owner can say whether two spellings refer to the same animal.
 
-## Which decisions change?
+## What did we find?
 
-Each command below runs independently on the [frozen layout tokens](data/layouts.jsonl.gz).
-The [shared decision model](audit/model.py) has separate [tests against recorded CLI placements](tests/test_replay.py).
+We examined [982 public draft Dandisets on December 15, 2026](METHODS-v2.md#scope-and-provenance), including 639 with 240,172 NWB files.
+Where the [archive metadata](METHODS-v2.md#frozen-inputs) listed a single participant ID, we used it as a proxy for the subject ID in the file.
+We simulated additions to those layouts because the archive cannot tell us how people originally organized their files.
 
-| Command | Inputs and implementation | Results and short answer |
+**Existing layouts.** The proposed validator would suggest different spellings for [175,305 paths in 357 drafts](results/existing-layouts/README.md).
+None of those suggestions requires a move.
+Organizing from scratch would expose collisions in 5 of 618 drafts with known IDs in top-level subject folders.
+
+**Folders that already held different IDs.** We set aside the recordings for one ID at a time and simulated its first arrival.
+In [281 trials](recheck/results/native/decisions.csv), CLI 0.85.0 grouped different IDs five times across three drafts.
+The [latest revision](https://github.com/dandi/dandi-cli/commit/89499b0c30ce25110b466f7b860583a5282d48b5) kept 204 additions separate and refused 77, including all five wrong matches.
+
+### How often could a returning subject reuse the right folder?
+
+We set aside one recording or a whole session and tried to add it back.
+We also simulated a new session for an existing subject.
+The [latest replay](regression/manifest/README.md) ran the CLI’s label assignment code with and without access to IDs from earlier recordings.
+
+| What we added | Trials | Correct reuse without earlier IDs | Correct reuse with earlier IDs | Splits with IDs | Blocks with IDs |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| One recording | 10,538 | 6,458 | **10,491** | 43 | 4 |
+| A whole session | 7,420 | 4,937 | **7,416** | 3 | 1 |
+| A new session | 20,651 | 10,935 | **20,360** | 282 | 9 |
+
+A split puts the same ID in another folder.
+A block leaves the addition unplaced.
+No addition in these three scenarios joined a different ID.
+The scenarios overlap, so the rows should be read separately.
+The [full table](recheck/results/summary/outcomes.csv) also shows the results of reversing the order of the recording and session trials.
+
+<details>
+<summary>Why did earlier reports count 3,402 blocked repeats?</summary>
+
+The [initial checks](followup/README.md#how-many-repeat-additions-remain-blocked) blocked 3,402 single recordings that CLI 0.85.0 would have placed correctly.
+Checking [older session labels](recheck/README.md#remaining-blocks-and-splits) added 596 such cases when earlier IDs were unavailable.
+Together these account for 3,998 of the [4,037 total blocks](recheck/results/native/decisions.csv).
+With earlier IDs available, the organizer accepted all 3,998.
+It also correctly placed 35 recordings that 0.85.0 would have split across folders, leaving four blocks.
+
+</details>
+
+### What happens as a Dandiset grows?
+
+- **A new subject in an existing Dandiset.** All 637 ordinary first additions got separate folders.
+  With earlier IDs available, [correct reuse on the next recording](followup/results/arrivals/README.md) rose from 430 to 637.
+- **A new Dandiset.** We compared adding recordings in stages with organizing them all at once.
+  The layouts matched in [637 of 637 ordinary sequences](followup/results/growth/README.md) with earlier IDs available, up from 395 without them.
+  The [latest replay](regression/manifest/results/summary/paired.csv) confirmed both results.
+
+## What does verification cost?
+
+We timed actual commands on small synthetic NWB files.
+Caching metadata at the destination during import [cut total time for 52 additions by 38%](recheck/README.md#repeated-additions), from 1.21 seconds to 0.75 seconds in one running Python process.
+After an initial import of 100 files, the time to add one recording in a fresh process fell from 1.70 seconds to 0.83 seconds.
+
+The [latest fixes](regression/README.md#direct-tests-of-both-failures) catch stale IDs in JSON exports and session conflicts hidden by dots in filenames.
+In a separate comparison before and after those fixes, median time for the same 52 additions [changed from 754 to 755 ms](regression/README.md#repeated-additions-and-json-verification), with **no earlier files reopened**.
+
+The CLI now verifies the IDs in a JSON export against the current NWB files.
+It uses cached metadata when available and reads each file on a cache miss.
+[Checking 101 records](regression/results/summary/evidence.csv) added 15 ms with a warm cache and 833 ms with an empty cache.
+
+## What if the checkout is incomplete?
+
+**Use a complete local copy when possible.**
+The organizer stops if a relevant path tracked by Git is missing.
+A git-annex link can remain in place even when the file contents are unavailable locally.
+
+Archive lookup is **opt-in**.
+With `--archive-lookup`, the CLI searches the public draft by subject.
+For a file whose content is missing, it checks the draft path and SHA-256 digest against the local git-annex link.
+In [ten live tests across seven drafts](regression/results/live/trials.csv), it accepted five matches and rejected five conflicts, using one request per test.
+With lookup off, the command made no requests and refused all ten additions.
+
+The [snapshot replay](recheck/results/summary/outcomes.csv) suggests archive metadata could resolve **4,023 of the 4,037** blocked single-recording trials if the earlier files had already been uploaded and could be verified.
+We cannot tell how often those conditions held in practice.
+
+In [five tests with incomplete checkouts](regression/results/edge/cases.csv), the default command grouped different IDs.
+Lookup still missed two conflicts because the draft lacked the recording or contained another version.
+A [misfiled recording under a plain alphanumeric label](results/new-subjects/README.md) can also escape checks limited to ambiguous labels.
+These deliberately constructed cases illustrate risks without estimating their frequency.
+
+## Guide to the investigation
+
+Each report describes the revision tested at that stage.
+
+| Question | Results | Methods and evidence |
 | --- | --- | --- |
-| `pixi run --locked existing-layouts` | [Observed paths and fresh batches](audit/existing.py) | [357 drafts get hints](results/existing-layouts/README.md). No hint requires a move. Five root-level batches stop. |
-| `pixi run --locked returning-subjects` | [Recording and session holdouts](audit/returning.py) | [3,402 new blocks in 133 drafts](results/returning-subjects/README.md) for single recordings. |
-| `pixi run --locked new-subjects` | [Unseen IDs and deliberate conflicts](audit/new.py) | [637 ordinary first arrivals succeed](results/new-subjects/README.md). Checking only ambiguous labels misses 101 constructed plain-label conflicts. |
-| `pixi run --locked new-dandisets` | [Growth sequences](audit/growth.py) and [editable synthetic cases](data/sequences.json) | [395 of 637 ordinary sequences](results/new-dandisets/README.md) match batch placement with input evidence alone. All 637 match with complete evidence. |
+| Did the fixes change other decisions? | [Latest regression report](regression/README.md) | [Manifest replay](regression/manifest/README.md) · [Cases that changed](regression/results/summary/resolved.csv) |
+| Did caching help? What if files are missing? | [Cache and checkout study](recheck/README.md) | [CLI controls](recheck/controls/README.md) · [Timing and I/O](recheck/METHODS.md#timing-and-io) |
+| Which repeats can a lookup restore? | [First lookup study](followup/README.md) | [CLI experiments](followup/METHODS.md) · [Archive evidence](followup/archive/README.md) |
+| What would change from CLI 0.85.0? | [Initial comparison](REVIEW.md) | [Trial definitions](METHODS-v2.md) · [Coverage estimates](results/lookup/README.md) · [Benchmarks](bench/README.md) |
+| What was in the public archive? | [Original audit](https://github.com/leej3/dandi-subject-identity/tree/v1.0.0) | [Snapshot methods](METHODS.md) · [Inventory](data/index.json) · [Citation](CITATION.cff) |
 
-Use [paired outcomes](results/returning-subjects/paired.csv), [draft membership](results/overview/membership.csv) and [group overlap](results/overview/overlap.csv) to inspect the denominators.
+## Reproduce the results
 
-## What evidence helps, and how long does it take?
-
-| Question and command | Inputs and implementation | Results and short answer |
-| --- | --- | --- |
-| Can a lookup restore a repeat? `pixi run --locked lookup` | Saved [blocks](results/returning-subjects/blocked.csv), [archive fields](results/returning-subjects/snapshot.csv), [pairs](results/returning-subjects/paired.csv), [sanitized responses](lookup/sample.json) and [coverage model](lookup/analysis.py) | [Up to 3,392 of 3,402](results/lookup/README.md) using optimistic Archive metadata, including session IDs. Historical availability is unknown. |
-| Did the CLI use its cache? `pixi run --locked python -m experiments.check` | [CLI fixtures](experiments/cases.py), [fresh-process worker](experiments/worker.py) and [measurements](results/experiments/cache.csv) | [Only symlinks produced a cache hit](results/experiments/README.md) after normal organization in four explicit modes. |
-| What does a check cost? `pixi run --locked benchmark` | [Synthetic cases](bench/cases.py), [timing harness](bench/run.py), [recorded trials](results/benchmark/samples.csv) and [summary code](bench/report.py) | [Five local subject reads took 0.78 ms](results/benchmark/README.md) on small warm files. API requests took 78–127 ms each in a separate live sample. |
-
-## Reproduce the answers
-
-Run from this directory with Pixi.
-The first install may need package downloads.
-Analysis and verification use no live drafts.
+Run these checks from the repository root with Pixi.
+The first run may download packages.
+The checks use saved observations and make no live archive requests.
+The [revision guide](CLI-REVISIONS.md) shows how to reconstruct each CLI version for fresh measurements.
 
 ```sh
 pixi run --locked baseline
 pixi run --locked prepare
 pixi run --locked verify --clean
-pixi run --locked report
+pixi run --locked python -m followup.verify --clean
+pixi run --locked python -m recheck.report
+pixi run --locked python -m regression.report
 ```
 
-- [Baseline](scripts/analyze.py) checks every [published row](results/public-drafts.csv) against the compact [features](data/features.json.gz).
-  [Preparation](audit/prepare.py) verifies the derived snapshot by default.
-- [Verification](audit/verify.py) copies only the necessary code, locks, fixtures and recorded observations into scratch.
-  It runs the tests and rebuilds the four workflows, lookup estimates and reports.
-  Omit `--clean` to reuse the installed root environment.
-- [Reporting](audit/report.py) reads saved tables.
-  It does not time the CLI or query the Archive.
-- [Benchmarking](bench/README.md) runs the resolver offline by default.
-  Add `--workflow returning-subjects` to time one workflow.
-  To measure the proposal end to end or repeat [CLI validation](experiments/README.md), supply the matching private checkout.
-- [Private regeneration and optional API acquisition](METHODS-v2.md#private-inputs) are separate.
-  The original [methods](METHODS.md), [citation](CITATION.cff) and [baseline hashes](data/baseline.json) identify v1.0.0.
+### Run one part of the original study
 
-### Rebuild one result or add a case
+| Pixi task | Implementation | Saved results |
+| --- | --- | --- |
+| `existing-layouts` | [Validation and batch placement](audit/existing.py) | [Existing layouts](results/existing-layouts/README.md) |
+| `returning-subjects` | [Recording and session trials](audit/returning.py) | [Returning subjects](results/returning-subjects/README.md) |
+| `new-subjects` | [New IDs and spelling conflicts](audit/new.py) | [New subjects](results/new-subjects/README.md) |
+| `new-dandisets` | [Growth sequences](audit/growth.py) | [New Dandisets](results/new-dandisets/README.md) |
+| `lookup` | [Availability estimates](lookup/analysis.py) | [Metadata coverage](results/lookup/README.md) |
+| `benchmark` | [Timing harness](bench/run.py) | [Offline benchmarks](results/benchmark/README.md) |
 
-These commands leave the full results intact.
-The holdout and reporting commands reproduce 36 session-related blocks among 92 trials in one draft.
-The invented pair then tests a spelling collision in both orders without modifying any workflow.
+Run `pixi run --locked <task>` for a full workflow.
+
+<details>
+<summary>Rebuild one result or add a case</summary>
+
+These examples write to a fresh directory under `scratch`.
+The first reproduces 92 trials in Dandiset 001538, including 36 that needed session IDs.
+The second tests an invented spelling collision in both orders.
 
 ```sh
-mkdir -p scratch/example
+mkdir -p scratch
+out=$(mktemp -d scratch/example.XXXXXXXX)
 pixi run --locked returning-subjects --dandiset 001538 --scenario recording \
-  --output scratch/example/returning-subjects
-pixi run --locked report --root scratch/example --workflow returning-subjects
+  --output "$out/returning-subjects"
+pixi run --locked report --root "$out" --workflow returning-subjects
 
-printf '%s\n' '{"separator":["F_1","F-1"]}' > scratch/example/cases.json
-pixi run --locked new-dandisets --cases scratch/example/cases.json \
-  --scenario test-separator-first --output scratch/example/new-dandisets
+printf '%s\n' '{"separator":["F_1","F-1"]}' > "$out/cases.json"
+pixi run --locked new-dandisets --cases "$out/cases.json" \
+  --scenario test-separator-first --output "$out/new-dandisets"
 ```
 
 All four workflows accept repeated `--dandiset` flags and one `--scenario` from the corresponding summary table.
-A subset defaults to `scratch/<workflow>`.
-Use a fresh output directory to keep multiple runs.
-Choose an invented case name and invented IDs for custom sequences.
+
+</details>
