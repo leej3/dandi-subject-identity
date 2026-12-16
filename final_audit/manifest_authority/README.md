@@ -18,7 +18,9 @@ The [proposed CLI][local] checks Git and visible paths without importing either 
 For copies without Git, a future organizer could use a manifest under these conditions.
 
 1. **Establish the source.** Save the complete download during an explicit lookup.
-   Record the archive, Dandiset, version, retrieval time, length and hash separately.
+   Check the paths and IDs against an independent inventory covering the same scope, such as the complete draft API response for that subject.
+   A download URL and a hash cannot show whether a folder was missing at acquisition.
+   Record the archive, Dandiset, version, query, retrieval time, length and hash separately.
    Verify the bytes on reuse and reject unsafe paths, malformed entries and duplicate paths or asset IDs.
    A file supplied without this history could belong to another Dandiset.
 2. **Account for local changes.** Add visible and tracked paths on each run.

@@ -4,6 +4,14 @@ The [regression report](regression/README.md) compares the fixes for exported ID
 The offline reports work without a CLI checkout.
 To rerun the commands on NWB files, use the commits below to reproduce the exact working trees the audit measured.
 
+## Testing a saved inventory and checking for changes
+
+The [manifest study](final_audit/manifest/README.md) uses [CLI revision `a1b9fd08`](https://github.com/dandi/dandi-cli/commit/a1b9fd084bbe7841e86d6fc18c862beda1481e5f).
+Its `dandi/` tree matches `7f05857b` exactly.
+The [offline prototype](final_audit/manifest/snapshot.py) runs in the audit repository.
+The [upload tests](final_audit/manifest_upload/README.md) compare `a1b9fd08` with `8c66d49e` and model the cost and accuracy of alternative checks.
+All commands used synthetic files or saved responses except for the [public measurements](final_audit/manifest_live/README.md).
+
 ## Organizing offline and checking the draft before upload
 
 The [complete checkout tests](final_audit/local_inventory/README.md) and [52-session runs](final_audit/local_cost/README.md) compare `8c66d49e` with `5ab0385d58822ebfcbaaee29b397029a511a97a5`.

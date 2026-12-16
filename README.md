@@ -112,6 +112,19 @@ Lowering only the inventory error to a warning let all six through.
 Only two tests used an independently sourced checksum.
 The [current revision reproduced those decisions offline](final_audit/local_inventory/README.md#did-the-upload-changes-affect-offline-placement) with saved metadata.
 
+## Could a saved list of recordings help without Git?
+
+**A [prototype that saved one subject search](final_audit/manifest/README.md) placed 52 new sessions offline.** The proposed CLI currently repeats the search each time a user selects `--archive-lookup`.
+Saving that response would avoid 51 requests for a subject whose earlier recordings fit on one page.
+Checking the saved list added about 90 ms of local work across the 52 commands in the replay.
+
+DANDI also provides a downloadable list of files and metadata called `assets.jsonld`.
+In [Dandiset 001203](final_audit/manifest_live/README.md), it agreed with the draft on all 706 paths and the recorded IDs.
+The list can lag behind draft edits.
+In [tests with simulated drafts](final_audit/manifest_upload/README.md), relying on that list alone at upload would have missed five of six conflicts.
+The proposed CLI caught all six in stable, complete listings.
+It missed an edit made to an earlier page while it read the next page.
+
 ## What does verification cost?
 
 Checking every occupied subject folder [roughly tripled the number of earlier recordings checked](final_audit/workflows/README.md), from 71,439 to 214,788 across the single-recording trials.
@@ -148,6 +161,8 @@ Each report describes the revision tested at that stage.
 | Question | Results | Methods and evidence |
 | --- | --- | --- |
 | Can I organize offline in a registered checkout? | [What Git establishes](final_audit/local_inventory/README.md) | [52 separate additions](final_audit/local_cost/README.md) |
+| Could a saved manifest support offline additions? | [What a saved subject listing can do](final_audit/manifest/README.md) | [Public comparison](final_audit/manifest_live/README.md) · [Trust and freshness](final_audit/manifest_authority/README.md) · [Missing and changed files](final_audit/manifest/controls/README.md) |
+| How much of an earlier search can the uploader reuse? | [Changes since organization](final_audit/manifest_upload/README.md) | [Observed checks](final_audit/manifest_upload/results/observations.csv) · [Modeled shortcuts](final_audit/manifest_upload/results/models.csv) |
 | What if the draft changes before upload? | [Conflicts and request counts](final_audit/upload/README.md) | [Decisions before transfer](final_audit/upload/results/trials.csv) |
 | What does the current CLI proposal change? | [Key results and commit guide](final_audit/README.md) | [Four workflows](final_audit/workflows/README.md) · [Error and warning controls](final_audit/controls/README.md) |
 | How often would a copy without Git stop a correct addition? | [Four workflows with inventory checks](final_audit/inventory_workflows/README.md) | [Incomplete local copies](final_audit/inventory/README.md) · [Requiring draft checks for all registered copies](final_audit/inventory_cost/README.md) |
@@ -189,6 +204,13 @@ pixi run --locked python -m final_audit.local_inventory.run
 pixi run --locked python -m final_audit.local_inventory.replay
 pixi run --locked python final_audit/local_cost/run.py
 pixi run --locked python -m final_audit.upload.run
+pixi run --locked python -m final_audit.manifest_live.run
+pixi run --locked python -m final_audit.manifest.census
+pixi run --locked python -m final_audit.manifest.replay
+pixi run --locked python -m final_audit.manifest.coverage
+pixi run --locked python -m final_audit.manifest.cases
+pixi run --locked python -m final_audit.manifest.run
+pixi run --locked python -m final_audit.manifest_upload.run
 ```
 
 ### Run one part of the original study

@@ -51,6 +51,17 @@ Batching them reduced the number of draft requests from 52 to one for this subje
 The organizer can recover the saved IDs using the path and [verified checksum](annex/README.md).
 A cache entry for a readable file alone was insufficient after a drop.
 
+## Could one draft search support future offline additions?
+
+**In an [audit prototype](manifest/README.md), one saved subject listing let the organizer place all 52 new sessions offline in a copy without Git.** The listing covered two earlier recordings and took 2,038 bytes to download.
+The prototype rejected an attempt to use that listing for another subject.
+The CLI proposal still requires `--archive-lookup` for each ambiguous addition to a nonempty copy without Git under the default settings.
+
+The [public manifest for Dandiset 001203](manifest_live/README.md) agreed with all 706 paths in the draft.
+A manifest can nevertheless [lag behind edits](manifest_authority/README.md).
+In the [offline controls](manifest/controls/README.md), relying on the manifest alone grouped different IDs in two cases.
+Comparing it with a complete draft listing prevented both.
+
 ## What can a local copy miss?
 
 **The organizer detected missing tracked files.** In the [checkout tests](local_inventory/README.md), it stopped all five additions where a tracked path or the Git index was missing, including a staged deletion.
@@ -79,6 +90,11 @@ These counts exclude authentication, schema checks and file transfers.
 
 **Matching IDs can still end up in separate folders.** When the draft used `sub-A-B` for the same ID, the uploader warned that using `sub-A+B` could split the recordings and allowed the upload to proceed.
 The draft can also change between the check and the transfer.
+
+**The uploader still needs current IDs.** When the draft stayed still and returned every page, it caught all six conflicts in the [freshness tests](manifest_upload/README.md).
+Relying on the latest manifest would have missed five.
+In another test, the uploader missed an edit to the first page while it read the second.
+The archive would need to check a shared revision at write time to cover edits made during or after the search.
 
 ## What did the archive studies establish?
 
@@ -118,6 +134,8 @@ The [revision index](../CLI-REVISIONS.md) identifies the code used in each study
 The local checkout and timing tests used `5ab0385d`.
 The upload tests used `7f05857b` for both offline organization and upload.
 The [four workflows on that revision](local_inventory/README.md#did-the-upload-changes-affect-offline-placement) reproduced all 264 rows of the paired results.
+The [manifest experiments](manifest/README.md) used `a1b9fd08`, whose CLI code is identical to `7f05857b`.
+The experimental code lives in the audit repository.
 
 | What reviewers can examine | CLI commits |
 | --- | --- |
