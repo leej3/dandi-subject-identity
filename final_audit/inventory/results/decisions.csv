@@ -1,0 +1,187 @@
+version,case,incoming,previous,draft,mode,calls,draft_warning,outcome,error,warning,local_lookup_hint
+baseline,session-control,A_B/D-1,A_B/D_1,A_B/D_1,default,0,0,session_id,ambiguous conflict,,0
+baseline,session-control,A_B/D-1,A_B/D_1,A_B/D_1,lookup,1,0,session_id,ambiguous conflict,,0
+baseline,dotted-prefix,A_B/D-1,A_B/D_1,A_B/D_1,default,0,0,session_id,ambiguous conflict,,0
+baseline,dotted-prefix,A_B/D-1,A_B/D_1,A_B/D_1,lookup,1,0,session_id,ambiguous conflict,,0
+baseline,indexed,A_B/2,A-B/1,A-B/1,default,0,0,tracked,,,0
+baseline,indexed,A_B/2,A-B/1,A-B/1,lookup,0,0,tracked,,,0
+baseline,git-unavailable,A_B/2,A-B/1,A-B/1,default,0,0,git,,,0
+baseline,git-unavailable,A_B/2,A-B/1,A-B/1,lookup,0,0,git,,,0
+baseline,readable-agrees,A_B/2,A_B/1,A_B/1,default,0,0,reuse,,,0
+baseline,readable-agrees,A_B/2,A_B/1,A_B/1,lookup,1,0,reuse,,,0
+baseline,draft-differs,A_B/2,A_B/1,A-B/1,default,0,0,reuse,,,0
+baseline,draft-differs,A_B/2,A_B/1,A-B/1,lookup,1,0,reuse,,,0
+baseline,local-differs,A_B/2,A-B/1,A_B/1,default,0,0,subject_id,ambiguous conflict,,0
+baseline,local-differs,A_B/2,A-B/1,A_B/1,lookup,1,0,subject_id,ambiguous conflict,,0
+baseline,json-current,A_B/2,A-B/1,A-B/1,default,0,0,subject_id,ambiguous conflict,,0
+baseline,json-current,A_B/2,A-B/1,A-B/1,lookup,1,0,subject_id,ambiguous conflict,,0
+baseline,json-stale,A_B/2,A-B/1,A-B/1,default,0,0,stale,,,0
+baseline,json-stale,A_B/2,A-B/1,A-B/1,lookup,0,0,stale,,,0
+baseline,hidden-repeat,A_B/2,A_B/1,A_B/1,default,0,0,split,,,0
+baseline,hidden-repeat,A_B/2,A_B/1,A_B/1,lookup,1,1,reuse,,,0
+baseline,repeat-unlisted,A_B/2,A_B/1,empty,default,0,0,split,,,0
+baseline,repeat-unlisted,A_B/2,A_B/1,empty,lookup,1,0,split,,,0
+baseline,hidden-other,A_B/2,A-B/1,A-B/1,default,0,0,grouped,,,0
+baseline,hidden-other,A_B/2,A-B/1,A-B/1,lookup,1,1,subject_id,archive conflict,,0
+baseline,other-unlisted,A_B/2,A-B/1,empty,default,0,0,grouped,,,0
+baseline,other-unlisted,A_B/2,A-B/1,empty,lookup,1,0,grouped,,,0
+baseline,different-version,A_B/2,A-B/1,A_B/1,default,0,0,grouped,,,0
+baseline,different-version,A_B/2,A-B/1,A_B/1,lookup,1,1,grouped,,,0
+baseline,transport-failure,A_B/2,A-B/1,offline,default,0,0,grouped,,,0
+baseline,transport-failure,A_B/2,A-B/1,offline,lookup,1,0,offline,,,0
+baseline,plain-same-session,X/D_1,Y/D_1,Y/D_1,default,0,0,subject_id,plain conflict,,0
+baseline,plain-same-session,X/D_1,Y/D_1,Y/D_1,lookup,1,0,subject_id,plain conflict,,0
+baseline,plain-other-session,X/D-1,Y/D_1,Y/D_1,default,0,0,subject_id,"plain conflict, ambiguous conflict",,0
+baseline,plain-other-session,X/D-1,Y/D_1,Y/D_1,lookup,1,0,subject_id,"plain conflict, ambiguous conflict",,0
+baseline,plain-hidden,X/D_1,Y/D_1,Y/D_1,default,0,0,grouped,,,0
+baseline,plain-hidden,X/D_1,Y/D_1,Y/D_1,lookup,1,1,subject_id,archive conflict,,0
+baseline,plain-unlisted,X/D_1,Y/D_1,empty,default,0,0,grouped,,,0
+baseline,plain-unlisted,X/D_1,Y/D_1,empty,lookup,1,0,grouped,,,0
+baseline,indexed-visible,A_B/2,A-B/1,A-B/1,default,0,0,tracked,,,0
+baseline,indexed-visible,A_B/2,A-B/1,A-B/1,lookup,0,0,tracked,,,0
+baseline,git-unavailable-visible,A_B/2,A-B/1,A-B/1,default,0,0,git,,,0
+baseline,git-unavailable-visible,A_B/2,A-B/1,A-B/1,lookup,0,0,git,,,0
+baseline,cached,A_B/2,A_B/1,A_B/1,default,0,0,reuse,,,0
+baseline,cached,A_B/2,A_B/1,A_B/1,lookup,1,0,reuse,,,0
+baseline,dropped,A_B/2,A_B/1,A_B/1,default,0,0,unverified,ambiguous unverified,,1
+baseline,dropped,A_B/2,A_B/1,A_B/1,lookup,1,0,reuse,,,0
+baseline,empty,A_B/2,,empty,default,0,0,new,,,0
+baseline,identified,A_B/2,,empty,default,0,0,new,,,0
+baseline,identified,A_B/2,,empty,lookup,1,0,new,,,0
+baseline,index,A_B/2,A_B/1,A_B/1,default,0,0,reuse,,,0
+baseline,index,A_B/2,A_B/1,A_B/1,lookup,1,0,reuse,,,0
+baseline,local-cached,A_B/2,A_B/1,A_B/1,default,0,0,reuse,,,0
+baseline,local-deleted,A_B/2,A-B/1,A-B/1,default,0,0,grouped,,,0
+baseline,local-dropped,A_B/2,A_B/1,A_B/1,default,0,0,unverified,ambiguous unverified,,1
+baseline,local-head,A_B/2,A_B/1,A_B/1,default,0,0,reuse,,,0
+baseline,local-index,A_B/2,A_B/1,A_B/1,default,0,0,reuse,,,0
+baseline,local-missing,A_B/2,A_B/1,A_B/1,default,0,0,reuse,,,0
+baseline,local-named,A_B/2,A_B/1,A_B/1,default,0,0,reuse,,,0
+baseline,missing,A_B/2,A_B/1,A_B/1,default,0,0,reuse,,,0
+baseline,missing,A_B/2,A_B/1,A_B/1,lookup,1,0,reuse,,,0
+baseline,new,A_B/2,,empty,default,0,0,new,,,0
+baseline,registered-head,A_B/2,A_B/1,A_B/1,default,0,0,reuse,,,0
+baseline,registered-head,A_B/2,A_B/1,A_B/1,lookup,1,0,reuse,,,0
+baseline,stale,A_B/2,A-B/1,A-B/1,default,0,0,grouped,,,0
+baseline,stale,A_B/2,A-B/1,A-B/1,lookup,1,1,subject_id,archive conflict,,0
+baseline,stub,A_B/2,,empty,default,0,0,new,,,0
+baseline,unregistered,A_B/2,A_B/1,A_B/1,default,0,0,reuse,,,0
+baseline,plain-repeat,X/2,X/1,X/1,default,0,0,reuse,,,0
+baseline,plain-repeat,X/2,X/1,X/1,lookup,1,0,reuse,,,0
+baseline,plain-omitted,X/2,Y/D_1,Y/D_1,default,0,0,grouped,,,0
+baseline,plain-omitted,X/2,Y/D_1,Y/D_1,lookup,1,1,subject_id,archive conflict,,0
+revised,session-control,A_B/D-1,A_B/D_1,A_B/D_1,default,0,0,session_id,"ambiguous conflict, ambiguous inventory",,1
+revised,session-control,A_B/D-1,A_B/D_1,A_B/D_1,lookup,1,0,session_id,ambiguous conflict,,0
+revised,session-control,A_B/D-1,A_B/D_1,A_B/D_1,warn,0,0,session_id,ambiguous conflict,ambiguous inventory,1
+revised,dotted-prefix,A_B/D-1,A_B/D_1,A_B/D_1,default,0,0,session_id,"ambiguous conflict, ambiguous inventory",,1
+revised,dotted-prefix,A_B/D-1,A_B/D_1,A_B/D_1,lookup,1,0,session_id,ambiguous conflict,,0
+revised,dotted-prefix,A_B/D-1,A_B/D_1,A_B/D_1,warn,0,0,session_id,ambiguous conflict,ambiguous inventory,1
+revised,indexed,A_B/2,A-B/1,A-B/1,default,0,0,inventory,"ambiguous inventory, ambiguous unverified",,1
+revised,indexed,A_B/2,A-B/1,A-B/1,lookup,0,0,inventory,"ambiguous inventory, ambiguous unverified",,0
+revised,indexed,A_B/2,A-B/1,A-B/1,warn,0,0,unverified,ambiguous unverified,ambiguous inventory,1
+revised,git-unavailable,A_B/2,A-B/1,A-B/1,default,0,0,inventory,ambiguous inventory,,1
+revised,git-unavailable,A_B/2,A-B/1,A-B/1,lookup,0,0,inventory,ambiguous inventory,,0
+revised,git-unavailable,A_B/2,A-B/1,A-B/1,warn,0,0,grouped,,ambiguous inventory,1
+revised,readable-agrees,A_B/2,A_B/1,A_B/1,default,0,0,inventory,ambiguous inventory,,1
+revised,readable-agrees,A_B/2,A_B/1,A_B/1,lookup,1,0,reuse,,,0
+revised,readable-agrees,A_B/2,A_B/1,A_B/1,warn,0,0,reuse,,ambiguous inventory,1
+revised,draft-differs,A_B/2,A_B/1,A-B/1,default,0,0,inventory,ambiguous inventory,,1
+revised,draft-differs,A_B/2,A_B/1,A-B/1,lookup,1,0,reuse,,,0
+revised,draft-differs,A_B/2,A_B/1,A-B/1,warn,0,0,reuse,,ambiguous inventory,1
+revised,local-differs,A_B/2,A-B/1,A_B/1,default,0,0,subject_id,"ambiguous conflict, ambiguous inventory",,1
+revised,local-differs,A_B/2,A-B/1,A_B/1,lookup,1,0,subject_id,ambiguous conflict,,0
+revised,local-differs,A_B/2,A-B/1,A_B/1,warn,0,0,subject_id,ambiguous conflict,ambiguous inventory,1
+revised,local-differs,A_B/2,A-B/1,A_B/1,conflict-warn,0,0,inventory,ambiguous inventory,ambiguous conflict,1
+revised,json-current,A_B/2,A-B/1,A-B/1,default,0,0,subject_id,"ambiguous conflict, ambiguous inventory",,1
+revised,json-current,A_B/2,A-B/1,A-B/1,lookup,1,0,subject_id,ambiguous conflict,,0
+revised,json-current,A_B/2,A-B/1,A-B/1,warn,0,0,subject_id,ambiguous conflict,ambiguous inventory,1
+revised,json-stale,A_B/2,A-B/1,A-B/1,default,0,0,stale,,,0
+revised,json-stale,A_B/2,A-B/1,A-B/1,lookup,0,0,stale,,,0
+revised,hidden-repeat,A_B/2,A_B/1,A_B/1,default,0,0,inventory,ambiguous inventory,,1
+revised,hidden-repeat,A_B/2,A_B/1,A_B/1,lookup,1,1,reuse,,,0
+revised,hidden-repeat,A_B/2,A_B/1,A_B/1,warn,0,0,split,,ambiguous inventory,1
+revised,repeat-unlisted,A_B/2,A_B/1,empty,default,0,0,inventory,ambiguous inventory,,1
+revised,repeat-unlisted,A_B/2,A_B/1,empty,lookup,1,0,split,,,0
+revised,repeat-unlisted,A_B/2,A_B/1,empty,warn,0,0,split,,ambiguous inventory,1
+revised,hidden-other,A_B/2,A-B/1,A-B/1,default,0,0,inventory,ambiguous inventory,,1
+revised,hidden-other,A_B/2,A-B/1,A-B/1,lookup,1,1,subject_id,archive conflict,,0
+revised,hidden-other,A_B/2,A-B/1,A-B/1,warn,0,0,grouped,,ambiguous inventory,1
+revised,hidden-other,A_B/2,A-B/1,A-B/1,identity-warn,0,0,inventory,ambiguous inventory,,1
+revised,other-unlisted,A_B/2,A-B/1,empty,default,0,0,inventory,ambiguous inventory,,1
+revised,other-unlisted,A_B/2,A-B/1,empty,lookup,1,0,grouped,,,0
+revised,other-unlisted,A_B/2,A-B/1,empty,warn,0,0,grouped,,ambiguous inventory,1
+revised,different-version,A_B/2,A-B/1,A_B/1,default,0,0,inventory,ambiguous inventory,,1
+revised,different-version,A_B/2,A-B/1,A_B/1,lookup,1,1,grouped,,,0
+revised,different-version,A_B/2,A-B/1,A_B/1,warn,0,0,grouped,,ambiguous inventory,1
+revised,transport-failure,A_B/2,A-B/1,offline,default,0,0,inventory,ambiguous inventory,,1
+revised,transport-failure,A_B/2,A-B/1,offline,lookup,1,0,inventory,archive inventory,,0
+revised,transport-failure,A_B/2,A-B/1,offline,warn,0,0,grouped,,ambiguous inventory,1
+revised,transport-failure,A_B/2,A-B/1,offline,archive-warn,1,0,grouped,,archive inventory,0
+revised,plain-same-session,X/D_1,Y/D_1,Y/D_1,default,0,0,subject_id,"plain conflict, ambiguous inventory",,1
+revised,plain-same-session,X/D_1,Y/D_1,Y/D_1,lookup,1,0,subject_id,plain conflict,,0
+revised,plain-same-session,X/D_1,Y/D_1,Y/D_1,warn,0,0,subject_id,plain conflict,ambiguous inventory,1
+revised,plain-other-session,X/D-1,Y/D_1,Y/D_1,default,0,0,subject_id,"plain conflict, ambiguous conflict, ambiguous inventory",,1
+revised,plain-other-session,X/D-1,Y/D_1,Y/D_1,lookup,1,0,subject_id,"plain conflict, ambiguous conflict",,0
+revised,plain-other-session,X/D-1,Y/D_1,Y/D_1,warn,0,0,subject_id,"plain conflict, ambiguous conflict",ambiguous inventory,1
+revised,plain-hidden,X/D_1,Y/D_1,Y/D_1,default,0,0,inventory,ambiguous inventory,,1
+revised,plain-hidden,X/D_1,Y/D_1,Y/D_1,lookup,1,1,subject_id,archive conflict,,0
+revised,plain-hidden,X/D_1,Y/D_1,Y/D_1,warn,0,0,grouped,,ambiguous inventory,1
+revised,plain-unlisted,X/D_1,Y/D_1,empty,default,0,0,inventory,ambiguous inventory,,1
+revised,plain-unlisted,X/D_1,Y/D_1,empty,lookup,1,0,grouped,,,0
+revised,plain-unlisted,X/D_1,Y/D_1,empty,warn,0,0,grouped,,ambiguous inventory,1
+revised,indexed-visible,A_B/2,A-B/1,A-B/1,default,0,0,subject_id,"ambiguous conflict, ambiguous inventory, ambiguous unverified",,1
+revised,indexed-visible,A_B/2,A-B/1,A-B/1,lookup,0,0,subject_id,"ambiguous conflict, ambiguous inventory, ambiguous unverified",,0
+revised,indexed-visible,A_B/2,A-B/1,A-B/1,warn,0,0,subject_id,"ambiguous conflict, ambiguous unverified",ambiguous inventory,1
+revised,git-unavailable-visible,A_B/2,A-B/1,A-B/1,default,0,0,subject_id,"ambiguous conflict, ambiguous inventory",,1
+revised,git-unavailable-visible,A_B/2,A-B/1,A-B/1,lookup,0,0,subject_id,"ambiguous conflict, ambiguous inventory",,0
+revised,git-unavailable-visible,A_B/2,A-B/1,A-B/1,warn,0,0,subject_id,ambiguous conflict,ambiguous inventory,1
+revised,cached,A_B/2,A_B/1,A_B/1,default,0,0,inventory,ambiguous inventory,,1
+revised,cached,A_B/2,A_B/1,A_B/1,lookup,1,0,reuse,,,0
+revised,cached,A_B/2,A_B/1,A_B/1,warn,0,0,reuse,,ambiguous inventory,1
+revised,dropped,A_B/2,A_B/1,A_B/1,default,0,0,inventory,"ambiguous inventory, ambiguous unverified",,1
+revised,dropped,A_B/2,A_B/1,A_B/1,lookup,1,0,reuse,,,0
+revised,dropped,A_B/2,A_B/1,A_B/1,warn,0,0,unverified,ambiguous unverified,ambiguous inventory,1
+revised,dropped,A_B/2,A_B/1,A_B/1,identity-warn,0,0,inventory,ambiguous inventory,ambiguous unverified,1
+revised,empty,A_B/2,,empty,default,0,0,new,,,0
+revised,identified,A_B/2,,empty,default,0,0,inventory,ambiguous inventory,,1
+revised,identified,A_B/2,,empty,lookup,1,0,new,,,0
+revised,identified,A_B/2,,empty,warn,0,0,new,,ambiguous inventory,1
+revised,index,A_B/2,A_B/1,A_B/1,default,0,0,inventory,ambiguous inventory,,1
+revised,index,A_B/2,A_B/1,A_B/1,lookup,1,0,reuse,,,0
+revised,index,A_B/2,A_B/1,A_B/1,warn,0,0,reuse,,ambiguous inventory,1
+revised,local-cached,A_B/2,A_B/1,A_B/1,default,0,0,reuse,,,0
+revised,local-cached,A_B/2,A_B/1,A_B/1,warn,0,0,reuse,,,0
+revised,local-deleted,A_B/2,A-B/1,A-B/1,default,0,0,inventory,"ambiguous inventory, ambiguous unverified",,1
+revised,local-deleted,A_B/2,A-B/1,A-B/1,warn,0,0,unverified,ambiguous unverified,ambiguous inventory,1
+revised,local-dropped,A_B/2,A_B/1,A_B/1,default,0,0,unverified,ambiguous unverified,,1
+revised,local-dropped,A_B/2,A_B/1,A_B/1,warn,0,0,unverified,ambiguous unverified,,1
+revised,local-head,A_B/2,A_B/1,A_B/1,default,0,0,reuse,,,0
+revised,local-head,A_B/2,A_B/1,A_B/1,warn,0,0,reuse,,,0
+revised,local-index,A_B/2,A_B/1,A_B/1,default,0,0,inventory,ambiguous inventory,,1
+revised,local-index,A_B/2,A_B/1,A_B/1,warn,0,0,reuse,,ambiguous inventory,1
+revised,local-missing,A_B/2,A_B/1,A_B/1,default,0,0,inventory,ambiguous inventory,,1
+revised,local-missing,A_B/2,A_B/1,A_B/1,warn,0,0,reuse,,ambiguous inventory,1
+revised,local-named,A_B/2,A_B/1,A_B/1,default,0,0,inventory,ambiguous inventory,,1
+revised,local-named,A_B/2,A_B/1,A_B/1,warn,0,0,reuse,,ambiguous inventory,1
+revised,missing,A_B/2,A_B/1,A_B/1,default,0,0,inventory,ambiguous inventory,,1
+revised,missing,A_B/2,A_B/1,A_B/1,lookup,1,0,reuse,,,0
+revised,missing,A_B/2,A_B/1,A_B/1,warn,0,0,reuse,,ambiguous inventory,1
+revised,new,A_B/2,,empty,default,0,0,new,,,0
+revised,registered-head,A_B/2,A_B/1,A_B/1,default,0,0,inventory,ambiguous inventory,,1
+revised,registered-head,A_B/2,A_B/1,A_B/1,lookup,1,0,reuse,,,0
+revised,registered-head,A_B/2,A_B/1,A_B/1,warn,0,0,reuse,,ambiguous inventory,1
+revised,stale,A_B/2,A-B/1,A-B/1,default,0,0,inventory,ambiguous inventory,,1
+revised,stale,A_B/2,A-B/1,A-B/1,lookup,1,1,subject_id,archive conflict,,0
+revised,stale,A_B/2,A-B/1,A-B/1,warn,0,0,grouped,,ambiguous inventory,1
+revised,stub,A_B/2,,empty,default,0,0,inventory,ambiguous inventory,,1
+revised,stub,A_B/2,,empty,warn,0,0,new,,ambiguous inventory,1
+revised,unregistered,A_B/2,A_B/1,A_B/1,default,0,0,inventory,ambiguous inventory,,1
+revised,unregistered,A_B/2,A_B/1,A_B/1,warn,0,0,reuse,,ambiguous inventory,1
+revised,plain-repeat,X/2,X/1,X/1,default,0,0,reuse,,,0
+revised,plain-repeat,X/2,X/1,X/1,lookup,1,0,reuse,,,0
+revised,plain-repeat,X/2,X/1,X/1,warn,0,0,reuse,,,0
+revised,plain-repeat,X/2,X/1,X/1,plain-error,0,0,inventory,plain inventory,,1
+revised,plain-omitted,X/2,Y/D_1,Y/D_1,default,0,0,grouped,,,0
+revised,plain-omitted,X/2,Y/D_1,Y/D_1,lookup,1,1,subject_id,archive conflict,,0
+revised,plain-omitted,X/2,Y/D_1,Y/D_1,warn,0,0,grouped,,,0
+revised,plain-omitted,X/2,Y/D_1,Y/D_1,plain-error,0,0,inventory,plain inventory,,1
