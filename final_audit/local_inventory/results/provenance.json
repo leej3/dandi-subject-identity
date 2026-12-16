@@ -1,0 +1,30 @@
+{
+  "baseline": "8c66d49ef1588110eac015ce5d629c6a0eeee316",
+  "flags": {
+    "archive-warn": "--archive-lookup --identity-check archive inventory warn",
+    "conflict-warn": "--identity-check ambiguous conflict warn",
+    "default": "",
+    "identity-warn": "--identity-check ambiguous unverified warn",
+    "lookup": "--archive-lookup",
+    "plain-error": "--identity-check plain inventory error",
+    "warn": "--identity-check ambiguous inventory warn"
+  },
+  "inputs": {
+    "experiments/pixi.lock": "72b91d4a151f60c17a8bd26d857e8e65181813fdb3adaa0e3a8d8cfd90fbfe38",
+    "experiments/pixi.toml": "d6f8ff2445bf95c33f2324ebfac52bdcbd3544130e8fccb322f4544883732c1e",
+    "experiments/support.py": "5b98fffe9923919db460cf0433f1eb15280b1e47c0fec1c5fcd9b4d133a9f1e5",
+    "final_audit/checkout/results/decisions.csv": "c4f597adae5a24058bc08bfe3f0a9c2b6f73d40a600c5bec7e33f52ab738df5d",
+    "final_audit/checkout/run.py": "edab4e6ff5d284fb33a65d70f72bb6e412ed06dfd592974563ee4343f34713d8",
+    "final_audit/inventory/results/decisions.csv": "e9fdccb2b6b203fc9e79cbbc376c5c6336aaca9c2848404dc39661c2bfcac3dc",
+    "final_audit/inventory/run.py": "865065ed35db8ea0ce24efd3420fccde2761b75b4d4f784103ee610dee5efff1",
+    "final_audit/local_inventory/run.py": "fa59c1b4f753f63423b53f75f9ad894d3e1dc1b3d761eb30d340e6625a0c8571",
+    "followup/pin.py": "5f34b60363c535a2665efc2afc2132599743c245d3f11f01193d07f7c394b48d",
+    "recheck/controls/draft.py": "82916066804e1c32e8f3c2ef0aca033410d7c9da4eaf643028d80e4a9a8199d1",
+    "recheck/edge/__main__.py": "e05018cd5eac6bac449a0159d8accb7c1b19c736aa2b0265d75c03b6c60a125f",
+    "recheck/pin.py": "049170a5431805f7a64e8ed008ae6e9a85c6d2df2537b25acd92527f5f5dba6c",
+    "recheck/revision.json": "63606710b885ebeb05a00eac838e45f9d6ec5b40127b968a297e7ec16bb8f4ab",
+    "regression/results/edge/cases.csv": "8e288c726084c7bfc8df91d972bfdc8aab8c4097c5fe15722cea4d758e971a47"
+  },
+  "results": "c80facedd7f1c268ce9dbc0316f75f36d056ae7f44d43d2097e3172f649c5722",
+  "revision": "5ab0385d58822ebfcbaaee29b397029a511a97a5"
+}
