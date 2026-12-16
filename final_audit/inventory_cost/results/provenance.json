@@ -1,0 +1,28 @@
+{
+  "commits": {
+    "prior": "1871cd982d55e086da84bf47e6487aa89e0be52a",
+    "revised": "8c66d49ef1588110eac015ce5d629c6a0eeee316"
+  },
+  "file_sizes": [
+    17224
+  ],
+  "hashes": {
+    "experiments/support.py": "5b98fffe9923919db460cf0433f1eb15280b1e47c0fec1c5fcd9b4d133a9f1e5",
+    "final_audit/annex/measure.py": "db7b6cfa0b2396705e5278aeb3744444a522d90f12d7525378120606bcca4511",
+    "final_audit/annex/worker.py": "945676cb5b887600e26bc04dfa6aa4f3c082adda87aa40914c2389bc18a01019",
+    "final_audit/inventory_cost/run.py": "d51f0b354fe044345d83f1354c6391e873db38fc71466db6230ac8790f124bda",
+    "followup/timing/worker.py": "657c1adc710c90fe0dd3bb16eefd785d73bb64516fcfb0575a55aa762a53010d",
+    "recheck/controls/draft.py": "82916066804e1c32e8f3c2ef0aca033410d7c9da4eaf643028d80e4a9a8199d1"
+  },
+  "observations": "4b44784ea3f36c40faea9051e89d927c536619aa5653c14c6671146709f796db",
+  "versions": {
+    "click": "8.5.1",
+    "dandi": "0+unknown",
+    "fscacher": "0.5.0",
+    "h5py": "3.16.0",
+    "hdmf": "6.2.0",
+    "joblib": "1.6.0",
+    "pynwb": "4.2.0",
+    "python": "3.12.9"
+  }
+}
