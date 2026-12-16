@@ -1,0 +1,23 @@
+{
+  "base": "72b3188abaeb2a2700b52585c76a557abb80e42d",
+  "command": "pixi run --locked python -m final_audit.manifest.census --manifests DIR --out OUT",
+  "ijson": "3.6.0",
+  "implementation": {
+    "audit/common.py": "b194479fd91f8a85aa1b959139550001cf010a3cdf91649249cc0acce44a2d6e",
+    "final_audit/manifest/census.py": "3a989d6876e73b8b65f748275c9018733da64beb82b1ea240ef7af8596e908c5",
+    "pixi.lock": "5afba123ca189f5ba80610ab5028c35115b501d875e27d8791de07c7cc8aa6b9",
+    "pixi.toml": "47355f1b74442c050c2de7343df824ae3ab3b7e66d8b6e15112e65a3902e7815"
+  },
+  "inputs": {
+    "data/index.json": "4482a953d2b84387e94caebd626df2a8adf52bb8f0e33893518fc912722590e0",
+    "final_audit/inventory_workflows/results/paired.csv": "1cff1ed2a1cb0850163f4b76857649fcf4d8e943512ad13ab6f91bcc7325d20a",
+    "final_audit/local_inventory/replay/workflows.json": "9730806051cf3dac09d901c27b2b1e0bb3202a458d81db79f1125197b469d9cc"
+  },
+  "outputs": {
+    "drafts.csv": "e0767b2432b963853f3146715ff960263682e3103cdbfc84747ed85478ef8a6b",
+    "workflows.csv": "a817589d364efe0d205db083d7d12e5de7a18bed5d655da3a885b1c7889eb0d0"
+  },
+  "parameters": {},
+  "python": "3.12.16",
+  "seed": null
+}
