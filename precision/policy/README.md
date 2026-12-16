@@ -5,8 +5,9 @@ We focused on labels made up of letters and digits, such as `Mouse7` in `sub-Mou
 
 ## Would the proposed changes prevent different IDs from sharing a folder?
 
-**The proposed organizer can still group different participant IDs together when the label contains only letters and digits.** In [all 101 simulated additions](results/placements.csv), the organizer trusted the folder name without checking the IDs of existing recordings.
-CLI 0.85.0 and the revised CLI both proposed an unused filename inside the folder that held recordings with different participant IDs.
+**The organizer in revision `89499b0c` could still group different participant IDs together when the label contained only letters and digits.** In [all 101 simulated additions](results/placements.csv), the organizer trusted the folder name without checking the IDs of existing recordings.
+CLI 0.85.0 and that revision both proposed an unused filename inside the folder that held recordings with different participant IDs.
+The [subsequent study](../../final_audit/workflows/README.md) tests the revision that checks these IDs before choosing a folder.
 
 For example, if `sub-Mouse7` holds a recording for `Mouse8`, the organizer would put a new recording for `Mouse7` beside it.
 The two files could have completely different names, so a check for overwrites would miss the problem.

@@ -1,8 +1,17 @@
 # Recreate the CLI inputs for the audit
 
-The latest [regression report](regression/README.md) compares the fixes for exported IDs and dotted filenames with the [cache and lookup changes](recheck/README.md).
+The [regression report](regression/README.md) compares the fixes for exported IDs and dotted filenames with the [cache and lookup changes](recheck/README.md).
 The offline reports work without a CLI checkout.
 To rerun the commands on NWB files, use the commits below to reproduce the exact working trees the audit measured.
+
+## Checking all subject folders and reusing verified IDs
+
+The [current audit](final_audit/README.md) compares `89499b0c` with the implementation at `756c068560ffbd66757877eadcdcb4f2148eb4e5`.
+Its runners export committed sources directly from the Git repository.
+They need a checkout containing the listed commits, with no changes to the working tree required.
+The [cache measurements](final_audit/annex/README.md) also cover the cache change alone (`93cb66ee`) and the revision used for the [live draft tests](final_audit/public/README.md) (`82601b3b`).
+The live decisions were repeated offline on the final branch.
+Follow the reproduction commands in each report for its required inputs.
 
 ## Cache priming, incomplete checkouts and identity fixes
 

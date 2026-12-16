@@ -44,7 +44,7 @@ Asking the data owners how they intended to group those recordings would help ex
 
 ## Would the organizer reuse a folder that contains recordings for a different ID?
 
-The proposed changes do not yet address mismatches in folders whose labels contain only letters and digits.
+The CLI revision tested here (`89499b0c`) did not address mismatches in folders whose labels contain only letters and digits.
 In all 101 tests, the organizer trusted the folder name without checking the participant IDs of existing recordings.
 
 For example, suppose `sub-Mouse7` contains only recordings for `Mouse8`.
@@ -110,8 +110,8 @@ Two pairs already produce identical names under the older rule.
 Ignoring case brings in two more pairs.
 
 **Checking every occupied folder could also prevent the 101 conflicts involving letters and digits alone.** An [earlier simulation](../results/new-subjects/README.md) of that rule blocked all 101 additions when the existing IDs were readable.
-The proposed CLI blocked none of them.
-Before adopting the broader rule, we should measure how it affects routine additions, especially when folders are large or earlier IDs are unavailable.
+Revision `89499b0c` blocked none of them.
+The [subsequent CLI study](../final_audit/README.md) tested this broader rule on the same snapshot and measured its cost for large folders and incomplete checkouts.
 
 These tests measure different decisions, and some use the same recordings.
 The organizer leaves existing folders in place.
