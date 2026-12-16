@@ -6,6 +6,9 @@ Cached metadata can tell the organizer which subject a known file belongs to, bu
 We compared an earlier organizer (`1871cd98`) with a revision (`8c66d49e`) that checks whether the list is complete.
 Every earlier recording was readable, and all subject IDs agreed within each folder.
 
+This comparison covers the version that required a current draft listing even in a registered Git checkout.
+The [offline checkout experiment](../local_cost/README.md) shows how all 52 additions can proceed when the uploader checks the current draft separately.
+
 ## When can an uploader keep working offline?
 
 **For an ambiguous subject label in a registered Dandiset, all 52 additions stopped by default, even with a Git checkout.** The folder `sub-M+1` is ambiguous because both `M_1` and `M-1` can produce that label.

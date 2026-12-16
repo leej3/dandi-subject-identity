@@ -8,6 +8,9 @@ It could not establish whether another recording or a whole folder was missing.
 We modeled a copy without Git or a public draft search in every trial.
 The results cannot tell us how often uploaders work this way.
 
+A [complete registered Git checkout](../local_cost/README.md) can supply the local inventory offline.
+The [upload check](../upload/README.md) addresses later changes to the target draft.
+
 ## How often can a returning subject reuse a folder?
 
 **When we supplied the list of earlier recordings, the organizer chose the correct folder 10,491 times. With the offline inventory check, it proposed the correct folder 4,514 times.** The organizer still checked earlier IDs when it allowed a placement.

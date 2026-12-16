@@ -3,6 +3,9 @@
 This experiment tests whether `dandi organize` can keep recordings for different subject IDs apart when an earlier file or an entire folder is missing.
 It also measures how often the same precaution stops a correct addition.
 
+The revision tested here required a draft search in every registered Dandiset with ambiguous incoming labels.
+The [local Git study](../local_inventory/README.md) tests the proposal to rely on a complete checkout during organization and [check the current draft at upload](../upload/README.md).
+
 ## Which placements changed?
 
 **The revised default prevented eight of nine incorrect groupings, but it also blocked ten correct repeats.** The organizer now requires evidence that it can account for every relevant recording path when an incoming label is ambiguous.

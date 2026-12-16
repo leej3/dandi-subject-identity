@@ -4,13 +4,20 @@ The [regression report](regression/README.md) compares the fixes for exported ID
 The offline reports work without a CLI checkout.
 To rerun the commands on NWB files, use the commits below to reproduce the exact working trees the audit measured.
 
+## Organizing offline and checking the draft before upload
+
+The [complete checkout tests](final_audit/local_inventory/README.md) and [52-session runs](final_audit/local_cost/README.md) compare `8c66d49e` with `5ab0385d58822ebfcbaaee29b397029a511a97a5`.
+The latter allows a registered Git checkout to serve as the local recording inventory.
+The [upload experiment](final_audit/upload/README.md) compares `8c66d49e` with `7f05857b26057c715b69ee683a081eed010b152f`.
+It uses a simulated target draft and intercepts every transfer.
+The [commit guide](final_audit/README.md#guide-to-the-command-line-changes) lists the individual changes.
+Use a local repository containing the required commits to reproduce the measurements.
+
 ## Checking the inventory before adding recordings
 
 The [full command tests](final_audit/inventory/README.md) and [52-session measurements](final_audit/inventory_cost/README.md) compare `1871cd982d55e086da84bf47e6487aa89e0be52a` with `8c66d49ef1588110eac015ce5d629c6a0eeee316`.
 The [four workflow replay](final_audit/inventory_workflows/README.md) uses the latter revision to isolate the effect of the inventory check on placement.
 It also includes a separate offline replay of the public cases.
-The [commit guide](final_audit/README.md#guide-to-the-command-line-changes) lists the changes on the CLI branch.
-Use a local repository containing these commits for a fresh run.
 
 ## Checking all subject folders and reusing verified IDs
 
@@ -18,7 +25,7 @@ The [ID comparison](final_audit/workflows/README.md) compares `89499b0c` with th
 Its runners export committed sources directly from the Git repository.
 They need a checkout containing the listed commits, with no changes to the working tree required.
 The [cache measurements](final_audit/annex/README.md) also cover the cache change alone (`93cb66ee`) and the revision used for the [live draft tests](final_audit/public/README.md) (`82601b3b`).
-The public cases were repeated offline on `756c0685` and `8c66d49e`.
+The public cases were repeated offline on `756c0685`, `8c66d49e` and [`7f05857b`](final_audit/local_inventory/README.md#did-the-upload-changes-affect-offline-placement).
 Follow the reproduction commands in each report for its required inputs.
 
 ## Cache priming, incomplete checkouts and identity fixes
