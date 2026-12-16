@@ -1,0 +1,31 @@
+{
+  "cli_tree": "a01eaf12f8c9b6eb2dd7c769bd9e2daa174bfc1d",
+  "commits": {
+    "current": "a1b9fd084bbe7841e86d6fc18c862beda1481e5f",
+    "prior": "8c66d49ef1588110eac015ce5d629c6a0eeee316"
+  },
+  "hashes": {
+    "experiments/support.py": "5b98fffe9923919db460cf0433f1eb15280b1e47c0fec1c5fcd9b4d133a9f1e5",
+    "final_audit/annex/measure.py": "db7b6cfa0b2396705e5278aeb3744444a522d90f12d7525378120606bcca4511",
+    "final_audit/manifest_upload/run.py": "f8ecf6de3fe7985101b65b0a4d17a8a292eee1a73df85eb64a6ae73186444dc9",
+    "final_audit/upload/run.py": "d8235ed077c3aecfb6f60fc410cf606fe96766cbbe6295054a45093a2101404c"
+  },
+  "outputs": {
+    "models.csv": "838016a2d23ed6db25784350663e834edb3faa0a125a980df7f374ceceb28e6b",
+    "observations.csv": "d627acd56c60eea09481d9e92d3245731c55977f10b6476c98b0ca48a266c9a4"
+  },
+  "same_runtime": "7f05857b26057c715b69ee683a081eed010b152f",
+  "setup": {
+    "organized": 56,
+    "python": "3.12.9",
+    "requests": 0,
+    "versions": {
+      "click": "8.5.1",
+      "dandischema": "0.14.0",
+      "fscacher": "0.5.0",
+      "nwbinspector": "0.7.2",
+      "pynwb": "4.2.0",
+      "requests": "2.34.2"
+    }
+  }
+}
