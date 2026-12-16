@@ -1,13 +1,20 @@
 # When can `dandi organize` reuse a subject folder?
 
 This audit examines how `dandi organize` decides whether a new recording belongs in an existing subject folder.
-We used public DANDI archive records to test where the released and proposed versions of the CLI would put the same recordings.
+We used public records from DANDI datasets, called Dandisets, to test folder choices and synthetic NWB files to check what the command would copy.
 
-**The [revised organizer](final_audit/README.md) stopped all 101 simulated additions that would have mixed IDs in folders whose subject labels contain only letters and digits.** When earlier IDs were available, it also kept all 10,491 correct placements in 10,538 tests of returning recordings.
+**The proposed organizer stopped all 101 simulated additions where the incoming ID matched the folder name but differed from every recorded subject ID inside.** The separate validator already warned about the earlier files.
+The organizer now checks their IDs before adding another recording.
 
-**The tradeoff is clearest when earlier IDs are unavailable.** The revised organizer stops on both a confirmed conflict and insufficient evidence.
-Allowing a warning for missing IDs let all 101 conflicting additions proceed when we withheld the earlier IDs.
-Keeping IDs available locally lets the organizer verify more additions without contacting the archive.
+**A local copy can omit an entire folder.** In [41 full command tests](final_audit/inventory/README.md), requiring evidence that all relevant paths were accounted for reduced incorrect groupings from nine to one.
+It also reduced correct repeat additions from 13 to three.
+We deliberately tested missing recordings and conflicting IDs.
+These counts do not tell us how often users encounter either problem.
+
+**The cost to ordinary additions depends on how users organize their data.** In [52 successive additions](final_audit/inventory_cost/README.md) to a registered Dandiset, all 52 succeeded offline when the labels contained only letters and digits.
+With a subject label that could represent more than one ID, all 52 stopped even though the earlier IDs matched.
+A simulated public draft search allowed all 52.
+Batching them reduced draft requests from 52 to one.
 
 [Latest CLI results and commits](final_audit/README.md) · [Snapshot findings](precision/README.md) · [Guide to the investigation](#guide-to-the-investigation) · [Reproduce the results](#reproduce-the-results)
 
@@ -43,61 +50,75 @@ In one draft, [15 pairs of IDs that currently have separate folders](precision/s
 The 101 are part of the 171 above.
 The earlier organizer (`89499b0c`) would have used all 101 folders when the incoming ID matched the label.
 The separate validator warned on all 496 existing files, but those warnings did not affect placement.
-The revised organizer (`756c0685`) checked the earlier IDs and stopped all 101 additions.
+The [proposed organizer](final_audit/inventory_workflows/README.md) checked the earlier IDs and stopped all 101 additions.
 
-**In 281 simulated arrivals in folders that had held multiple IDs, CLI 0.85.0 grouped different IDs five times.** The revised organizer kept 204 additions separate and stopped 77.
-Five stopped because IDs conflicted.
-In the other 72, the candidate folder was empty after we set aside the incoming recordings, so there was no earlier ID to check against its ambiguous name.
+**In 281 simulated arrivals in folders that had held multiple IDs, CLI 0.85.0 grouped different IDs five times.** With the list of earlier paths supplied, the proposed organizer kept 204 arrivals separate and stopped 77.
+When we required the organizer to establish that list offline in a copy without Git, it kept 152 separate and stopped 129.
 
 ### How often could a returning subject reuse the right folder?
 
-**With the earlier IDs available, the organizer never grouped a returning recording with a different participant ID.** The [workflow comparison](final_audit/workflows/README.md) also shows the cost of requiring evidence in every occupied subject folder.
+**The inventory check stopped 5,977 otherwise correct returns in 10,538 simulations.** We supplied the same recorded IDs in both [workflow tests](final_audit/inventory_workflows/README.md).
+In the first, we gave the organizer the list of earlier paths.
+In the second, we asked it to establish whether the list was complete in a nonempty copy without Git or a draft search.
+Neither test grouped a returning subject with another ID.
 
-| What we added | Trials | Correct reuse with IDs | Split across folders | Stopped with IDs | Stopped without IDs |
+| What we added | Trials | Correct reuse with paths supplied | Correct reuse in the offline copy | Split in the offline copy | Stopped in the offline copy |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| One recording | 10,538 | **10,491** | 43 | 4 | 10,495 |
-| A whole session | 7,420 | **7,416** | 3 | 1 | 7,417 |
-| A new session | 20,651 | **20,360** | 283 | 8 | 20,368 |
+| One recording | 10,538 | 10,491 | 4,514 | 16 | 6,008 |
+| A whole session | 7,420 | 7,416 | 2,545 | 3 | 4,872 |
+| A new session | 20,651 | 20,360 | 10,935 | 167 | 9,549 |
 
 A split puts the same ID in another folder.
-The scenarios overlap, so the rows should be read separately.
-For a single recording, the four stops with IDs available comprised three ID conflicts and one naming collision.
-Without earlier IDs the organizer could no longer confirm any of the 6,458 correct placements the earlier version made by relying on the label.
+The scenarios overlap, so read each row separately.
+These tests measure folder choices using subject and session IDs.
+They cannot establish whether any files were actually missing.
+The [comparison with earlier IDs withheld](final_audit/workflows/README.md) shows why the organizer also needs the IDs of known recordings.
 
 ### What happens as a Dandiset grows?
 
-All 637 new subjects with distinct labels got separate folders and reused them on their next addition when earlier IDs were available.
-In 637 simulations starting from an empty Dandiset, incremental and batch placement agreed for all 21,337 subjects.
-These trials test folder assignments.
-The [command tests](final_audit/controls/README.md) separately show that a later session can receive a distinct filename when the first recording already occupies the default name.
+**Starting with all the recordings in one batch avoided the inventory problem in all 637 growth simulations.** The same subjects arrived one recording at a time in a second test.
+The organizer assigned every recording to the same folder as the batch in 395 simulations.
+It could not establish a complete inventory after the first addition in the other 242.
+In a separate test of a new subject in each of 637 existing drafts, 430 got a new folder offline and reused it on the next addition.
+The remaining 207 stopped at the first attempt.
+
+## What can uploaders do?
+
+**Check which paths should be present.** A list of earlier recording paths is called an *inventory*.
+An ambiguous label such as `Mouse+7` can represent more than one ID.
+If any incoming subject, session, tissue sample, slice or cell label is ambiguous, the organizer requires evidence of a complete inventory for that subject.
+If all labels are plain, containing only letters and digits, a missing folder can still hide a conflict.
+Use `--identity-check plain inventory error` to extend the requirement to those labels.
+
+- **For a local project**, verify the paths and commit them to Git before registration.
+  The organizer accepts that snapshot only without a `.dandi` directory and with `dandiset.yaml` absent or containing just `{}`.
+  A visible git-annex link counts as a path even after its content is dropped.
+  Restore missing tracked paths before adding recordings.
+- **For a registered Dandiset**, keep unpublished additions in the checkout.
+  A local Git snapshot cannot establish which paths are in the current public draft.
+  Use `--archive-lookup` to check the draft.
+  The organizer makes no draft requests by default.
+- **To keep IDs available**, read each locked git-annex link while the content is present.
+  The [local caches](final_audit/lifecycle/README.md) can then verify a known recording after its content is dropped.
+  Neither cache can reveal a missing folder.
+
+The [three independent controls](final_audit/README.md) distinguish conflicting IDs, unverifiable IDs and a potentially incomplete list of paths.
+Lowering only the inventory error to a warning let all six [hidden conflicts](final_audit/inventory/README.md) through.
+With simulated draft lookup, three still got through because the draft omitted a recording or described a different version.
+
+**The public draft helped when a matching link was present.** In [ten live tests across seven public drafts](final_audit/public/README.md) with no local IDs, the organizer accepted five matches and stopped five conflicts, using one request per test.
+Only two tests used an independently sourced checksum.
+The [current revision reproduced those decisions offline](final_audit/inventory_workflows/README.md) with saved metadata.
 
 ## What does verification cost?
 
 Checking every occupied subject folder [roughly tripled the number of earlier recordings checked](final_audit/workflows/README.md), from 71,439 to 214,788 across the single-recording trials.
-A cache hit usually avoids opening the earlier recording.
-For a locked git-annex link, initially verifying the checksum can require reading the entire file.
-
 In [tests with small synthetic NWB files](final_audit/annex/README.md), the extra command time to check a plain folder with 100 recordings was 1.397 seconds with an empty cache, 80 ms with a warm cache and 47 ms after dropping the content.
-In a growing folder, 52 additions took a median of 1.952 seconds in one Python process.
-No earlier recording was reopened and the CLI made no archive requests.
+Verifying a link's checksum initially can require reading the entire file.
 
-## What if the checkout is incomplete?
-
-**A link with missing content and a missing path have different consequences.**
-
-- **The git-annex link is still present.** Read the metadata once through the locked link while its content is available.
-  The [two local caches](final_audit/lifecycle/README.md) let the CLI reuse verified IDs later, even after the content is dropped.
-- **Git lists a path that is missing.** The CLI stops before adding files.
-  It also stops if Git cannot read the index.
-- **Neither the checkout nor Git shows the path.** A conflicting recording can be invisible.
-  In [six simulated cases](final_audit/checkout/README.md), all six additions would have grouped different IDs by default.
-  Optional draft lookup still missed three because the draft omitted the recording or listed another version.
-
-Archive lookup stays **opt-in**.
-In [ten live tests across seven public drafts](final_audit/public/README.md) with no local IDs, `--archive-lookup` accepted five matches and stopped five conflicts, using one request per test.
-Only two tests used an independently sourced checksum.
-In an optimistic [snapshot simulation](final_audit/workflows/README.md), 37 single-recording additions still stopped when we assumed a usable archived checksum always matched the earlier local file.
-We cannot tell how often that assumption holds in practice.
+In the [52-session test](final_audit/inventory_cost/README.md), the CLI never reopened an earlier file.
+With simulated draft lookup, separate additions took a median of 1.043 seconds and one batch took 0.632 seconds.
+These timings exclude interpreter startup and network delays.
 
 ## What does the audit cover?
 
@@ -108,7 +129,7 @@ We simulated additions because the archive cannot tell us how people originally 
 For the 281 trials, we set aside the recordings for one ID at a time in folders that had held multiple IDs and simulated that subject’s first arrival.
 For returning subjects, we set aside one recording or a whole session and tried to add it back.
 We also simulated a new session for an existing subject.
-The [latest comparison](final_audit/workflows/METHODS.md) tested the CLI with and without access to earlier IDs.
+The [ID comparison](final_audit/workflows/METHODS.md) tested the CLI with and without access to earlier IDs.
 The [folder audit](precision/METHODS.md#how-did-we-test-whether-the-organizer-checked-earlier-ids) separately tested new recordings whose IDs matched existing folder names.
 
 ## Guide to the investigation
@@ -118,6 +139,7 @@ Each report describes the revision tested at that stage.
 | Question | Results | Methods and evidence |
 | --- | --- | --- |
 | What does the current CLI proposal change? | [Key results and commit guide](final_audit/README.md) | [Four workflows](final_audit/workflows/README.md) · [Error and warning controls](final_audit/controls/README.md) |
+| How often would an uncertain inventory stop a correct addition? | [Four workflows with inventory checks](final_audit/inventory_workflows/README.md) | [Incomplete local copies](final_audit/inventory/README.md) · [52 successive additions](final_audit/inventory_cost/README.md) |
 | Which checks work without earlier file contents? | [Cache preparation](final_audit/lifecycle/README.md) · [Performance](final_audit/annex/README.md) | [Incomplete checkouts](final_audit/checkout/README.md) · [Live archive tests](final_audit/public/README.md) |
 | Which folders and files merit review? | [Folder names and participant IDs](precision/README.md) | [Counting rules](precision/METHODS.md) · [All drafts](precision/results/by_draft.csv) · [Copies of recordings](precision/duplicates/README.md) |
 | Did stale exports or dotted names affect placement? | [Regression report](regression/README.md) | [Manifest replay](regression/manifest/README.md) · [Cases that changed](regression/results/summary/resolved.csv) |
@@ -148,6 +170,10 @@ pixi run --locked python final_audit/annex/verify.py
 pixi run --locked python -m final_audit.checkout.run
 pixi run --locked python -m final_audit.public.run
 pixi run --locked python -m final_audit.public.replay
+pixi run --locked python -m final_audit.inventory.run
+pixi run --locked python final_audit/inventory_cost/run.py
+pixi run --locked python -m final_audit.inventory_workflows.run
+pixi run --locked python -m final_audit.inventory_workflows.public
 ```
 
 ### Run one part of the original study

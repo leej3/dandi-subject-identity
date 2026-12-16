@@ -1,82 +1,102 @@
-# Checking subject IDs before adding a recording
+# Checking subject IDs when earlier recordings may be missing
 
-This audit examines how `dandi organize` checks subject IDs before reusing a folder, how much time those checks take and what happens when earlier recordings are unavailable.
+This audit tests how `dandi organize` decides whether to reuse a subject folder, which mistakes it prevents and what the checks cost when users add one recording at a time.
 
-**The proposed organizer stopped all 101 simulated additions where the incoming ID matched the folder label but differed from every recorded subject ID inside.** With access to earlier IDs, it preserved all 10,491 correct placements in a separate test of returning recordings.
-A missing folder can still hide a conflict.
+**Checking for missing paths reduced the number of additions that grouped different subject IDs from nine to one.** In the same [41 tests of the full command](inventory/README.md), correct additions to an existing folder fell from 13 to three.
+We compared the default settings in the earlier revision (`1871cd98`) and the proposed revision (`8c66d49e`) using synthetic recordings.
+We deliberately tested incomplete copies and conflicting IDs, so these counts cannot tell us how often users encounter them.
 
-## Why check a folder like `sub-Mouse7`?
+## Why can the organizer stop even if every visible ID agrees?
+
+An entire folder can be absent from the local copy.
+The organizer checks the list of earlier recording paths, called the **inventory**, as well as the IDs for known recordings.
+
+| Finding | What it means | What to check |
+| --- | --- | --- |
+| ID conflict (`conflict`) | An earlier ID differs from the incoming ID. | Check the IDs and the location of the recording named in the message. |
+| Insufficient ID evidence (`unverified`) | The organizer knows the path but cannot verify the ID. | Restore the recording or verify its original metadata. |
+| Insufficient inventory evidence (`inventory`) | A recording path or a whole folder may be missing. | Check the local copy and the public draft, if there is one. |
+
+One command can report several findings.
+For example, the organizer can confirm a conflict in one recording even if it cannot establish whether other recordings are missing.
 
 An **ambiguous** label like `Mouse+7` can come from either `Mouse_7` or `Mouse-7`.
-The earlier organizer (`89499b0c`) already checked IDs in those folders.
-A **plain** label contains only letters and digits, but it can still mislead.
-For example, `sub-Mouse7` could hold a recording for `Mouse8`.
-The proposed organizer (`756c0685`) checks every NWB recording directly inside either kind of folder.
+In a nonempty destination, the organizer checks for a complete inventory if any incoming subject, session, tissue sample, slice or cell label is ambiguous.
+A **plain** label like `Mouse7` contains only letters and digits.
+Pair it with session ID `D_1` and the session alone triggers the inventory check.
 
-The [December 15, 2026 survey](../precision/README.md) found 101 plain folders where every participant ID in the archive differed from the folder label.
-The separate validator warned about all 496 recordings in those folders.
-The earlier organizer would still have used all 101 folders when the incoming ID matched the label.
-We used archive metadata to represent the subject IDs inside the recordings.
-Different IDs alone cannot establish that the recordings came from different animals.
+With entirely plain incoming labels, the organizer checks known recordings but can proceed without proof that the list is complete.
+In the remaining incorrect grouping, the missing folder `sub-X` held a recording for `Y`.
+The stricter `--identity-check plain inventory error` stopped that addition and a correct repeat.
 
-## What changes for returning subjects?
+## Can users still add one session at a time?
 
-**Both revisions chose the same folders for returning recordings when earlier IDs were available.** In each of 10,538 simulations, we hid one recording and checked where the organizer would put it back.
-When we also withheld the earlier IDs, the proposed organizer stopped 6,458 additions the earlier revision had placed correctly.
-No files were moved.
+**In a registered DANDI dataset, or Dandiset, all 52 additions with an ambiguous subject label stopped by default.** Every visible recording was readable and the IDs agreed.
+Even a committed Git checkout could not establish which paths were in the current public draft.
 
-| Earlier IDs available | Correct folder | Another folder for the same ID | Stopped |
-| --- | ---: | ---: | ---: |
-| All IDs recorded in the snapshot | 10,491 | 43 | 4 |
-| Only IDs for files with matching checksums (modeled) | 10,458 | 43 | 37 |
-| None | 0 | 43 | 10,495 |
+The [52-session experiment](inventory_cost/README.md) used one subject and plain session labels.
+Public draft lookup requires `--archive-lookup`.
+A local Git snapshot can establish the inventory before registration only when the paths are accounted for, `.dandi` is absent and `dandiset.yaml` is absent or contains only `{}`.
 
-Neither revision put a returning recording in a folder containing a different participant ID.
-Both still split recordings for the same ID across folders in 43 trials.
-Of the four stops with IDs available, three were due to conflicting IDs and one to indistinguishable labels.
-The [model](workflows/METHODS.md) assumes matching local files wherever the archive lists a SHA-256 checksum.
+| Destination and settings | Subject label | Files copied out of 52 | Simulated requests |
+| --- | --- | ---: | ---: |
+| Registered Dandiset, default | Plain | 52 | 0 |
+| Registered Dandiset, default | Ambiguous | 0 | 0 |
+| New directory, no Git or registration | Ambiguous | 1 | 0 |
+| Local Git commit, no Dandiset metadata | Ambiguous | 52 | 0 |
+| Registered Dandiset, draft lookup each time | Ambiguous | 52 | 52 |
+| Same files in one command with draft lookup | Ambiguous | 52 | 1 |
 
-**One new session that the earlier organizer refused would now go to a separate folder.** In [20,651 tests of new sessions](workflows/README.md) with IDs available, both revisions reused the correct folder 20,360 times.
-The proposed organizer split recordings for the same ID across folders in 283 cases, up from 282.
-It stopped eight additions, down from nine.
+With plain labels and no Git, median command time for all 52 additions rose from 0.883 to 0.905 seconds.
+With an ambiguous label and simulated draft lookup, batching reduced command time from 1.043 to 0.632 seconds and earlier ID checks from 1,378 to one.
+These timings exclude network delays.
+The draft listing fit on one page.
 
-In the other workflows, validation results stayed the same.
-With earlier IDs available, all 637 new subjects with distinct labels got separate folders and reused them on the next addition.
-In initially empty datasets, the organizer chose the same folders for all 21,337 subjects whether recordings arrived one at a time or together.
+**Caching saves file reads but cannot reveal a missing path.** The organizer never reopened an earlier recording in this experiment.
+For readable files, the organizer can use metadata cached for the path and file attributes.
+With git-annex, [read the recording through its locked link](lifecycle/README.md) before dropping its contents.
+The organizer can then recover IDs from the link path and [verified checksum](annex/README.md).
 
-## Which findings should stop an addition?
+## What can draft lookup miss?
 
-A **conflict** means an earlier ID differs from the incoming ID.
-**Insufficient evidence** (`unverified`) means the organizer cannot establish the earlier ID.
-By default, either finding stops the addition.
-The organizer identifies a conflicting recording even if another file is unreadable.
-
-**Allowing an unverified ID can let a conflict through.** With `--identity-check plain unverified warn`, the organizer stopped all 101 conflicting additions when it could read the earlier IDs.
-When we withheld those IDs, the same rule allowed all 101.
-The [command tests](controls/README.md) show how to control warnings and errors separately for plain labels, ambiguous labels and public draft evidence.
-
-## How can uploaders keep IDs available?
-
-**The number of checks roughly tripled.** Across the 10,538 trials with IDs available, the organizer looked up earlier IDs 214,788 times, up from 71,439.
-For readable files, it can reuse metadata cached for the path and file attributes.
-With git-annex, [read the recording through its locked link](lifecycle/README.md) before removing the local contents.
-This lets the organizer save the IDs under the link's path and verified checksum.
-Computing the checksum can take one full read.
-
-**All 24 [matching additions](annex/README.md) succeeded offline after git-annex removed the local file contents.** In a separate [timing study](annex/growth.json), 52 additions to a growing folder of small synthetic recordings took a median of 1.952 seconds on the proposed revision and 2.048 seconds on an intermediate revision (`82601b3b`).
-We alternated the two revisions over four runs each, timing the commands in one Python process per run.
-Every run used both local caches and never reopened an earlier recording.
-
-**Public draft lookup is optional.** With empty caches and only the links available, all ten [public draft tests](public/README.md) stopped for insufficient evidence.
-With `--archive-lookup`, the organizer made one live request per test, accepted five matches and stopped five conflicts.
-Two tests used a link from an independent Git checkout.
-We built the other links from archive checksums.
-
-**A complete local copy remains important.** In [six simulated cases](checkout/README.md), the entire folder was missing locally and Git had no record of it.
-By default, all six additions would have grouped different IDs in the complete dataset.
-With simulated draft lookup, three would still have grouped different IDs.
+**The revised default stopped all six additions where a [missing folder](checkout/README.md) hid a conflict in the earlier tests.** Four involved ambiguous subject labels and two involved ambiguous session labels.
+With `--archive-lookup`, three still grouped different IDs in the [simulation](inventory/README.md).
 Two draft listings omitted the earlier recording and one described a different version.
-These tests cannot tell us how often this happens in practice.
+Keep a complete local copy of additions that have yet to reach the draft.
+
+In a [separate live test](public/README.md), revision `82601b3b` accepted five matches and stopped five conflicts in ten requests.
+All ten tests had visible git-annex links.
+Only two used a link from an independent Git checkout.
+The [current revision](inventory_workflows/README.md) reproduced all ten outcomes with saved draft responses.
+These tests cannot establish coverage for missing folders.
+
+## What do the filename tests tell us?
+
+**Given the paths and IDs, the filename generator stopped all 101 additions where the new ID matched the plain folder label but differed from every recorded ID inside.** The separate validator warned about all 496 existing files in those folders.
+We used participant IDs in the [December 15, 2026 snapshot](../precision/README.md) as the reference for subject IDs inside the recordings.
+Different IDs alone cannot establish that recordings came from different animals.
+
+The [four workflows](workflows/README.md) supplied the list of recording paths directly.
+With earlier IDs available, the generator chose the correct folder in 10,491 of 10,538 trials of returning recordings.
+It split recordings for the same ID across folders in 43 cases and refused four.
+These counts describe proposed filenames.
+The full command can also stop if it cannot establish that the list is complete.
+
+**Requiring proof of a complete inventory stopped 5,977 of those 10,491 correct returns.** In a [second simulation](inventory_workflows/README.md), we modeled an ordinary local copy without Git or a draft search.
+The organizer still had the earlier IDs.
+It proposed the correct folder 4,514 times, split recordings for the same ID across folders 16 times and stopped 6,008 additions.
+The inventory rule accounted for 6,004 new stops, including 27 additions that would have caused a split.
+We cannot tell from the archive how many users work with copies like this.
+
+## How risky is a warning?
+
+Warnings allow placement if no other check stops it.
+Users can set the response to each [ID finding](controls/README.md) and [inventory finding](inventory/README.md) independently for plain labels, ambiguous labels and public draft evidence.
+
+- `--identity-check ambiguous inventory warn` let all 52 correct repeats proceed in a registered Dandiset.
+  It also let all six hidden conflicts through.
+- `--identity-check plain unverified warn` let all 101 conflicting placements through in the filename tests when we withheld earlier IDs.
+  With those IDs available, all 101 still stopped.
 
 ## Guide to the command-line changes
 
@@ -93,9 +113,6 @@ These tests cannot tell us how often this happens in practice.
 | Use a verified session ID when the matching draft omits it, and stop if the sources disagree | `756c0685` |
 | Isolate test data and preserve metadata types in tests | `51b23d2c`, `82601b3b` |
 | Explain the policy options and how to prepare the cache in command help and documentation | `1871cd98` |
-
-The last commit changes help text and documentation only.
-We tested the placement logic at `756c0685` and reran the organizer tests after updating the help.
-The 24 offline additions and live draft checks used `82601b3b`.
-Revision `756c0685` reproduced all 20 [public draft decisions](public/replay/trials.csv) using saved archive metadata offline.
-It also matched the decisions, reads, cache hits and request counts in [89 local checks](annex/regression/observations.csv).
+| Check the last Git commit for paths staged for deletion | `5f197046` |
+| Require inventory evidence for ambiguous additions and allow separate warning policies | `8c66d49e` |
+| Explain the evidence needed for local projects and registered Dandisets | `cbd9524f` |

@@ -4,6 +4,9 @@ This experiment tests what happens when an earlier recording is entirely absent 
 We compare the proposed placement with the contents of the complete Dandiset.
 We also test whether an optional public draft search could reveal the missing recording.
 
+These tests used revision `756c0685`.
+The [inventory check](../inventory/README.md) in `8c66d49e` stopped all six hidden conflicts by default when we repeated these cases.
+
 **A locally missing path can still hide a conflict.** In six tests the entire folder was absent, Git had no record of it and the earlier recording had a different subject ID.
 All six additions would have grouped different IDs once the complete dataset was assembled.
 With simulated draft lookup, three still would have.
@@ -15,7 +18,8 @@ With simulated draft lookup, three still would have.
 | Another version at the same path with a matching ID | 1 | Proceeded | Proceeded |
 | A connection failure | 1 | Proceeded | Stopped because the search failed |
 
-Four tests used a label containing punctuation and two used only letters and digits.
+Four tests used a subject label with punctuation.
+Two had a subject label containing only letters and digits and a session label with punctuation.
 These examples demonstrate what is possible, without estimating how often checkouts are incomplete.
 **Use an up-to-date local copy for additions.** A dropped git-annex file with its link still present is a [different case](../lifecycle/README.md).
 The link tells the organizer which file needs checking.

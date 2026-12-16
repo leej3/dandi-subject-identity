@@ -7,6 +7,9 @@ The earlier version checked labels that could result from replacing punctuation.
 The proposed version also checks subject labels containing only letters and digits.
 It uses the parent folder to decide which recordings belong to that folder, even if a filename says otherwise.
 
+These tests supplied the list of earlier paths directly.
+The [inventory study](../inventory_workflows/README.md) measures how the results change when the organizer must establish whether the list is complete.
+
 **The proposed organizer prevented all 101 wrong placements in simulated additions to folders with those labels.** With earlier IDs available, both versions correctly placed 10,491 of 10,538 returning recordings.
 With no earlier IDs available, the proposed organizer could no longer confirm any of the 6,458 placements the earlier version would have made correctly.
 

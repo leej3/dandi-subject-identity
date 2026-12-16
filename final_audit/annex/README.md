@@ -2,6 +2,9 @@
 
 This experiment measures how long `dandi organize` takes to check earlier recordings and whether it can still verify participant and session IDs offline after `git annex drop` leaves only links to the files.
 
+These timings measure ID checks before the organizer required a complete list of paths for ambiguous additions.
+See the [52-session test](../inventory_cost/README.md) for the effects of that requirement on repeated additions.
+
 ## When can you continue offline?
 
 **All 24 matching additions succeeded after the earlier files were dropped.** The revised organizer verified 894 sets of IDs from its local cache across these additions.

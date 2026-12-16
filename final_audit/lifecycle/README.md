@@ -4,6 +4,9 @@ This experiment checks whether `dandi organize` can verify an earlier recording'
 It also checks whether the CLI can recover the session ID and how much of an earlier metadata read it can reuse.
 The tests use synthetic NWB files, ambiguous folder labels and the default settings with archive lookup off.
 
+A cached ID can verify a known recording.
+The [inventory check](../inventory/README.md) can still stop an addition when the organizer cannot establish which paths should be present.
+
 ## What uploaders can rely on
 
 **Read the recording with the revised CLI after annexing it and before dropping its content.** The following command worked with a readable, locked SHA256E link.

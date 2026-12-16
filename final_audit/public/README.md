@@ -18,7 +18,7 @@ The median difference in command time between the paired runs was 132 ms, includ
 Seven commands warned that draft recordings were missing from the local folder.
 The CLI can use more than one request if a search spans several pages or the input includes multiple subjects.
 
-**The final CLI revision (`756c0685`) made the same 20 decisions in an [offline replay](replay/trials.csv).** We used the December 15 metadata for that check, including draft paths missing from each destination.
+**Revisions [`756c0685`](replay/trials.csv) and [`8c66d49e`](../inventory_workflows/public/trials.csv) made the same 20 decisions in offline replays.** We used the December 15 metadata for that check, including draft paths missing from each destination.
 The [replay](replay.py) made no new public requests.
 
 ## How strong is the evidence?

@@ -5,6 +5,9 @@ It compares two CLI revisions on synthetic NWB recordings.
 The files and organizer commands were real.
 The archive responses were simulated.
 
+These tests cover two findings about IDs.
+The [inventory study](../inventory/README.md) tests a third finding about missing paths and shows how to control it separately.
+
 A **plain** subject label such as `AB` contains only letters and digits.
 An **ambiguous** label such as `A+B` can represent several original IDs, including `A_B` and `A-B`.
 
