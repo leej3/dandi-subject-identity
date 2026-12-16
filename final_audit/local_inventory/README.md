@@ -38,6 +38,11 @@ All five stopped by default.
 Without that ID, the organizer stopped because it could not verify the recording's identity.
 A readable recording with a different ID produced a confirmed conflict.
 
+We also inspected the actual Git checkout of Dandiset 001203 at commit `709e791c1c205a1736cb0d8964a5693f21531145`.
+The organizer found all 83 tracked NWB paths, even though all 83 were dropped git-annex links.
+This read-only check confirmed that the paths were present.
+It did not test whether the local cache held IDs for those recordings.
+
 ## What can still go wrong when copies diverge?
 
 **An internally complete checkout can be out of date.** In four additional tests, a recording existed outside both the local Git snapshot and the working directory.
@@ -81,4 +86,30 @@ From the audit root, verify the saved results or repeat the experiment with a lo
 pixi run --locked python -m final_audit.local_inventory.run
 pixi run --locked --manifest-path experiments/pixi.toml python -m final_audit.local_inventory.run \
   --cli "$CLI" --out scratch/local-inventory-new
+```
+
+## Did the upload changes affect offline placement?
+
+**The four workflows gave identical results in copies without Git.** We repeated the [placement study](../inventory_workflows/README.md) using the CLI revision that checks the draft at upload (`7f05857b`).
+The [new run record](replay/workflows.json) gives the same checksum for all 264 rows of the [paired table](../inventory_workflows/results/paired.csv).
+The [public cases](replay/public/trials.csv) also gave the same 20 decisions with stored metadata.
+These were organizer checks and did not contact the public archive.
+
+The [verification script](replay.py) checks the saved comparison without a CLI checkout.
+
+```sh
+pixi run --locked python -m final_audit.local_inventory.replay
+```
+
+To repeat it, set `DIR` to the December 15 manifest directory and `REPO` to the 001203 checkout used in the [public cases](../public/README.md).
+The two runs use the same new output directory and different Python environments.
+The script selects the CLI revision recorded above in both runners.
+
+```sh
+out=scratch/confirm-current
+pixi run --locked python -m final_audit.local_inventory.replay \
+  --cli "$CLI" --manifests "$DIR" --out "$out"
+pixi run --locked --manifest-path experiments/pixi.toml python -m final_audit.local_inventory.replay \
+  --cli "$CLI" --manifests "$DIR" --repo "$REPO" --out "$out"
+pixi run --locked python -m final_audit.local_inventory.replay --out "$out"
 ```
