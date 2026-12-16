@@ -39,6 +39,7 @@ CASES = {
     "local-conflict": ("conflict", "conflict", "conflict"),
     "replaced-locally": ("conflict", "conflict", "conflict"),
     "post-capture-add": ("later-conflict", "false-reuse", "false-reuse"),
+    "unreadable-replacement": ("unknown", "unverified", "unverified"),
     "missing-id": ("unknown", "unverified", "unverified"),
     "dropped-other-key": ("unknown", "unverified", "unverified"),
     "reserved": ("occupied", "occupied", "occupied"),
@@ -52,6 +53,7 @@ CASES = {
     "damaged-receipt": ("integrity", "copy", "damaged receipt"),
     "interrupted": ("integrity", "copy", "interrupted command"),
     "lost-local-addition": ("integrity", "copy", "missing local path"),
+    "invalid-empty-page": ("integrity", "copy", "incomplete API page"),
     "short-page": ("integrity", "copy", "incomplete API page"),
     "later-page": ("integrity", "copy", "incomplete API page"),
     "next-page": ("integrity", "copy", "incomplete API page"),
@@ -117,6 +119,8 @@ def inputs(case, prior, original):
         for md in at_capture
     ]
     page = dict(count=len(rows), results=rows, previous=None, next=None)
+    if case == "invalid-empty-page":
+        page.update(count=0, results={})
     if case == "short-page":
         page["count"] += 1
     if case in ("later-page", "next-page"):
@@ -186,6 +190,9 @@ def trial(case, method, writes, prior, incoming, local, original):
             if case == "different-server":
                 url = url.replace("api.dandiarchive.org", "archive.example.org")
             capture = store.capture(root, url, page, saved)
+        if case == "unreadable-replacement":
+            path.parent.mkdir()
+            path.write_bytes(b"damaged NWB contents")
         if case.startswith("dropped-"):
             path.parent.mkdir()
             digest = sha(prior if case == "dropped-match" else local)

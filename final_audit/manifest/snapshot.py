@@ -71,7 +71,8 @@ def current(raw):
     page = json.loads(raw)
     rows = page["results"]
     if (
-        page["next"] is not None
+        not isinstance(rows, list)
+        or page["next"] is not None
         or page["previous"] is not None
         or type(page["count"]) is not int
         or page["count"] != len(rows)
@@ -222,6 +223,7 @@ class Snapshot:
 def feed(root, files, index, *, scope=None):
     """Inject the snapshot at the draft iterator, never at the decision point."""
     from dandi import organize as org
+    from dandi.metadata.nwb import get_metadata
     from dandi.support.organize import DraftInventoryError, draft_identity
 
     def listing(identifier, label):
@@ -239,8 +241,23 @@ def feed(root, files, index, *, scope=None):
         # experiment a known ID at capture must also agree with that file.
         for subject in subjects:
             for name, md in listing(None, subject):
-                if (root / name).is_file():
-                    evidence[root / name] = draft_identity(md)
+                path = root / name
+                if not path.is_file():
+                    continue
+                # A different local recording can have the same path. A saved
+                # ID can contradict a known local ID but cannot supply a missing
+                # field for a replacement we have not independently identified.
+                try:
+                    local_ids = get_metadata(path)
+                except Exception:
+                    # The CLI will report unreadable or incomplete evidence.
+                    continue
+                evidence[path] = {
+                    field: value
+                    for field, value in draft_identity(md).items()
+                    if isinstance(local_ids.get(field), str)
+                    and local_ids[field].strip()
+                }
 
     with (
         patch.object(org, "draft_recordings", listing),

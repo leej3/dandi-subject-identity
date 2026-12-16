@@ -334,7 +334,9 @@ def verify(out):
                 expected = (
                     1
                     if case == "bare"
-                    else int(r["week"]) - int(case.endswith("001203"))
+                    else int(r["week"])
+                    - int(case.endswith("001203"))
+                    + int(case == "snapshot")
                 )
                 assert int(r["earlier_ids"]) == expected
                 assert int(r["elapsed_ns"]) > 0

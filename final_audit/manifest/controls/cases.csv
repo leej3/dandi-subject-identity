@@ -32,6 +32,9 @@ replaced-locally,conflict,checked,matched,conflict
 post-capture-add,later-conflict,offline,none,inventory
 post-capture-add,later-conflict,parse-only,none,false-reuse
 post-capture-add,later-conflict,checked,matched,false-reuse
+unreadable-replacement,unknown,offline,none,inventory
+unreadable-replacement,unknown,parse-only,none,unverified
+unreadable-replacement,unknown,checked,matched,unverified
 missing-id,unknown,offline,none,inventory
 missing-id,unknown,parse-only,none,unverified
 missing-id,unknown,checked,matched,unverified
@@ -71,6 +74,9 @@ interrupted,integrity,checked,matched,interrupted command
 lost-local-addition,integrity,offline,none,inventory
 lost-local-addition,integrity,parse-only,none,copy
 lost-local-addition,integrity,checked,matched,missing local path
+invalid-empty-page,integrity,offline,none,inventory
+invalid-empty-page,integrity,parse-only,none,copy
+invalid-empty-page,integrity,checked,none,incomplete API page
 short-page,integrity,offline,none,inventory
 short-page,integrity,parse-only,none,copy
 short-page,integrity,checked,none,incomplete API page
