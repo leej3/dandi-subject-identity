@@ -1,0 +1,57 @@
+version,case,rules,outcome,destination,errors,warnings,mock_calls
+baseline,plain-first,,copied,sub-AB/sub-AB.nwb,,,0
+baseline,plain-next,,stopped,,,,0
+baseline,plain-same,,stopped,,,,0
+baseline,ambiguous-first,,copied,sub-A+B/sub-A+B.nwb,,,0
+baseline,ambiguous-next,,stopped,,,,0
+baseline,ambiguous-same,,stopped,,,,0
+baseline,occupied,,stopped,,,,0
+baseline,missing-prior-session,,stopped,,,,0
+baseline,missing-incoming-session,,stopped,,,,0
+baseline,wrong-subject,,stopped,,,,0
+baseline,stale-time,,copied,sub-A+B/sub-A+B_ses-19900101.nwb,,,0
+baseline,git,,copied,sub-A+B/sub-A+B_ses-2.nwb,,,1
+baseline,secondary,,copied,sub-AB/sub-AB_ses-D+1.nwb,,,0
+baseline,plain-missing,,copied,sub-AB/sub-AB_ses-C.nwb,,,0
+baseline,plain-conflict,,copied,sub-AB/sub-AB_ses-C.nwb,,,0
+baseline,ambiguous-missing,,stopped,,,,0
+baseline,ambiguous-conflict,,stopped,,,,0
+baseline,mixed,,copied,sub-AB/sub-AB_ses-C.nwb,,,0
+baseline,draft-plain,,copied,sub-AB/sub-AB_ses-2.nwb,,,0
+baseline,draft-match,,copied,sub-A+B/sub-A+B_ses-2.nwb,,,1
+baseline,draft-conflict,,stopped,,,,1
+baseline,draft-missing,,stopped,,,,1
+revised,plain-first,,copied,sub-AB/sub-AB.nwb,,,0
+revised,plain-next,,copied,sub-AB/sub-AB_ses-2.nwb,,,0
+revised,plain-same,,stopped,,,,0
+revised,ambiguous-first,,copied,sub-A+B/sub-A+B.nwb,,,0
+revised,ambiguous-next,,copied,sub-A+B/sub-A+B_ses-2.nwb,,,0
+revised,ambiguous-same,,stopped,,,,0
+revised,occupied,,stopped,,,,0
+revised,missing-prior-session,,stopped,,,,0
+revised,missing-incoming-session,,stopped,,,,0
+revised,wrong-subject,,stopped,,plain conflict,,0
+revised,conflict-with-warning,plain conflict warn,stopped,,,plain conflict,0
+revised,stale-time,,copied,sub-A+B/sub-A+B_ses-20200101.nwb,,,0
+revised,git,,stopped,,,,0
+revised,secondary,,stopped,,plain conflict,,0
+revised,plain-missing,,stopped,,plain unverified,,0
+revised,plain-warn-missing,plain unverified warn,copied,sub-AB/sub-AB_ses-C.nwb,,plain unverified,0
+revised,plain-conflict,,stopped,,plain conflict,,0
+revised,plain-warn-conflict,plain conflict warn,copied,sub-AB/sub-AB_ses-C.nwb,,plain conflict,0
+revised,ambiguous-missing,,stopped,,ambiguous unverified,,0
+revised,ambiguous-warn-missing,ambiguous unverified warn,copied,sub-A+B/sub-A+B_ses-C.nwb,,ambiguous unverified,0
+revised,ambiguous-conflict,,stopped,,ambiguous conflict,,0
+revised,ambiguous-warn-conflict,ambiguous conflict warn,copied,sub-A+B/sub-A+B_ses-C.nwb,,ambiguous conflict,0
+revised,mixed,,stopped,,"plain conflict, plain unverified",,0
+revised,mixed-warn-missing,plain unverified warn,stopped,,plain conflict,plain unverified,0
+revised,mixed-warn-conflict,plain conflict warn,stopped,,plain unverified,plain conflict,0
+revised,mixed-warn-both,"plain conflict warn, plain unverified warn",copied,sub-AB/sub-AB_ses-C.nwb,,"plain unverified, plain conflict",0
+revised,ambiguous-wrong-rule,plain unverified warn,stopped,,ambiguous unverified,,0
+revised,draft-plain,,stopped,,archive conflict,,1
+revised,draft-match,,copied,sub-A+B/sub-A+B_ses-2.nwb,,,1
+revised,draft-conflict,,stopped,,archive conflict,,1
+revised,draft-missing,,stopped,,archive unverified,,1
+revised,draft-wrong-rule,ambiguous conflict warn,stopped,,archive conflict,,1
+revised,draft-warn-missing,archive unverified warn,copied,sub-A+B/sub-A+B_ses-2.nwb,,archive unverified,1
+revised,draft-warn-conflict,archive conflict warn,copied,sub-A+B/sub-A+B_ses-2.nwb,,archive conflict,1

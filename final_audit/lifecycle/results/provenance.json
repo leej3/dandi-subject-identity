@@ -1,0 +1,23 @@
+{
+  "baseline": "89499b0c30ce25110b466f7b860583a5282d48b5",
+  "datalad": "1.8.0",
+  "fscacher": "0.5.0",
+  "git": "git version 2.56.1",
+  "git_annex": "10.20260901-g29d2c4f5723a6bc5dc380b5fd75b4e60aad6e4e1",
+  "inputs": {
+    "experiments/annex/pixi.lock": "de9e2da690f45860a403c29b61b1407281e56950372a159ee811c75f036aa7ab",
+    "experiments/annex/pixi.toml": "7c2d1093c6008c0e02780a621b44e94aa591f7aac7a49b6775c2030999ca80e6",
+    "experiments/pixi.lock": "72b91d4a151f60c17a8bd26d857e8e65181813fdb3adaa0e3a8d8cfd90fbfe38",
+    "experiments/pixi.toml": "d6f8ff2445bf95c33f2324ebfac52bdcbd3544130e8fccb322f4544883732c1e",
+    "experiments/support.py": "5b98fffe9923919db460cf0433f1eb15280b1e47c0fec1c5fcd9b4d133a9f1e5",
+    "final_audit/lifecycle/run.py": "1bde9325dbfbcce5db91f6ada15c32a73ada8862e296f44bc0d277273eb54a00"
+  },
+  "revision": "756c068560ffbd66757877eadcdcb4f2148eb4e5",
+  "rows": "8d9c8d325f735426c5689f84981d6b9bb33804441a8d961c56649501be0a93bb",
+  "tokens": [
+    "4.2.0",
+    "0",
+    "6.2.0",
+    "3.16.0"
+  ]
+}
