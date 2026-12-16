@@ -1,0 +1,194 @@
+{
+  "code": {
+    "fetch.py": "1cc395bbbd1a6a3d50b0a21b4c5b13a8d820f4678744d3f869c1fd05883a54c9",
+    "run.py": "f77a0f27c2ac4439acd39e21884e7d84f81779a50795973a9d8f267f2b355008"
+  },
+  "comparison": {
+    "advertised_manifest": [
+      "https://api.dandiarchive.org/api/dandisets/001203/versions/draft/assets/"
+    ],
+    "api_fields_absent_from_manifest": {
+      "datePublished": 706,
+      "publishedBy": 706
+    },
+    "api_metadata_hash": "f5799ba3c102cba361e9fc5939014a74b364bf7f73c7d84a9b3e848258426e26",
+    "api_only": 0,
+    "api_path_id_size_hash": "84e296aed4300f0b923f9289056699c9cba8e0f6a36dbe6092570bc0f5df25fc",
+    "api_rows": 706,
+    "asset_rows_modified_after_object": 706,
+    "available_fields": {
+      "contentSize": 706,
+      "digest": 706,
+      "identifier": 706,
+      "path": 706,
+      "wasAttributedTo": 83,
+      "wasDerivedFrom": 0,
+      "wasGeneratedBy": 706
+    },
+    "checksums": {
+      "dandi:dandi-etag": 706,
+      "dandi:sha2-256": 706
+    },
+    "manifest_metadata_hash": "f5799ba3c102cba361e9fc5939014a74b364bf7f73c7d84a9b3e848258426e26",
+    "manifest_only": 0,
+    "manifest_path_id_size_hash": "84e296aed4300f0b923f9289056699c9cba8e0f6a36dbe6092570bc0f5df25fc",
+    "manifest_rows": 706,
+    "metadata_differences": {
+      "datePublished": 706,
+      "publishedBy": 706
+    },
+    "metadata_paths_disagree": 0,
+    "minimal_matches": true,
+    "minimal_path_id_size_hash": "84e296aed4300f0b923f9289056699c9cba8e0f6a36dbe6092570bc0f5df25fc",
+    "minimal_rows": 706,
+    "nwb_rows": 83,
+    "participant_ids": 83,
+    "scope_matches_all": true,
+    "scoped_minimal_matches": true,
+    "scoped_minimal_rows": 2,
+    "scoped_rows": 2,
+    "session_ids": 82,
+    "session_records": 83,
+    "subject_folders": 81,
+    "unique_asset_ids": 706,
+    "unique_sha256": 692,
+    "version_asset_count": 706,
+    "version_modified": "2026-11-03T17:19:40.179088Z"
+  },
+  "requests": {
+    "complete": {
+      "body_sha256": "86cd424231f107f9f40206a4934186dded25201cd0c535b09f37ee281d5a1d3d",
+      "bytes_received": 234108,
+      "decoded_bytes": 1717619,
+      "decoded_sha256": "ca4f797559291cf11e00049b2f7a5a910e79e6e68d065920d016571efe2969b4",
+      "elapsed_ns": 365318875,
+      "gzip_local_bytes": 231059,
+      "headers": {
+        "content-encoding": "gzip",
+        "content-length": "234108",
+        "content-type": "application/json",
+        "date": "Wed, 16 Dec 2026 22:05:00 GMT",
+        "vary": "Accept, Cookie, Accept-Encoding, origin"
+      },
+      "sent_if_none_match": null,
+      "started": "2026-12-16T22:04:59.865644+00:00",
+      "status": 200,
+      "time_to_headers_ns": 295307291
+    },
+    "conditional": {
+      "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes_received": 0,
+      "decoded_bytes": 0,
+      "decoded_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "elapsed_ns": 118470875,
+      "gzip_local_bytes": 0,
+      "headers": {
+        "date": "Wed, 16 Dec 2026 22:05:01 GMT",
+        "etag": "\"ccb5350a94ddc501032688a97fac9775\"",
+        "last-modified": "Tue, 27 Oct 2026 19:53:31 GMT",
+        "x-amz-version-id": "56SKA.jvl6Ga4avpZqhPiZbB8hVVsIP6"
+      },
+      "sent_if_none_match": "\"ccb5350a94ddc501032688a97fac9775\"",
+      "started": "2026-12-16T22:05:00.269343+00:00",
+      "status": 304,
+      "time_to_headers_ns": 118458667
+    },
+    "info": {
+      "body_sha256": "f79a9ae7ee82666f3734aadc4d4b8b34b1c78980583de541e668c71df8a32ec9",
+      "bytes_received": 3729,
+      "decoded_bytes": 13890,
+      "decoded_sha256": "defc31da25ae46b49a65d632547573f48f808498a8c552768d49c0549424e89c",
+      "elapsed_ns": 92764500,
+      "gzip_local_bytes": 3627,
+      "headers": {
+        "content-encoding": "gzip",
+        "content-length": "3729",
+        "content-type": "application/json",
+        "date": "Wed, 16 Dec 2026 22:05:58 GMT",
+        "vary": "Accept, Cookie, Accept-Encoding, origin"
+      },
+      "sent_if_none_match": null,
+      "started": "2026-12-16T22:05:58.756315+00:00",
+      "status": 200,
+      "time_to_headers_ns": 92691500
+    },
+    "manifest": {
+      "body_sha256": "421f7ed7daa9a8cf5acfff3448df6271058532cb0b6976c02ee0aa1c0f34865c",
+      "bytes_received": 1148808,
+      "decoded_bytes": 1148808,
+      "decoded_sha256": "421f7ed7daa9a8cf5acfff3448df6271058532cb0b6976c02ee0aa1c0f34865c",
+      "elapsed_ns": 264655375,
+      "gzip_level6_local_bytes": 151008,
+      "gzip_local_bytes": 149026,
+      "headers": {
+        "content-length": "1148808",
+        "content-type": "application/ld+json",
+        "date": "Wed, 16 Dec 2026 22:04:59 GMT",
+        "etag": "\"ccb5350a94ddc501032688a97fac9775\"",
+        "last-modified": "Tue, 27 Oct 2026 19:53:31 GMT",
+        "x-amz-version-id": "56SKA.jvl6Ga4avpZqhPiZbB8hVVsIP6"
+      },
+      "sent_if_none_match": null,
+      "started": "2026-12-16T22:04:59.572814+00:00",
+      "status": 200,
+      "time_to_headers_ns": 135912250
+    },
+    "minimal": {
+      "body_sha256": "2c25829079a00eb1966633c7c312d21bc5361de9295d199ffe950f5f3bb9818a",
+      "bytes_received": 54384,
+      "decoded_bytes": 255348,
+      "decoded_sha256": "baf0849266a097d071243da23ab67eaea6585903c44196966c367122ba41a974",
+      "elapsed_ns": 230285584,
+      "gzip_local_bytes": 53112,
+      "headers": {
+        "content-encoding": "gzip",
+        "content-length": "54384",
+        "content-type": "application/json",
+        "date": "Wed, 16 Dec 2026 22:05:58 GMT",
+        "vary": "Accept, Cookie, Accept-Encoding, origin"
+      },
+      "sent_if_none_match": null,
+      "started": "2026-12-16T22:05:58.507657+00:00",
+      "status": 200,
+      "time_to_headers_ns": 193318542
+    },
+    "subject": {
+      "body_sha256": "aa10b0216f63e782ee7997dbcaa28ddeee9f42da3aab5215cb1abfff94beec72",
+      "bytes_received": 2038,
+      "decoded_bytes": 7843,
+      "decoded_sha256": "327cc9719f668c3959dcb83acace8d348129f6370e805ffcee429d2158c008ba",
+      "elapsed_ns": 98744000,
+      "gzip_local_bytes": 1971,
+      "headers": {
+        "content-encoding": "gzip",
+        "content-length": "2038",
+        "content-type": "application/json",
+        "date": "Wed, 16 Dec 2026 22:05:58 GMT",
+        "vary": "Accept, Cookie, Accept-Encoding, origin"
+      },
+      "sent_if_none_match": null,
+      "started": "2026-12-16T22:05:58.307005+00:00",
+      "status": 200,
+      "time_to_headers_ns": 98723750
+    },
+    "subject_minimal": {
+      "body_sha256": "9e071590d3efbe2c4e2938dd5208cb8c91e5e18fe5a6d18a5cb824b4f224857a",
+      "bytes_received": 446,
+      "decoded_bytes": 694,
+      "decoded_sha256": "b833e3b62a58b1b7036be36fed142f578e744270998b6b4d85f62448ffd49eb4",
+      "elapsed_ns": 90236209,
+      "gzip_local_bytes": 350,
+      "headers": {
+        "content-encoding": "gzip",
+        "content-length": "446",
+        "content-type": "application/json",
+        "date": "Wed, 16 Dec 2026 22:05:58 GMT",
+        "vary": "Accept, Cookie, Accept-Encoding, origin"
+      },
+      "sent_if_none_match": null,
+      "started": "2026-12-16T22:05:58.410806+00:00",
+      "status": 200,
+      "time_to_headers_ns": 90192875
+    }
+  }
+}
