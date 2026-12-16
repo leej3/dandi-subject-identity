@@ -1,0 +1,6 @@
+dandiset,changed_files,ids,folders,shared_normalized_labels,scenario,order,readable,trials
+000288,36,9,9,0,new-session,primary,split,9
+000288,36,9,9,0,recording,primary,split,3
+000288,36,9,9,0,recording,reverse,split,3
+000288,36,9,9,0,session,primary,split,3
+000288,36,9,9,0,session,reverse,split,3

@@ -1,0 +1,29 @@
+case,arm,prior_ids,incoming,placement,reason,complete_tree,requests,warning,proof
+partial-omission,default,"A-B,A_B",A_B,A-B,ok,already mixed,0,0,default-exercise-063
+absent-folder,default,A-B,A_B,A+B,ok,first false reuse,0,0,default-exercise-064
+git-omission,default,"A-B,A_B",A_B,reject,git,refused,0,0,default-exercise-095
+git-folder,default,A-B,A_B,reject,git,refused,0,0,default-exercise-096
+matching-paged,default,A_B,A_B,A+B,ok,split,0,0,default-exercise-097
+unknown,default,A_B,A_B,A+B,ok,split,0,0,default-exercise-098
+multiple,default,A_B,A_B,A+B,ok,split,0,0,default-exercise-099
+wrong-path,default,A-B,A_B,A+B,ok,first false reuse,0,0,default-exercise-100
+incomplete,default,A-B,A_B,A+B,ok,first false reuse,0,0,default-exercise-101
+offline,default,A-B,A_B,A+B,ok,first false reuse,0,0,default-exercise-102
+no-record,default,A-B,A_B,A+B,ok,first false reuse,0,0,default-exercise-103
+session-match,default,A_B,A_B,A+B,ok,split,0,0,default-exercise-107
+session-conflict,default,A_B,A_B,A+B,ok,split,0,0,default-exercise-108
+session-unknown,default,A_B,A_B,A+B,ok,split,0,0,default-exercise-109
+partial-omission,opt-in,"A-B,A_B",A_B,reject,subject_id,refused,2,1,opt-in-exercise-063
+absent-folder,opt-in,A-B,A_B,reject,subject_id,refused,2,1,opt-in-exercise-064
+git-omission,opt-in,"A-B,A_B",A_B,reject,git,refused,0,0,opt-in-exercise-095
+git-folder,opt-in,A-B,A_B,reject,git,refused,0,0,opt-in-exercise-096
+matching-paged,opt-in,A_B,A_B,A-B,ok,same subject,2,1,opt-in-exercise-097
+unknown,opt-in,A_B,A_B,reject,subject_id,refused,1,1,opt-in-exercise-098
+multiple,opt-in,A_B,A_B,reject,subject_id,refused,1,1,opt-in-exercise-099
+wrong-path,opt-in,A-B,A_B,reject,path,refused,1,1,opt-in-exercise-100
+incomplete,opt-in,A-B,A_B,reject,draft,refused,1,0,opt-in-exercise-101
+offline,opt-in,A-B,A_B,reject,draft,refused,1,0,opt-in-exercise-102
+no-record,opt-in,A-B,A_B,A+B,ok,first false reuse,1,0,opt-in-exercise-103
+session-match,opt-in,A_B,A_B,A-B,ok,same subject,1,1,opt-in-exercise-107
+session-conflict,opt-in,A_B,A_B,reject,session_id,refused,1,1,opt-in-exercise-108
+session-unknown,opt-in,A_B,A_B,reject,session_id,refused,1,1,opt-in-exercise-109

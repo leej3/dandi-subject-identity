@@ -1,0 +1,11 @@
+scope,field,drafts,files
+all,nwb,639,240172
+all,changed,1,36
+all,subject,1,36
+all,session,1,36
+all,recovered_session,1,36
+direct,nwb,619,235581
+direct,changed,1,36
+direct,subject,1,36
+direct,session,1,36
+direct,recovered_session,1,36

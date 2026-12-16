@@ -1,0 +1,3 @@
+arm,chains,repeats,median_total_ms,median_step_ms,p95_ms,median_final_ms,hits_per_chain,misses,old_opens
+prior,5,52,754.009,14.264,20.093,17.432,1378,0,0
+proposal,5,52,755.475,15.024,19.499,17.299,1378,0,0

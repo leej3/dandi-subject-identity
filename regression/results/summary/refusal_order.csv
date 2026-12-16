@@ -1,0 +1,6 @@
+table,case,arm,before,after,exit
+cli,mixed-related,opt-in,4,8,1
+scenarios,mixed-priors,default,4,8,1
+scenarios,unreadable,default,1,5,1
+scenarios,mixed-priors,opt-in,4,8,1
+scenarios,unreadable,opt-in,5,1,1

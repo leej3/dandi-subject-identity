@@ -1,4 +1,50 @@
-# Recreate the CLI inputs for the two comparisons
+# Recreate the CLI inputs for the audit
+
+The latest [regression report](regression/README.md) compares the fixes for exported IDs and dotted filenames with the [cache and lookup changes](recheck/README.md).
+The offline reports work without a CLI checkout.
+To rerun the commands on NWB files, use the commits below to reproduce the exact working trees the audit measured.
+
+## Cache priming, incomplete checkouts and identity fixes
+
+Both runs started at [3cac2f91](https://github.com/dandi/dandi-cli/commit/3cac2f91c008e453d9950057e9187a8aed8324d5).
+The [first revision](https://github.com/dandi/dandi-cli/commit/56d0958138725d59ca637f77f79206e2aed01004) added cache priming, legacy label checks and checks for missing recordings.
+The [second revision](https://github.com/dandi/dandi-cli/commit/89499b0c30ce25110b466f7b860583a5282d48b5) fixed the two remaining failures with readable files.
+
+From the audit root, set `SOURCE` to a local dandi-cli clone containing both commits.
+Use fresh directories and leave the changes unstaged so the original verifiers can check the diff and the five files that were untracked during the runs.
+
+```bash
+set -eu
+base=3cac2f91c008e453d9950057e9187a8aed8324d5
+before=56d0958138725d59ca637f77f79206e2aed01004
+after=89499b0c30ce25110b466f7b860583a5282d48b5
+mkdir -p scratch
+export BEFORE="$PWD/scratch/cli-recheck"
+export CLI="$PWD/scratch/cli-regression"
+for dir in "$BEFORE" "$CLI"; do
+    git clone --no-checkout "$SOURCE" "$dir"
+    git -C "$dir" checkout --detach "$base"
+    revision=$before
+    if [ "$dir" = "$CLI" ]; then
+        revision=$after
+    fi
+    git -C "$dir" restore --source="$revision" --worktree -- dandi docs/source/cmdline/organize.rst
+done
+pixi run --locked python - <<'PYTHON'
+from os import environ
+from pathlib import Path
+from recheck import pin as first
+from regression import pin as second
+
+first.verify(Path(environ["BEFORE"]))
+second.verify(Path(environ["CLI"]))
+PYTHON
+```
+
+Use these variables for the [regression commands](regression/README.md#verify-or-rerun).
+For the [earlier measurements](recheck/METHODS.md), set `CLI="$BEFORE"` in a separate shell that inherited the variables.
+
+## Initial identity checks and metadata lookup
 
 The [first comparison](REVIEW.md) tested the [input metadata checks in #1981](https://github.com/dandi/dandi-cli/commit/9dede59ee5a111ae25607a24caadfefa3d2c6ab6).
 The [follow-up](followup/README.md) tested the [separate lookup change](https://github.com/dandi/dandi-cli/commit/3cac2f91c008e453d9950057e9187a8aed8324d5).

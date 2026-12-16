@@ -1,0 +1,16 @@
+case,mode,links,should_reuse,exit,added,warn,elapsed_ms,hits,misses,gets,assets,wire_bytes,body_bytes,retries,request_ms,matched_links,response_hash
+mixed,off,1,1,1,0,0,30.554,1,1,0,0,0,0,0,0,0,
+mixed,match,1,1,0,1,0,41.018,2,2,1,1,0,321,0,0,1,6f7a4624587b96455abc290201be82a0739c7e96a7eb5caefdd719e38992d42a
+mixed,first-conflict,1,1,1,0,0,26.054,1,1,1,1,0,321,0,0,0,2156d4581ff6dc5206cedcb9f7ba5fb90b890b3b359131b2ebf3ffcac0dbd396
+dropped-5,off,5,1,1,0,0,16.954,0,0,0,0,0,0,0,0,0,
+dropped-5,match,5,1,0,1,0,19.867,0,0,1,5,0,1449,0,0,5,5e484febc7c955db4d6abdddde990f2040a86a7ae8afea863496555a438f2145
+dropped-5,first-conflict,5,1,1,0,0,18.714,0,0,1,5,0,1449,0,0,4,c4237b99641abdd3cd1cad1c948ae23659e1a7805a2ce072924a12c034eb361b
+dropped-5,last-conflict,5,1,1,0,0,18.556,0,0,1,5,0,1449,0,0,4,872b0e6a2f7ef6e8c8acac7bcb40f8b87ed2d4536fb6b6f60c1d9e0ad8972ec8
+dropped-43,off,43,1,1,0,0,17.633,0,0,0,0,0,0,0,0,0,
+dropped-43,match,43,1,0,1,0,23.06,0,0,1,43,0,12232,0,0,43,8967573e5d21baa8428ae67fbbc80a80daed8b7bf2618fb1ce9a5bd6786dacc4
+dropped-43,first-conflict,43,1,1,0,0,23.643,0,0,1,43,0,12232,0,0,42,e865979b1f3336ee04d1c418bf2373e1285eab77bd696c65b96bacd93c0a8c99
+dropped-43,last-conflict,43,1,1,0,0,23.172,0,0,1,43,0,12232,0,0,42,118bae647aeb94bdb7c17b55f7cb27a01338bdbd3dcfdb28fbc21ca77e891c67
+dropped-100,off,100,1,1,0,0,19.058,0,0,0,0,0,0,0,0,0,
+dropped-100,match,100,1,0,1,0,31.646,0,0,1,100,0,28421,0,0,100,6e70bff8ea2e4ed9189cb972a75ee211ad58096d88930b111059f29866eedf4a
+dropped-100,first-conflict,100,1,1,0,0,28.717,0,0,1,100,0,28421,0,0,99,54c5914e334b3b9fce6193940b332c0ef77631faa8dc7c493306b35934e8278c
+dropped-100,last-conflict,100,1,1,0,0,29.722,0,0,1,100,0,28421,0,0,99,834a5b84658ac130b798118083c68951d5319791c7cf1f2055b883f50c8f79c0
