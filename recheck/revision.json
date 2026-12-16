@@ -1,0 +1,18 @@
+{
+  "base": "3cac2f91c008e453d9950057e9187a8aed8324d5",
+  "diff_sha256": "ee21d7e9b10a8064b1df97c6fc8266b29259e62638477a6e289be3764afdeb02",
+  "tracked": {
+    "dandi/cli/cmd_organize.py": "e31c02406478a850768370fc28781d718b2254a276cdbd82e93bab970afdf715",
+    "dandi/metadata/nwb.py": "3823a8b25b71b591c521210dad9e83fc149f9e2a46957b0526f9edef23c59670",
+    "dandi/organize.py": "4de219b25abf150c49d39dbd5f15442454a2433b81fce9e0686741aa1353e02a",
+    "dandi/tests/test_organize.py": "d390d486e560f99e1e65e834f64f33d0336710b0397ef3984343db9a3561f2ca",
+    "dandi/tests/test_organize_identity.py": "065e54e974d4e21162d5d78b86f579d2e0d0d9ac95159075df9859c3da1526f7"
+  },
+  "untracked": {
+    "dandi/support/git_inventory.py": "fceb802bc4ef2a0af2a28a9df067ff7d9aa8dc196a2b42336c0c178f8590caec",
+    "dandi/support/organize.py": "5890926c393d2e8c0e7b3a05142a7a4a14bfdd23db989cc7f2e85ba2868d3ada",
+    "dandi/tests/test_organize_archive.py": "d1fafa0ef7b17fbe02fbccbbf487b4a4f521678fbfb005cd62cb4b81f87d90cc",
+    "dandi/tests/test_organize_cache.py": "8d6b9eb4379a93942eb120b75e60cae4c9d2ac004f63c018e14cc9e53d8dfa84",
+    "dandi/tests/test_organize_git.py": "c23c2dfba42b50f53f4d68dd1f22f93b672de6e1f374676529b2c0509d267669"
+  }
+}

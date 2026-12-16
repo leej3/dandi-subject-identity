@@ -1,0 +1,5 @@
+case,exit,outcome
+session-control,1,rejected-session
+dotted-prefix,0,session-clash
+json-current,1,metadata_excs-unbound
+json-stale,1,metadata_excs-unbound

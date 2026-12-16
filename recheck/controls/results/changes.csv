@@ -1,0 +1,11 @@
+section,arm,case,prior_result,result,prior_placement,placement,prior_hit,hit,prior_opens,opens,proof
+cache,default,normal/copy,ok,ok,A+B,A+B,0,1,4,0,default-cache-000
+cache,default,normal/move,ok,ok,A+B,A+B,0,1,4,0,default-cache-001
+cache,default,normal/hardlink,ok,ok,A+B,A+B,0,1,4,0,default-cache-003
+cache,opt-in,normal/copy,ok,ok,A+B,A+B,0,1,4,0,opt-in-cache-000
+cache,opt-in,normal/move,ok,ok,A+B,A+B,0,1,4,0,opt-in-cache-001
+cache,opt-in,normal/hardlink,ok,ok,A+B,A+B,0,1,4,0,opt-in-cache-003
+scenarios,default,returning-subjects/different-session-legacy/incoming,ok,session_id,A-B,reject,,,4,4,default-exercise-060
+scenarios,opt-in,returning-subjects/different-session-legacy/incoming,ok,session_id,A-B,reject,,,4,4,opt-in-exercise-060
+scenarios,opt-in,returning-subjects/partial-omission/incoming,ok,subject_id,A-B,reject,,,4,0,opt-in-exercise-063
+scenarios,opt-in,returning-subjects/absent-folder/incoming,ok,subject_id,A+B,reject,,,0,0,opt-in-exercise-064

@@ -1,0 +1,14 @@
+test,scenario,outcome,trials
+arrival,case-first,refused,253
+arrival,case-first,separate,188
+arrival,case-later,reuse,188
+arrival,case-later,skipped,253
+arrival,legacy-first,refused,231
+arrival,legacy-later,skipped,231
+arrival,ordinary-first,separate,637
+arrival,ordinary-later,reuse,637
+arrival,plus-first,refused,237
+arrival,plus-later,skipped,237
+growth,ordinary-first,separate,21337
+growth,ordinary-repeat,reuse,21337
+growth,ordinary-session,reuse,21337
