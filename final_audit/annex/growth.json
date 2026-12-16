@@ -1,0 +1,99 @@
+{
+  "inputs": {
+    "final": "135c8dfe8c7b478230cd198fe34b28c93ad36c79d8cd6e3b2beb500357c60543",
+    "regression": "44301a0d8c3bbeebc6818a0f2feef4718258f53f8037abc4f39fbc1f53562e6f"
+  },
+  "runner": "34571d08e66addfff8e27a97409398edc80f4caf1867f635de81851a110ffcfe",
+  "runs": [
+    {
+      "additions": 52,
+      "annex_hits": 52,
+      "command_ns": 1919731627,
+      "earlier_opens": 0,
+      "mock_gets": 0,
+      "network": 0,
+      "stage": "final",
+      "stat_hits": 1326
+    },
+    {
+      "additions": 52,
+      "annex_hits": 52,
+      "command_ns": 1747266751,
+      "earlier_opens": 0,
+      "mock_gets": 0,
+      "network": 0,
+      "stage": "regression",
+      "stat_hits": 1326
+    },
+    {
+      "additions": 52,
+      "annex_hits": 52,
+      "command_ns": 2019477833,
+      "earlier_opens": 0,
+      "mock_gets": 0,
+      "network": 0,
+      "stage": "regression",
+      "stat_hits": 1326
+    },
+    {
+      "additions": 52,
+      "annex_hits": 52,
+      "command_ns": 2092675875,
+      "earlier_opens": 0,
+      "mock_gets": 0,
+      "network": 0,
+      "stage": "final",
+      "stat_hits": 1326
+    },
+    {
+      "additions": 52,
+      "annex_hits": 52,
+      "command_ns": 2151047165,
+      "earlier_opens": 0,
+      "mock_gets": 0,
+      "network": 0,
+      "stage": "final",
+      "stat_hits": 1326
+    },
+    {
+      "additions": 52,
+      "annex_hits": 52,
+      "command_ns": 1938148293,
+      "earlier_opens": 0,
+      "mock_gets": 0,
+      "network": 0,
+      "stage": "regression",
+      "stat_hits": 1326
+    },
+    {
+      "additions": 52,
+      "annex_hits": 52,
+      "command_ns": 1965727919,
+      "earlier_opens": 0,
+      "mock_gets": 0,
+      "network": 0,
+      "stage": "regression",
+      "stat_hits": 1326
+    },
+    {
+      "additions": 52,
+      "annex_hits": 52,
+      "command_ns": 2004151964,
+      "earlier_opens": 0,
+      "mock_gets": 0,
+      "network": 0,
+      "stage": "final",
+      "stat_hits": 1326
+    }
+  ],
+  "versions": {
+    "click": "8.5.1",
+    "dandi": "0+unknown",
+    "fscacher": "0.5.0",
+    "h5py": "3.16.0",
+    "hdmf": "6.2.0",
+    "joblib": "1.6.0",
+    "pynwb": "4.2.0",
+    "python": "3.12.9"
+  }
+}

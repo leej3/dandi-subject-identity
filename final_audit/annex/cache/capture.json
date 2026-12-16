@@ -1,0 +1,37 @@
+{
+  "annex_lock": "de9e2da690f45860a403c29b61b1407281e56950372a159ee811c75f036aa7ab",
+  "cli": "93cb66ee826298fac81e5b48e2208971e2a0efc4",
+  "controls": true,
+  "generator_cli": "93cb66ee826298fac81e5b48e2208971e2a0efc4",
+  "machine": "arm64",
+  "max_bytes": 17224,
+  "min_bytes": 17224,
+  "observations": "a40a7fb0919fa1acfe7ccf69744599e20574a3b31232e0225eacb0947c857f8e",
+  "paired_cli": null,
+  "plain": false,
+  "reps": 3,
+  "scripts": {
+    "experiments/support.py": "5b98fffe9923919db460cf0433f1eb15280b1e47c0fec1c5fcd9b4d133a9f1e5",
+    "final_audit/annex/measure.py": "db7b6cfa0b2396705e5278aeb3744444a522d90f12d7525378120606bcca4511",
+    "final_audit/annex/worker.py": "945676cb5b887600e26bc04dfa6aa4f3c082adda87aa40914c2389bc18a01019"
+  },
+  "sizes": [
+    1,
+    5,
+    43,
+    100
+  ],
+  "system": "Darwin",
+  "versions": {
+    "annex": "10.20260901-g29d2c4f5723a6bc5dc380b5fd75b4e60aad6e4e1",
+    "click": "8.5.1",
+    "dandi": "0+unknown",
+    "fscacher": "0.5.0",
+    "git": "git version 2.56.1",
+    "h5py": "3.16.0",
+    "hdmf": "6.2.0",
+    "joblib": "1.6.0",
+    "pynwb": "4.2.0",
+    "python": "3.12.9"
+  }
+}
