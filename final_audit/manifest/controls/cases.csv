@@ -1,0 +1,103 @@
+case,situation,method,capture,decision
+matching,match,offline,none,inventory
+matching,match,parse-only,none,reuse
+matching,match,checked,matched,reuse
+matching-legacy,legacy,offline,none,inventory
+matching-legacy,legacy,parse-only,none,reuse
+matching-legacy,legacy,checked,matched,reuse
+dropped-match,match,offline,none,inventory
+dropped-match,match,parse-only,none,reuse
+dropped-match,match,checked,matched,reuse
+lag-legacy,legacy,offline,none,inventory
+lag-legacy,legacy,parse-only,none,split
+lag-legacy,legacy,checked,api-fallback,reuse
+lag-correction,match,offline,none,inventory
+lag-correction,match,parse-only,none,conflict
+lag-correction,match,checked,api-fallback,reuse
+lag-add,conflict,offline,none,inventory
+lag-add,conflict,parse-only,none,false-reuse
+lag-add,conflict,checked,api-fallback,conflict
+lag-edit,conflict,offline,none,inventory
+lag-edit,conflict,parse-only,none,false-reuse
+lag-edit,conflict,checked,api-fallback,conflict
+hidden-conflict,conflict,offline,none,inventory
+hidden-conflict,conflict,parse-only,none,conflict
+hidden-conflict,conflict,checked,matched,conflict
+local-conflict,conflict,offline,none,conflict
+local-conflict,conflict,parse-only,none,conflict
+local-conflict,conflict,checked,matched,conflict
+replaced-locally,conflict,offline,none,inventory
+replaced-locally,conflict,parse-only,none,conflict
+replaced-locally,conflict,checked,matched,conflict
+post-capture-add,later-conflict,offline,none,inventory
+post-capture-add,later-conflict,parse-only,none,false-reuse
+post-capture-add,later-conflict,checked,matched,false-reuse
+missing-id,unknown,offline,none,inventory
+missing-id,unknown,parse-only,none,unverified
+missing-id,unknown,checked,matched,unverified
+dropped-other-key,unknown,offline,none,inventory
+dropped-other-key,unknown,parse-only,none,unverified
+dropped-other-key,unknown,checked,matched,unverified
+reserved,occupied,offline,none,inventory
+reserved,occupied,parse-only,none,occupied
+reserved,occupied,checked,matched,occupied
+bare,integrity,offline,none,inventory
+bare,integrity,parse-only,none,copy
+bare,integrity,checked,none,missing-receipt
+wrong-project,integrity,offline,none,inventory
+wrong-project,integrity,parse-only,none,copy
+wrong-project,integrity,checked,matched,scope or hash
+different-query,integrity,offline,none,inventory
+different-query,integrity,parse-only,none,copy
+different-query,integrity,checked,none,wrong acquisition scope
+different-server,integrity,offline,none,inventory
+different-server,integrity,parse-only,none,copy
+different-server,integrity,checked,none,wrong acquisition scope
+truncated-receipt,integrity,offline,none,inventory
+truncated-receipt,integrity,parse-only,none,copy
+truncated-receipt,integrity,checked,matched,damaged snapshot
+wrong-source,integrity,offline,none,inventory
+wrong-source,integrity,parse-only,none,copy
+wrong-source,integrity,checked,none,wrong acquisition scope
+damaged-index,integrity,offline,none,inventory
+damaged-index,integrity,parse-only,none,copy
+damaged-index,integrity,checked,matched,scope or hash
+damaged-receipt,integrity,offline,none,inventory
+damaged-receipt,integrity,parse-only,none,copy
+damaged-receipt,integrity,checked,matched,damaged receipt
+interrupted,integrity,offline,none,inventory
+interrupted,integrity,parse-only,none,copy
+interrupted,integrity,checked,matched,interrupted command
+lost-local-addition,integrity,offline,none,inventory
+lost-local-addition,integrity,parse-only,none,copy
+lost-local-addition,integrity,checked,matched,missing local path
+short-page,integrity,offline,none,inventory
+short-page,integrity,parse-only,none,copy
+short-page,integrity,checked,none,incomplete API page
+later-page,integrity,offline,none,inventory
+later-page,integrity,parse-only,none,copy
+later-page,integrity,checked,none,incomplete API page
+next-page,integrity,offline,none,inventory
+next-page,integrity,parse-only,none,copy
+next-page,integrity,checked,none,incomplete API page
+path-mismatch,integrity,offline,none,inventory
+path-mismatch,integrity,parse-only,none,copy
+path-mismatch,integrity,checked,none,inconsistent API row
+export-unsafe-path,match,offline,none,inventory
+export-unsafe-path,match,parse-only,none,malformed or duplicate path or asset ID
+export-unsafe-path,match,checked,api-fallback,reuse
+api-unsafe-path,integrity,offline,none,inventory
+api-unsafe-path,integrity,parse-only,none,copy
+api-unsafe-path,integrity,checked,none,malformed or duplicate path or asset ID
+export-duplicate-path,match,offline,none,inventory
+export-duplicate-path,match,parse-only,none,malformed or duplicate path or asset ID
+export-duplicate-path,match,checked,api-fallback,reuse
+api-duplicate-path,integrity,offline,none,inventory
+api-duplicate-path,integrity,parse-only,none,copy
+api-duplicate-path,integrity,checked,none,malformed or duplicate path or asset ID
+export-duplicate-uuid,match,offline,none,inventory
+export-duplicate-uuid,match,parse-only,none,malformed or duplicate path or asset ID
+export-duplicate-uuid,match,checked,api-fallback,reuse
+api-duplicate-uuid,integrity,offline,none,inventory
+api-duplicate-uuid,integrity,parse-only,none,copy
+api-duplicate-uuid,integrity,checked,none,malformed or duplicate path or asset ID
