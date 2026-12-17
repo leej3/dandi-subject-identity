@@ -1,0 +1,27 @@
+{
+  "base": "72b3188abaeb2a2700b52585c76a557abb80e42d",
+  "command": "pixi run --locked python -m final_audit.current.sessions --manifests DIR --out OUT",
+  "ijson": "3.6.0",
+  "implementation": {
+    "audit/common.py": "b194479fd91f8a85aa1b959139550001cf010a3cdf91649249cc0acce44a2d6e",
+    "audit/model.py": "1ed1932c5e47f62ec760bdca2ccc902e20ec559cf556904abb14d15a1ea8db19",
+    "audit/prepare.py": "cee74b01fa4e23ef719a246f5963ce4760040455991516454c4e2707a75b3f1d",
+    "final_audit/current/sessions/__main__.py": "3bbc33fd6c0ef06be9010d4a755ce28e938d878ac3778b01d811b86b55a35ea8",
+    "pixi.lock": "5afba123ca189f5ba80610ab5028c35115b501d875e27d8791de07c7cc8aa6b9",
+    "pixi.toml": "47355f1b74442c050c2de7343df824ae3ab3b7e66d8b6e15112e65a3902e7815",
+    "precision/capture.py": "2a04d174540a5b145f92c4a049be691e526ab8d4e305009559e1abc702b960c5",
+    "scripts/prepare.py": "44122246ba274abf27520c9820bc9d0ede27d83f7d9d91103c19a80c198e0f3d"
+  },
+  "inputs": {
+    "data/index.json": "4482a953d2b84387e94caebd626df2a8adf52bb8f0e33893518fc912722590e0",
+    "data/layouts.jsonl.gz": "4d36da6226a18eedec0161ca21524ad1be03bf78cb5928598508f2a84ce5bb00"
+  },
+  "outputs": {
+    "counts.json": "27d9f3163bea48c6bbed849167d2170edc183ee54d6ce8817b1b535155e7d58c"
+  },
+  "parameters": {
+    "checked_missing_id_punctuation": "All ambiguous labels contain a hyphen"
+  },
+  "python": "3.12.16",
+  "seed": null
+}
