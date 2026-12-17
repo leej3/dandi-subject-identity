@@ -1,0 +1,26 @@
+{
+  "base": "72b3188abaeb2a2700b52585c76a557abb80e42d",
+  "command": "pixi run --locked python -m final_audit.manifest_cli.cache --cli CLI --revision 3bd4356e5cd9a9b3794925e34e74e9a00bb7ffd5 --manifests DIR --out OUT",
+  "ijson": "3.6.0",
+  "implementation": {
+    "audit/common.py": "b194479fd91f8a85aa1b959139550001cf010a3cdf91649249cc0acce44a2d6e",
+    "experiments/support.py": "5b98fffe9923919db460cf0433f1eb15280b1e47c0fec1c5fcd9b4d133a9f1e5",
+    "final_audit/annex/measure.py": "db7b6cfa0b2396705e5278aeb3744444a522d90f12d7525378120606bcca4511",
+    "final_audit/manifest/census.py": "3a989d6876e73b8b65f748275c9018733da64beb82b1ea240ef7af8596e908c5",
+    "final_audit/manifest_cli/cache.py": "cb8d8ad5e65845ad29d795426d282071f57cd655920490a5f7ae55ee3ad510ca",
+    "pixi.lock": "5afba123ca189f5ba80610ab5028c35115b501d875e27d8791de07c7cc8aa6b9",
+    "pixi.toml": "47355f1b74442c050c2de7343df824ae3ab3b7e66d8b6e15112e65a3902e7815"
+  },
+  "inputs": {
+    "data/index.json": "4482a953d2b84387e94caebd626df2a8adf52bb8f0e33893518fc912722590e0",
+    "final_audit/manifest/census/drafts.csv": "e0767b2432b963853f3146715ff960263682e3103cdbfc84747ed85478ef8a6b"
+  },
+  "outputs": {
+    "inventory.csv": "0450f8c794d4ae261306e20c0af5f9319dd3d7d8e2e48904169d2a41eba844ec"
+  },
+  "parameters": {
+    "cli": "3bd4356e5cd9a9b3794925e34e74e9a00bb7ffd5"
+  },
+  "python": "3.12.16",
+  "seed": null
+}

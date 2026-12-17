@@ -1,0 +1,43 @@
+case,step,flag,outcome,manifest,conditional,failure,subject,bytes,git,earlier_ids,opens,elapsed_ns,warning
+rollback,1,,conflict,1,0,0,0,1197636,0,0,0,18578541,
+rollback,2,--force-latest,copied,0,0,0,1,2038,0,0,0,16354458,
+rollback,3,,copied,1,0,0,0,1148808,0,1,0,20725917,
+rollback,4,,conflict,1,0,0,0,1197636,0,2,0,16625708,
+truncated,1,,conflict,1,0,0,0,1197636,0,0,0,18199250,
+truncated,2,--force-latest,conflict+inventory,0,0,0,1,1996,0,0,0,16184916,
+truncated,3,--force-latest --identity-check archive inventory warn,conflict,0,0,0,1,1996,0,0,0,11005542,archive inventory
+paged,1,--force-latest,copied,0,0,0,2,3355,0,0,0,17541917,
+paged,2,,copied,1,0,0,0,1148808,0,1,0,17763750,
+scope,1,--allow-archive-lookup,copied,0,0,1,1,2038,0,0,0,17980375,
+scope,2,,inventory,0,0,1,0,0,0,0,0,12252916,
+saved-conflict,1,--force-latest,conflict,0,0,0,1,2000,0,0,0,15745458,
+saved-conflict,2,,conflict+inventory,1,0,0,0,1148808,0,0,0,16034417,
+saved-conflict,3,--identity-check archive inventory warn,conflict,0,1,0,0,0,0,0,0,10742042,archive inventory
+saved-conflict,4,--allow-archive-lookup,conflict,0,1,0,1,2000,0,0,0,10606458,
+warning-conflict,1,--identity-check archive conflict warn,false-reuse,1,0,0,0,1197636,0,0,0,21262125,archive conflict
+warning-unverified,1,--identity-check archive unverified warn,copied,1,0,0,0,1196470,0,0,0,18617792,archive unverified
+warning-inventory,1,--identity-check ambiguous inventory warn,split,0,0,1,0,0,0,0,0,14153500,ambiguous inventory
+warning-both,1,--identity-check archive conflict warn,unverified,1,0,0,0,1197636,0,1,2,17935708,archive conflict
+warning-both,2,--identity-check ambiguous unverified warn,conflict,0,1,0,0,0,0,1,2,11196625,ambiguous unverified
+no-coverage,1,,inventory,0,0,1,0,0,0,0,0,13445458,
+no-coverage,2,--allow-archive-lookup,copied,0,0,1,1,2038,0,0,0,17058333,
+no-coverage,3,--force-latest,inventory,0,0,0,1,0,0,1,0,13922791,
+cached,1,,copied,1,0,0,0,1148808,0,0,0,20609500,
+cached,2,,copied,0,0,1,0,0,0,1,0,12774667,
+changed,1,,copied,1,0,0,0,1148808,0,0,0,19153667,
+changed,2,,conflict,1,0,0,0,1197636,0,1,0,18488416,
+correction,1,,conflict,1,0,0,0,1197636,0,0,0,18423917,
+correction,2,--force-latest,copied,0,0,0,1,2038,0,0,0,15648542,
+correction,3,,copied,0,1,0,0,0,0,1,0,11944000,
+missing-id,1,,unverified,1,0,0,0,1196470,0,0,0,17578333,
+missing-id,2,--allow-archive-lookup,copied,0,1,0,1,2038,0,0,0,16669542,
+missing-folder,1,,split,1,0,0,0,1186553,0,0,0,19635833,
+draft-edit,1,,false-reuse,1,0,0,0,1148808,0,0,0,18809042,
+draft-edit,2,--allow-archive-lookup,false-reuse,0,1,0,0,0,0,1,0,12690000,
+draft-edit,3,--force-latest,conflict,0,0,0,1,2000,0,2,0,16378500,
+missing-local,1,,copied,1,0,0,0,1148808,0,0,0,18950458,
+missing-local,2,,inventory+unverified,0,0,0,0,0,0,0,0,9901500,
+dropped,1,,copied,1,0,0,0,1148808,0,0,0,21912042,
+dropped-mismatch,1,,unverified,1,0,0,0,1148808,0,0,0,19473708,
+unreadable,1,,unverified,1,0,0,0,1148808,0,1,2,18607666,
+embargoed,1,,inventory,0,0,0,0,0,0,0,0,11680500,
