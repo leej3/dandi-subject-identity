@@ -1,0 +1,39 @@
+{
+  "base": "72b3188abaeb2a2700b52585c76a557abb80e42d",
+  "command": "pixi run --locked python -m final_audit.current.offline.run --cli CLI --out OUT",
+  "ijson": "3.6.0",
+  "implementation": {
+    "audit/common.py": "b194479fd91f8a85aa1b959139550001cf010a3cdf91649249cc0acce44a2d6e",
+    "experiments/support.py": "5b98fffe9923919db460cf0433f1eb15280b1e47c0fec1c5fcd9b4d133a9f1e5",
+    "final_audit/annex/measure.py": "db7b6cfa0b2396705e5278aeb3744444a522d90f12d7525378120606bcca4511",
+    "final_audit/annex/worker.py": "945676cb5b887600e26bc04dfa6aa4f3c082adda87aa40914c2389bc18a01019",
+    "final_audit/current/offline/run.py": "3ac9e132689a010d36a388977b1dbc729a57885242c9ca174c5d03ea8d730e30",
+    "final_audit/current/offline/worker.py": "e2ef7cc602f4050694940d7d1002492735aaa07b26540fa31430e23b5a170851",
+    "followup/timing/worker.py": "657c1adc710c90fe0dd3bb16eefd785d73bb64516fcfb0575a55aa762a53010d",
+    "pixi.lock": "5afba123ca189f5ba80610ab5028c35115b501d875e27d8791de07c7cc8aa6b9",
+    "pixi.toml": "47355f1b74442c050c2de7343df824ae3ab3b7e66d8b6e15112e65a3902e7815"
+  },
+  "inputs": {},
+  "outputs": {
+    "commands.csv": "4d25530d60653bd8285d21b5290618394a06c214c81b4dde6ddb037323eeb48f"
+  },
+  "parameters": {
+    "cli": "b63845d52f72e66cd758cc67dd078bb31f53bdd1",
+    "source_sizes": [
+      17224
+    ],
+    "tree": "e286a1ddc82554a6bb55d3fe048c1f2a84b0bc46",
+    "versions": {
+      "click": "8.5.1",
+      "dandi": "0+unknown",
+      "fscacher": "0.5.0",
+      "h5py": "3.16.0",
+      "hdmf": "6.2.0",
+      "joblib": "1.6.0",
+      "pynwb": "4.2.0",
+      "python": "3.12.9"
+    }
+  },
+  "python": "3.12.16",
+  "seed": null
+}
