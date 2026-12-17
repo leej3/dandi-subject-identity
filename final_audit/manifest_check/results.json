@@ -1,0 +1,104 @@
+{
+  "revision": "3bd4356e5cd9a9b3794925e34e74e9a00bb7ffd5",
+  "started": "2026-12-17T16:20:18.080395+00:00",
+  "script_sha256": "31e70b9b287d50c6074f6d96c1966c10086b0b70c734d2e1538be7c1f744375f",
+  "cases": {
+    "default": {
+      "exit_code": 0,
+      "cli": [
+        "DRY: incoming.nwb -> sub-6197-20190718-daijobuDiscD4/sub-6197-20190718-daijobuDiscD4_ses-6197-2019-07-18-16-31-26-daijobuDiscD4.nwb"
+      ],
+      "command_ns": 759080167,
+      "remaining_ns": 25360875,
+      "requests": [
+        {
+          "status": 200,
+          "if_none_match": null,
+          "etag": "\"ccb5350a94ddc501032688a97fac9775\"",
+          "encoding": "identity",
+          "headers_ns": 386083041,
+          "request_ns": 733719292,
+          "body_bytes": 1148808,
+          "url": "https://dandiarchive.s3.amazonaws.com/dandisets/001203/draft/assets.jsonld",
+          "decoded_bytes": 1148808,
+          "decoded_sha256": "421f7ed7daa9a8cf5acfff3448df6271058532cb0b6976c02ee0aa1c0f34865c",
+          "rows": 706,
+          "incoming_matches": 2,
+          "control_matches": 1
+        }
+      ]
+    },
+    "permission": {
+      "exit_code": 0,
+      "cli": [
+        "DRY: incoming.nwb -> sub-6197-20190718-daijobuDiscD4/sub-6197-20190718-daijobuDiscD4_ses-6197-2019-07-18-16-31-26-daijobuDiscD4.nwb"
+      ],
+      "command_ns": 259503625,
+      "remaining_ns": 12083542,
+      "requests": [
+        {
+          "status": 304,
+          "if_none_match": "\"ccb5350a94ddc501032688a97fac9775\"",
+          "etag": "\"ccb5350a94ddc501032688a97fac9775\"",
+          "encoding": "identity",
+          "headers_ns": 247420083,
+          "request_ns": 247420083,
+          "body_bytes": 0,
+          "url": "https://dandiarchive.s3.amazonaws.com/dandisets/001203/draft/assets.jsonld",
+          "decoded_bytes": 0,
+          "decoded_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    "current": {
+      "exit_code": 0,
+      "cli": [
+        "DRY: incoming.nwb -> sub-6197-20190718-daijobuDiscD4/sub-6197-20190718-daijobuDiscD4_ses-6197-2019-07-18-16-31-26-daijobuDiscD4.nwb"
+      ],
+      "command_ns": 308726709,
+      "remaining_ns": 4976835,
+      "requests": [
+        {
+          "status": 200,
+          "if_none_match": null,
+          "etag": null,
+          "encoding": "gzip",
+          "headers_ns": 303647583,
+          "request_ns": 303749874,
+          "body_bytes": 2029,
+          "url": "https://api.dandiarchive.org/api/dandisets/001203/versions/draft/assets/?glob=sub-6197%2A20190718%2Adaijobudiscd4%2F%2A.nwb&metadata=true&order=path&page_size=1000",
+          "decoded_bytes": 7843,
+          "decoded_sha256": "327cc9719f668c3959dcb83acace8d348129f6370e805ffcee429d2158c008ba",
+          "rows": 2,
+          "incoming_matches": 2,
+          "control_matches": 0
+        }
+      ]
+    },
+    "local_conflict": {
+      "exit_code": 1,
+      "cli": [
+        "Error: [ambiguous conflict] Conflicting subject_id for sub-6197-20190718-daijobuDiscD4. The local metadata for dandiset/sub-6197-20190718-daijobuDiscD4/misplaced.nwb gives 'Ast_NPX_06'. The incoming ID is '6197_20190718_daijobuDiscD4'. Check the existing recording and its location. Correct the metadata or choose a distinct label before grouping these files."
+      ],
+      "command_ns": 238363000,
+      "remaining_ns": 13409209,
+      "requests": [
+        {
+          "status": 200,
+          "if_none_match": null,
+          "etag": null,
+          "encoding": "gzip",
+          "headers_ns": 224854958,
+          "request_ns": 224953791,
+          "body_bytes": 2072,
+          "url": "https://api.dandiarchive.org/api/dandisets/001203/versions/draft/assets/?glob=sub-6197%2A20190718%2Adaijobudiscd4%2F%2A.nwb&metadata=true&order=path&page_size=1000",
+          "decoded_bytes": 7843,
+          "decoded_sha256": "327cc9719f668c3959dcb83acace8d348129f6370e805ffcee429d2158c008ba",
+          "rows": 2,
+          "incoming_matches": 2,
+          "control_matches": 0
+        }
+      ]
+    }
+  }
+}
