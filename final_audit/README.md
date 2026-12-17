@@ -5,7 +5,12 @@ A local copy of a DANDI dataset, or Dandiset, can be out of date even if it cont
 Suppose you add a session for `A_B` after a collaborator uploads a recording for `A-B`.
 Both IDs produce the folder name `sub-A+B`.
 
-**The organizer can now find a missing subject folder even in a copy without Git.** In a [replay of public responses](manifest_cli/README.md), `dandi organize` recreated the earlier folder spelling and placed all 52 sessions correctly.
+**You can start a new Dandiset offline without Git.** Run `dandi organize -d study --init-inventory` before adding recordings.
+In [52 separate commands](current/offline/README.md), the organizer placed every recording without an archive request or a second read of an earlier NWB.
+It stopped when an earlier session went missing and accepted an explicit acknowledgement of that removal.
+If the project is inside another Dandiset, [use `-d` for every addition](current/README.md#starting-a-new-dandiset) to avoid selecting the parent if the inner marker is lost.
+
+**In a registered draft, the organizer can find a missing subject folder even in a copy without Git.** In a [replay of public responses](current/README.md#how-much-work-did-repeated-additions-take), `dandi organize` recreated the earlier folder spelling and placed all 52 sessions correctly.
 The earlier default blocked all 52 because it could not tell which recordings were missing.
 
 For a registered public draft, the organizer tries to download or refresh `assets.jsonld`, the archive's list of files and metadata.
@@ -50,29 +55,32 @@ In a separate test, a manifest missing a whole folder led to a second folder for
 | `--allow-archive-lookup` | The same manifest request, then a search pattern derived from the incoming subject ID only when needed to fill a gap or resolve a disagreement. |
 | `--force-latest` (also `--archive-lookup`) | A search pattern for each incoming subject, even if local evidence is sufficient. The organizer skips the manifest download. |
 
-These requests apply to public drafts.
+These requests apply to public drafts on the production archive.
+When we [selected the sandbox](current/README.md#when-the-local-file-and-the-draft-differ) with `DANDI_INSTANCE=dandi-sandbox`, the organizer skipped production requests.
 An identifier alone in `dandiset.yaml` is sufficient to try the anonymous request.
 The organizer skips it when the file indicates a restricted draft, a published version or another archive.
 If the refresh fails, a saved manifest, a saved search covering the subject or a complete Git checkout can supply the paths.
 A missing, previously observed local addition still stops placement by default because the recording may never have been uploaded.
+Restore it or, if you deliberately removed an untracked recording, specify its old path relative to the Dandiset root with `--acknowledge-removal` when adding another recording for that subject.
 
 ## How much work does each addition take?
 
-**The organizer placed 52 sessions without reopening any earlier NWB.** In the [replay](manifest_cli/README.md#what-do-52-additions-cost), the first request downloaded a 1,148,808-byte manifest for Dandiset 001203.
+**The organizer placed 52 sessions without reopening any earlier NWB.** In the [registered replay](current/README.md#how-much-work-did-repeated-additions-take), the first request downloaded a 1,148,808-byte manifest for Dandiset 001203.
 The next 51 requests confirmed that the stored file was unchanged and returned no body.
 That still means one request per command.
 If the manifest service was unavailable, `--allow-archive-lookup` made one subject search and reused the saved result on the next 51 additions.
 
 | Starting evidence for 52 separate additions | Correct placements | Manifest attempts | Subject searches | Local time |
 | --- | ---: | ---: | ---: | ---: |
-| Dandiset description alone, earlier default | 0 | 0 | 0 | 464 ms |
-| Dandiset description alone, revised default | 52 | 52 | 0 | 869 ms |
-| Saved manifest, refresh unavailable | 52 | 52 failed | 0 | 916 ms |
-| Dandiset description alone, `--force-latest` | 52 | 0 | 52 | 881 ms |
-| Complete Git checkout, earlier default | 52 | 0 | 0 | 1,230 ms |
-| Complete Git checkout, revised default, refresh unavailable | 52 | 52 failed | 0 | 1,687 ms |
+| Dandiset description alone, earlier default | 0 | 0 | 0 | 678 ms |
+| Dandiset description alone, revised default | 52 | 52 | 0 | 1,166 ms |
+| Saved manifest, refresh unavailable | 52 | 52 failed | 0 | 1,125 ms |
+| Dandiset description alone, `--force-latest` | 52 | 0 | 52 | 1,105 ms |
+| Complete Git checkout, earlier default | 52 | 0 | 0 | 1,687 ms |
+| Complete Git checkout, revised default, refresh unavailable | 52 | 52 failed | 0 | 2,011 ms |
 
-Times are medians across three runs of each series with small synthetic files.
+The table compares the earlier CLI (`a1b9fd08`) with the proposed version (`b63845d5`).
+Times are medians across three runs of each series with small synthetic files, using one Python process per series.
 They exclude interpreter startup and network latency.
 We simulated failed connections immediately.
 A timeout in real use can delay every command.
@@ -83,7 +91,7 @@ The draft supplied matching IDs in both searches.
 We introduced a conflicting local recording before the second search, and the organizer stopped.
 These individual requests illustrate the network cost excluded from the replay timings.
 
-**In the Git checkout, the additional checks cost about 8.8 ms per command.** The organizer now distinguishes files staged for a commit from files already in the last commit.
+**In the Git checkout, the additional checks cost about 6.2 ms per command.** The organizer now distinguishes files staged for a commit from files already in the last commit.
 That required a second Git command in this checkout.
 Without that distinction, staging and later unstaging an unpublished recording could cause the organizer to forget its path.
 
@@ -94,9 +102,11 @@ A cache entry for a readable file alone was insufficient after a drop.
 **Archive IDs are separate from IDs read from the recording.** A matching path and SHA-256 key can associate a dropped link with archive metadata.
 Someone can edit those IDs without changing the NWB file.
 The organizer checks both sources when available and stops on a conflict by default.
-It also requires independent evidence for a local replacement at the same path.
+In the [replacement tests](current/README.md#when-the-local-file-and-the-draft-differ), a readable local file could supply a missing archive ID only if its checksum matched.
+When the files differed, allowing a subject search revealed a conflict.
+A change of asset identifier in the manifest also prevented an earlier search from overriding new evidence.
 
-The CLI [read and reopened 982 saved manifests](manifest_cli/README.md#how-well-does-this-generalize).
+The CLI [read and reopened 982 saved manifests](current/cache/inventory.csv).
 For 235,581 recordings directly inside top-level subject folders, it retained the same paths, asset IDs, SHA-256 values, participant IDs and session IDs as an independent reading of the same files.
 Only [Dandiset 001203](manifest_live/README.md) had a complete comparison against a live draft listing.
 The [prototype study](manifest/README.md) measured a stricter alternative that first compared manifest contents with a complete API response.
@@ -127,8 +137,12 @@ When two sessions shared a filename, the uploader stopped the replacement even w
 A single batch needed one asset request and one earlier record.
 These counts exclude authentication, schema checks and file transfers.
 
-**Matching IDs can still end up in separate folders.** When the draft used `sub-A-B` for the same ID, the uploader warned that using `sub-A+B` could split the recordings and allowed the upload to proceed.
+**Matching IDs can still end up in separate folders.** The uploader warns once per participant when it sees a split among proposed additions, replacements and matching draft records.
+In [tests with an empty draft](current/README.md#what-still-gets-through), two proposed files for the same participant in different folders triggered one warning and the check allowed both files.
 The draft can also change between the check and the transfer.
+
+**A missing session ID can block a replacement at a path with a hyphenated session label.** With the same gap in the draft metadata, a replacement without a session label passed.
+The [session census](current/sessions/README.md) found 4,062 paths in five drafts where that question could arise.
 
 **The uploader still needs current IDs.** When the draft stayed still and returned every page, it caught all six conflicts in the [freshness tests](manifest_upload/README.md).
 Relying on the latest manifest would have missed five.
@@ -172,16 +186,18 @@ Setting it to `warn` permits the operation if no other check stops it.
 ## Guide to the command-line changes
 
 The [revision index](../CLI-REVISIONS.md) identifies the code used in each study.
-The local checkout and timing tests used `5ab0385d`.
-The upload tests used `7f05857b` for both offline organization and upload.
-The [four workflows on that revision](local_inventory/README.md#did-the-upload-changes-affect-offline-placement) reproduced all 264 rows of the paired results.
-The [manifest experiments](manifest/README.md) used `a1b9fd08`, whose CLI code is identical to `7f05857b`.
-The [manifest CLI tests](manifest_cli/README.md) measured `3bd4356e`.
-The two subsequent commits share a test fixture and clarify the CLI help.
-They leave the placement and upload checks unchanged.
+The [current audit](current/README.md) tested [`b63845d5`](https://github.com/dandi/dandi-cli/commit/b63845d52f72e66cd758cc67dd078bb31f53bdd1).
+It reproduced the earlier [manifest replay](manifest_cli/README.md) and all four placement models.
+The [side-by-side cases](current/changes/decisions.csv) isolate the differences between that manifest implementation and the current proposal.
 
 | What reviewers can examine | CLI commits |
 | --- | --- |
+| Initialize a new Dandiset without Git and find the nearest project marker or metadata file | `40d42a93`, `b63845d5` |
+| Respect the archive chosen with `DANDI_INSTANCE` | `d6feea35` |
+| Acknowledge individual local removals for the subject being checked | `ed593dc6`, `c01cdd3e` |
+| Reconsider a saved search when the manifest identifies a replacement asset | `060b9ce1` |
+| Verify local and archive recordings independently when they share a path | `efede9a7` |
+| Warn once per affected participant about separate folders at upload | `35ef7c86` |
 | Check that a public request is appropriate for the destination | `3b83554d` |
 | Fetch the anonymous public manifest and save it for conditional refresh | `4216799b` |
 | Remember complete subject listings and protect unpublished local paths | `d1e03dd6` |

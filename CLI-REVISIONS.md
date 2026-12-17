@@ -4,10 +4,23 @@ The [regression report](regression/README.md) compares the fixes for exported ID
 The offline reports work without a CLI checkout.
 To rerun the commands on NWB files, use the commits below to reproduce the exact working trees the audit measured.
 
+## Testing the current proposal
+
+The [current report](final_audit/current/README.md) tests [`b63845d5`](https://github.com/dandi/dandi-cli/commit/b63845d52f72e66cd758cc67dd078bb31f53bdd1) on `feat/1981-identity-lookup`.
+The [offline experiment](final_audit/current/offline/README.md) starts a new inventory and runs each command in a separate process.
+The [replacement and upload cases](final_audit/current/changes.py) compare that revision with `3bd4356e`.
+The registered replay also runs `a1b9fd08`, the baseline before the CLI used public manifests.
+
+Set `CLI` to a local dandi-cli repository containing those three commits.
+The runners export each commit to a temporary directory and use the repository's `.venv/bin/python`.
+Install the CLI's test dependencies, including `pytest` and `responses`, in that environment.
+The [run record](final_audit/current/replay/provenance.json) lists the versions used in the replay.
+Follow the [reproduction commands](final_audit/current/README.md#reproduction) to verify the saved results or run new trials.
+The [session census](final_audit/current/sessions/README.md) can also be verified independently without a CLI checkout.
+
 ## Organizing with the public manifest
 
 The [CLI manifest tests](final_audit/manifest_cli/README.md) compare `a1b9fd084bbe7841e86d6fc18c862beda1481e5f` and `3bd4356e5cd9a9b3794925e34e74e9a00bb7ffd5`.
-The newer revision is on the local `feat/1981-identity-lookup` branch.
 The only changes through `f3737784` after the timing runs were the shared test fixture and dry-run help text.
 The organizer can use the public manifest without first checking it against the draft API.
 The timing tests replay HTTP responses for organization and upload.

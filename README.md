@@ -4,7 +4,10 @@ This audit examines how DANDI can keep recordings for different subjects apart w
 We used public records from DANDI datasets, called Dandisets, to test folder choices.
 With synthetic NWB files, we also tested what `dandi organize` copies and when `dandi upload` would start a transfer.
 
-**The proposed organizer placed [all 52 new sessions](final_audit/manifest_cli/README.md) in the right folder, even when the local copy contained only a Dandiset description.** The earlier default stopped all 52 additions.
+**For a new Dandiset without Git, one initialization let us [add 52 sessions offline](final_audit/current/offline/README.md).** The organizer made no archive requests and checked earlier IDs 1,326 times through the metadata cache without reopening a recording.
+Without initialization, it accepted the first recording and stopped the second because it could not establish which files should be present.
+
+**For a registered draft, the organizer placed [all 52 new sessions](final_audit/current/README.md#how-much-work-did-repeated-additions-take) in the right folder, even when the local copy contained only a Dandiset description.** The earlier default stopped all 52 additions.
 The new version uses the public draft's file list, called a manifest, to find earlier recordings and recover the original folder spelling.
 In our replay of Dandiset 001203, each request for the manifest included the Dandiset ID and omitted the incoming subject label.
 
@@ -19,7 +22,7 @@ We intercepted transfers before any files left the machine.
 **A folder name can be misleading even when it contains only letters and digits.** The organizer stopped all 101 simulated additions where the incoming ID matched the folder name but differed from every recorded subject ID inside.
 The separate validator already warned about the earlier files.
 
-[Latest CLI results and commits](final_audit/README.md) · [Snapshot findings](precision/README.md) · [Guide to the investigation](#guide-to-the-investigation) · [Reproduce the results](#reproduce-the-results)
+[Latest tests](final_audit/current/README.md) · [CLI changes](final_audit/README.md#guide-to-the-command-line-changes) · [Snapshot findings](precision/README.md) · [Guide to the investigation](#guide-to-the-investigation) · [Reproduce the results](#reproduce-the-results)
 
 ## Why the folder name can be misleading
 
@@ -41,8 +44,11 @@ Only the data owner can say whether two spellings refer to the same animal.
 Some folders held recordings with different IDs.
 The 171 folders held 661 NWB files across 16 drafts.
 
-The [review table](precision/results/review_by_draft.csv) also includes 3,087 files flagged only because the session label in the filename differed from the recorded session ID.
-That brings the total to 3,748 files.
+The [session census](final_audit/current/sessions/README.md) found 3,140 files whose session label differed from the recorded session ID.
+Of these, 53 also had a subject warning.
+The remaining 3,087 bring the [review table](precision/results/review_by_draft.csv) to 3,748 distinct files.
+We found 133 recorded sessions with multiple filename spellings.
+Within each draft and participant, no label grouped multiple known session IDs after we accounted for case and punctuation.
 The archive records alone cannot tell us which files, if any, were misfiled.
 
 **Spelling suggestions alone require no moves.** The proposed validator would suggest different spellings for [175,305 paths in 357 drafts](results/existing-layouts/README.md).
@@ -82,6 +88,9 @@ The [comparison with earlier IDs withheld](final_audit/workflows/README.md) show
 
 ### What happens as a Dandiset grows?
 
+**The proposed CLI can keep a local inventory from the first recording onward.** In the [offline experiment](final_audit/current/offline/README.md), it caught a conflicting participant ID and detected the removal of an earlier session.
+The following simulations describe what happens without that initialization.
+
 **Starting with all the recordings in one batch avoided the inventory problem in all 637 growth simulations.** The same subjects arrived one recording at a time in a second test without Git or a saved inventory.
 The organizer assigned every recording to the same folder as the batch in 395 simulations.
 It could not establish a complete inventory after the first addition in the other 242.
@@ -96,8 +105,12 @@ If any incoming subject, session, tissue sample, slice or cell label is ambiguou
 If all labels are plain, containing only letters and digits, a missing folder can still hide a conflict.
 Use `--identity-check plain inventory error` to extend the requirement to those labels.
 
+- **For a new, unregistered Dandiset, run `dandi organize -d study --init-inventory` before the first addition.** Keep the `.dandi/organize-id` marker and the saved inventory in your DANDI cache.
+  If one project sits inside another, [specify the destination with `-d`](final_audit/current/README.md#starting-a-new-dandiset) on every addition.
+  Losing the inner project's only marker can otherwise send files to the parent.
 - **Keep the Dandiset description with the files.** For a public draft, even a minimal `dandiset.yaml` containing its identifier enables a best-effort manifest request.
   The organizer also tries this in a Git checkout and on a dry run.
+  Set `DANDI_INSTANCE` when using another archive so the organizer skips the production manifest.
   A saved manifest, a saved search for the subject or a [complete Git checkout](final_audit/local_inventory/README.md) can support offline additions if the request fails.
 - **Keep earlier IDs available.** A git-annex link counts as a path even when its content is dropped.
   Reading the locked link while the content is present lets the [local caches](final_audit/lifecycle/README.md) retain verified IDs after a drop.
@@ -107,8 +120,9 @@ Use `--identity-check plain inventory error` to extend the requirement to those 
   Use `--force-latest` to require a current check even if the manifest looks complete.
   Both options let the organizer send a pattern derived from the incoming subject ID.
   Restore missing local additions separately, since an archive search cannot recover unpublished work.
+  For a deliberate removal, use `--acknowledge-removal` with the exact untracked path relative to the Dandiset root when adding a recording for that subject.
 - **Upload the new files together when possible.** The uploader checks the current draft on the chosen archive and reuses each subject listing to check the proposed filenames.
-  It can warn about a possible split if the subject ID agrees but an existing folder has a different spelling.
+  It warns once per participant when it finds [two folder spellings](final_audit/current/README.md#what-still-gets-through) among proposed files or matching draft records, even when the draft is empty.
   The draft can still change after the check.
 
 The [three independent controls](final_audit/README.md) distinguish conflicting IDs, unverifiable IDs and a potentially incomplete list of paths.
@@ -143,9 +157,10 @@ Checking every occupied subject folder [roughly tripled the number of earlier re
 In [tests with small synthetic NWB files](final_audit/annex/README.md), the extra command time to check a plain folder with 100 recordings was 1.397 seconds with an empty cache, 80 ms with a warm cache and 47 ms after dropping the content.
 Verifying a link's checksum initially can require reading the entire file.
 
-In the [registered Git checkout](final_audit/manifest_cli/README.md#what-do-52-additions-cost), the organizer made 1,378 cached ID checks and placed all 52 recordings without reopening earlier files.
-Across those 52 commands, local time rose from 1.230 to 1.687 seconds, about 8.8 ms more per addition.
+In the [registered Git checkout replay](final_audit/current/README.md#how-much-work-did-repeated-additions-take), the organizer made 1,378 cached ID checks and placed all 52 recordings without reopening earlier files.
+In the same run, the earlier CLI took 1.687 seconds across 52 commands and the proposed CLI took 2.011 seconds, about 6.2 ms more per addition.
 The revised organizer made a second Git query to distinguish staged additions from committed paths.
+Both measurements exclude interpreter startup and network latency.
 Each simulated network failure returned immediately.
 Actual connection delays can add to the local cost of every command.
 
@@ -173,6 +188,9 @@ Each report describes the revision tested at that stage.
 
 | Question | Results | Methods and evidence |
 | --- | --- | --- |
+| How does a new Dandiset work without Git? | [52 additions and a deliberate removal](final_audit/current/offline/README.md) | [Command outcomes and timings](final_audit/current/offline/results/commands.csv) |
+| What if local and archived files differ at the same path? | [Replacement checks and remaining risks](final_audit/current/README.md) | [Side-by-side tests](final_audit/current/changes/decisions.csv) · [Replayed cases](final_audit/current/replay/controls.csv) |
+| Which session labels need review? | [Missing IDs and inconsistent names](final_audit/current/sessions/README.md) | [Counts and denominators](final_audit/current/sessions/results/counts.json) |
 | What does the organizer send to the public archive? | [Four live previews](final_audit/manifest_check/README.md) | [Request details and timings](final_audit/manifest_check/results.json) |
 | How does the organizer use a public manifest? | [Repeated additions, conflicts and upload checks](final_audit/manifest_cli/README.md) | [Recorded commands](final_audit/manifest_cli/results/commands.csv) · [Missing and changing evidence](final_audit/manifest_cli/results/controls.csv) |
 | Can I organize offline in a registered checkout? | [What Git establishes](final_audit/local_inventory/README.md) | [52 separate additions](final_audit/local_cost/README.md) |
@@ -230,6 +248,7 @@ pixi run --locked python -m final_audit.manifest_cli.run
 pixi run --locked python -m final_audit.manifest_cli.cache
 pixi run --locked python -m final_audit.manifest_cli.workflows
 pixi run --locked python -B final_audit/manifest_check/run.py
+pixi run --locked python -m final_audit.current
 ```
 
 ### Run one part of the original study
