@@ -1,0 +1,57 @@
+{
+  "base": "72b3188abaeb2a2700b52585c76a557abb80e42d",
+  "command": "pixi run --locked python -m final_audit.manifest_cli.workflows --cli CLI --revision b63845d52f72e66cd758cc67dd078bb31f53bdd1 --manifests DIR --out OUT",
+  "ijson": "3.6.0",
+  "implementation": {
+    "audit/common.py": "b194479fd91f8a85aa1b959139550001cf010a3cdf91649249cc0acce44a2d6e",
+    "audit/model.py": "1ed1932c5e47f62ec760bdca2ccc902e20ec559cf556904abb14d15a1ea8db19",
+    "audit/prepare.py": "cee74b01fa4e23ef719a246f5963ce4760040455991516454c4e2707a75b3f1d",
+    "experiments/pixi.lock": "72b91d4a151f60c17a8bd26d857e8e65181813fdb3adaa0e3a8d8cfd90fbfe38",
+    "experiments/pixi.toml": "d6f8ff2445bf95c33f2324ebfac52bdcbd3544130e8fccb322f4544883732c1e",
+    "experiments/support.py": "5b98fffe9923919db460cf0433f1eb15280b1e47c0fec1c5fcd9b4d133a9f1e5",
+    "final_audit/annex/measure.py": "db7b6cfa0b2396705e5278aeb3744444a522d90f12d7525378120606bcca4511",
+    "final_audit/inventory_workflows/run.py": "b593b487ec94d8cff691ed020851169d10e61dbcb8ac7a4dcfdf01f40345f034",
+    "final_audit/manifest/census.py": "3a989d6876e73b8b65f748275c9018733da64beb82b1ea240ef7af8596e908c5",
+    "final_audit/manifest_cli/workflows.py": "e58c29411230a5018120de330e6f4c4fb0d4a72d1c775e4816b4e21d89f37a8c",
+    "final_audit/workflows/__main__.py": "0fbbd209ca273861a5b1a9d05fb9114acbb67f10b9bcefad4f3934d44b58bbc6",
+    "final_audit/workflows/report.py": "140380b78e104e4d17d214a6e966857b5d172ff9961c18e8d67d7d2c3049b1e9",
+    "final_audit/workflows/worker.py": "69e634762efeada0b6ce058dfd4abe7f9824495671b43360df80d74ca3b6691e",
+    "followup/arrivals.py": "a8302ffd8ffcc58eb9096bea2ed23a51f551bf561d9370c73bcbdb8685f46984",
+    "followup/growth.py": "74577edb1a25b9d47ed7db6f2f02a18ce15133c6c19d8be613b1f35ee645649f",
+    "followup/native.py": "a80e146d1f281283d22eef37e735123bfc0aafab0984206cffc96a9146871f60",
+    "followup/pin.py": "5f34b60363c535a2665efc2afc2132599743c245d3f11f01193d07f7c394b48d",
+    "lookup/__init__.py": "810c1bd04eaeee6013e3e8a41a1b613f6492fa007218c496ab770225f70cf8ec",
+    "pixi.lock": "5afba123ca189f5ba80610ab5028c35115b501d875e27d8791de07c7cc8aa6b9",
+    "pixi.toml": "47355f1b74442c050c2de7343df824ae3ab3b7e66d8b6e15112e65a3902e7815",
+    "precision/policy/__main__.py": "f118a5e755f43802961800ee092bc7fa1a0ffd9a91f6fdca0617f19d8cc1dbe3",
+    "regression/manifest/__main__.py": "74a883b072916d69d211a39ae1ca23095183fe275d9eeb0792b27197fe77055f",
+    "regression/manifest/stream.py": "a209cdbf4098aaf2bda7efc3665d1188b06208aa57f5533506900059ed308fac",
+    "scripts/prepare.py": "44122246ba274abf27520c9820bc9d0ede27d83f7d9d91103c19a80c198e0f3d"
+  },
+  "inputs": {
+    "data/index.json": "4482a953d2b84387e94caebd626df2a8adf52bb8f0e33893518fc912722590e0",
+    "data/layouts.jsonl.gz": "4d36da6226a18eedec0161ca21524ad1be03bf78cb5928598508f2a84ce5bb00",
+    "final_audit/inventory_workflows/results/paired.csv": "1cff1ed2a1cb0850163f4b76857649fcf4d8e943512ad13ab6f91bcc7325d20a",
+    "final_audit/manifest/census/workflows.csv": "a817589d364efe0d205db083d7d12e5de7a18bed5d655da3a885b1c7889eb0d0",
+    "final_audit/workflows/results/paired.csv": "3be3033c0fca73188cd787651be6d78abd57bf0f29973d587f3f981b3e05b449",
+    "precision/policy/results/placements.csv": "4cf1278d3e342e43b46f776887ab30a7c9a2cf1285b7471f67fe50585775c6ee",
+    "precision/results/file_groups.csv": "9e35341a35606c71b41dc3f161f665346641b8a9f6dec3d9d9e81ea095734b7c",
+    "recheck/results/native/ordered.csv.gz": "da5401f697dcdae7f3e6faef9746eec2de00ddb1ca4d1a7d5e16f905d093d8e9",
+    "recheck/results/prior/ordered.csv.gz": "f48c9bbfdfa2f3202f7e55cba73298c871de76482bf3fcab62dd6328c73893a2",
+    "regression/manifest/results/summary/paired.csv": "0da2e8ca2db0eea5763a9d3c29e6c36522b6b67a4590150874647008bfa4a3a5",
+    "regression/revision.json": "716ffd03b71407e14ff8c0fdbd5146b1d1f5eabd6f5900dbcf2f74c4cf1b5cd6"
+  },
+  "outputs": {},
+  "parameters": {
+    "cli": "b63845d52f72e66cd758cc67dd078bb31f53bdd1",
+    "code": {
+      "organize.py": "53b779ef3b7bf80d8601a1c85c379b55a38f91b4d3698ecbcb51d0d0ac416a44",
+      "support/git_inventory.py": "b17cbd878a37b99f95dfd3d4331ff672dedb5321bd1073abedb19e31dd9f70d8",
+      "support/identity.py": "890c9cb9d3a3ead5c2540d971d1fdba3156a48e59538b46dda5291941efe01f4"
+    },
+    "paired_sha256": "1cff1ed2a1cb0850163f4b76857649fcf4d8e943512ad13ab6f91bcc7325d20a",
+    "tree": "e286a1ddc82554a6bb55d3fe048c1f2a84b0bc46"
+  },
+  "python": "3.12.16",
+  "seed": null
+}

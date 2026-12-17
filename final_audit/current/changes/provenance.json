@@ -1,0 +1,23 @@
+{
+  "base": "72b3188abaeb2a2700b52585c76a557abb80e42d",
+  "command": "pixi run --locked python -m final_audit.current.changes --cli CLI --out OUT",
+  "ijson": "3.6.0",
+  "implementation": {
+    "audit/common.py": "b194479fd91f8a85aa1b959139550001cf010a3cdf91649249cc0acce44a2d6e",
+    "experiments/support.py": "5b98fffe9923919db460cf0433f1eb15280b1e47c0fec1c5fcd9b4d133a9f1e5",
+    "final_audit/annex/measure.py": "db7b6cfa0b2396705e5278aeb3744444a522d90f12d7525378120606bcca4511",
+    "final_audit/current/changes.py": "85986e4eebb370269bee3ecbe2a5980a6ae016941f5a083f4eee26c2a19803f8",
+    "pixi.lock": "5afba123ca189f5ba80610ab5028c35115b501d875e27d8791de07c7cc8aa6b9",
+    "pixi.toml": "47355f1b74442c050c2de7343df824ae3ab3b7e66d8b6e15112e65a3902e7815"
+  },
+  "inputs": {},
+  "outputs": {
+    "decisions.csv": "54719111c9f49c82af2c940409d9471488b86370a2c6931ef4e93305b2585a0f"
+  },
+  "parameters": {
+    "after": "b63845d52f72e66cd758cc67dd078bb31f53bdd1",
+    "before": "3bd4356e5cd9a9b3794925e34e74e9a00bb7ffd5"
+  },
+  "python": "3.12.16",
+  "seed": null
+}

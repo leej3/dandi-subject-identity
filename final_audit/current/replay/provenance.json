@@ -1,0 +1,66 @@
+{
+  "base": "72b3188abaeb2a2700b52585c76a557abb80e42d",
+  "command": "pixi run --locked python -m final_audit.manifest_cli.run --cli CLI --capture CAPTURE --revision b63845d52f72e66cd758cc67dd078bb31f53bdd1 --out OUT",
+  "ijson": "3.6.0",
+  "implementation": {
+    "audit/common.py": "b194479fd91f8a85aa1b959139550001cf010a3cdf91649249cc0acce44a2d6e",
+    "experiments/support.py": "5b98fffe9923919db460cf0433f1eb15280b1e47c0fec1c5fcd9b4d133a9f1e5",
+    "final_audit/annex/measure.py": "db7b6cfa0b2396705e5278aeb3744444a522d90f12d7525378120606bcca4511",
+    "final_audit/annex/worker.py": "945676cb5b887600e26bc04dfa6aa4f3c082adda87aa40914c2389bc18a01019",
+    "final_audit/inventory_cost/run.py": "d51f0b354fe044345d83f1354c6391e873db38fc71466db6230ac8790f124bda",
+    "final_audit/local_cost/run.py": "04f92d650230f1e33e4b99ce62031ec236a0f4f7609dddbe9569f1459de6c7ef",
+    "final_audit/manifest/run.py": "e0786ad1a781f7bebc2eddc48843a60853aca90c3112305659d6a23497b356d7",
+    "final_audit/manifest_cli/controls.py": "52ff4c11b91c1a4b84346850a905120b2a1fce083191d0e222ae1ad078371a6a",
+    "final_audit/manifest_cli/run.py": "e625b1a29e46ea6acf4e3f294e8d35295bf465b7b926ca6140a54e5ecf6f3d88",
+    "final_audit/manifest_cli/worker.py": "511e315a64f10146524662f382a542b7439e3983877017e0d0e6c2a604481e1f",
+    "final_audit/manifest_live/fetch.py": "1cc395bbbd1a6a3d50b0a21b4c5b13a8d820f4678744d3f869c1fd05883a54c9",
+    "final_audit/manifest_live/run.py": "f77a0f27c2ac4439acd39e21884e7d84f81779a50795973a9d8f267f2b355008",
+    "final_audit/manifest_upload/run.py": "f8ecf6de3fe7985101b65b0a4d17a8a292eee1a73df85eb64a6ae73186444dc9",
+    "final_audit/upload/run.py": "d8235ed077c3aecfb6f60fc410cf606fe96766cbbe6295054a45093a2101404c",
+    "followup/timing/worker.py": "657c1adc710c90fe0dd3bb16eefd785d73bb64516fcfb0575a55aa762a53010d",
+    "pixi.lock": "5afba123ca189f5ba80610ab5028c35115b501d875e27d8791de07c7cc8aa6b9",
+    "pixi.toml": "47355f1b74442c050c2de7343df824ae3ab3b7e66d8b6e15112e65a3902e7815",
+    "recheck/controls/draft.py": "82916066804e1c32e8f3c2ef0aca033410d7c9da4eaf643028d80e4a9a8199d1"
+  },
+  "inputs": {
+    "final_audit/manifest_live/results.json": "d32c3a06c5bcbab919054410715f68fdec8309a2fcfe0b056686bbc2ed267e5b",
+    "final_audit/manifest_upload/results/observations.csv": "d627acd56c60eea09481d9e92d3245731c55977f10b6476c98b0ca48a266c9a4",
+    "final_audit/upload/results/trials.csv": "2a083aeb6359c649ac47e10bab3526afb0fb047f0abd3df8e8cbd64a0094b3e4"
+  },
+  "outputs": {
+    "commands.csv": "93419cba1b344a511e44d84e267678fd23fd0b6ccf61f2c0773fa393fc23e6e9",
+    "controls.csv": "ac8a2ba4255bcf39284a2020a9cc419d5017fb90afea3dcfe506e907255ed402"
+  },
+  "parameters": {
+    "commits": {
+      "current": "b63845d52f72e66cd758cc67dd078bb31f53bdd1",
+      "prior": "a1b9fd084bbe7841e86d6fc18c862beda1481e5f"
+    },
+    "source_sizes": [
+      17224
+    ],
+    "tree": "e286a1ddc82554a6bb55d3fe048c1f2a84b0bc46",
+    "uploads": {
+      "cases": 83,
+      "changing": 233,
+      "setup": {
+        "organized": 56,
+        "requests": {
+          "failure": 56
+        }
+      }
+    },
+    "versions": {
+      "click": "8.5.1",
+      "dandi": "0+unknown",
+      "fscacher": "0.5.0",
+      "h5py": "3.16.0",
+      "hdmf": "6.2.0",
+      "joblib": "1.6.0",
+      "pynwb": "4.2.0",
+      "python": "3.12.9"
+    }
+  },
+  "python": "3.12.16",
+  "seed": null
+}
