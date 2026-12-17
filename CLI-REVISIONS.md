@@ -4,6 +4,17 @@ The [regression report](regression/README.md) compares the fixes for exported ID
 The offline reports work without a CLI checkout.
 To rerun the commands on NWB files, use the commits below to reproduce the exact working trees the audit measured.
 
+## Organizing with the public manifest
+
+The [CLI manifest tests](final_audit/manifest_cli/README.md) compare `a1b9fd084bbe7841e86d6fc18c862beda1481e5f` and `3bd4356e5cd9a9b3794925e34e74e9a00bb7ffd5`.
+The newer revision is on the local `feat/1981-identity-lookup` branch.
+The only changes through `f3737784` after the timing runs were the shared test fixture and dry-run help text.
+The organizer can use the public manifest without first checking it against the draft API.
+The timing tests replay HTTP responses for organization and upload.
+The [live check](final_audit/manifest_check/README.md) used four anonymous requests to Dandiset 001203 with `3bd4356e`.
+We separately checked the manifest reader on the full snapshot and reran the four placement models.
+The [commit guide](final_audit/README.md#guide-to-the-command-line-changes) groups the changes by what they do.
+
 ## Testing a saved inventory and checking for changes
 
 The [manifest study](final_audit/manifest/README.md) uses [CLI revision `a1b9fd08`](https://github.com/dandi/dandi-cli/commit/a1b9fd084bbe7841e86d6fc18c862beda1481e5f).

@@ -4,17 +4,17 @@ This study asks whether DANDI's `assets.jsonld` manifest can help people add NWB
 The manifest lists files and their metadata for a DANDI dataset, called a Dandiset.
 A saved list can reveal a missing folder, but it can also predate a collaborator's changes.
 
-**For copies without Git, we recommend that the CLI save the subject listing it already requests with `dandi organize --archive-lookup`.** In our prototype, a single saved response let us place 52 new sessions in the existing folder offline.
-The response was 2,038 bytes.
+**One saved subject search let the prototype place 52 new sessions offline in a copy without Git.** The response was 2,038 bytes.
 Downloading the entire manifest took 1,148,808 bytes and still left us needing independent evidence that the list was complete.
 
 **Keep the current draft check in `dandi upload`.** Using the latest available manifest alone would have missed five of six simulated conflicts.
 The proposed uploader caught all six when the draft stayed stable and returned every page.
 An edit between pages still escaped detection.
 
-The [CLI proposal](https://github.com/dandi/dandi-cli/tree/a1b9fd084bbe7841e86d6fc18c862beda1481e5f) already supports offline additions in a complete Git checkout.
-Saving a draft listing and reading a manifest are [experiments in this audit](snapshot.py).
-The CLI currently repeats a requested search on each command.
+We tested an [audit prototype](snapshot.py) with [CLI revision `a1b9fd08`](https://github.com/dandi/dandi-cli/tree/a1b9fd084bbe7841e86d6fc18c862beda1481e5f).
+That revision repeated an explicit subject search on each command.
+The prototype required an independent draft comparison before accepting a manifest.
+The [implemented CLI](../manifest_cli/README.md) accepts the public manifest as a potentially outdated snapshot, saves complete subject searches and checks the current draft at upload.
 All live measurements were public reads.
 We intercepted every simulated transfer.
 
@@ -87,16 +87,13 @@ A dropped git-annex link still accounted for a path, and the matching SHA-256 ke
 **Both offline experiments missed a conflict introduced after the snapshot.** A fresh search found it.
 The uploader needs to check for changes even when the local inventory is intact.
 
-### How should the organizer respond?
+### Which checks did the prototype require?
 
-The organizer should tell the user which subject and snapshot it checked.
-It should preserve the CLI's [three independent settings](../README.md#what-changes-if-users-choose-warnings).
-Different recorded IDs indicate a conflict.
-A known recording without a usable ID calls for restoring the file or checking its metadata.
-An incomplete list of paths leaves a different question open, whether a recording is missing entirely.
-When the inventory is missing or damaged, the organizer should stop by default, identify the missing evidence and suggest `--archive-lookup` for a public draft.
-If the missing evidence concerns unpublished work, the user also needs to restore or reconcile that work.
-No request should happen automatically during organization.
+The prototype treated any missing or damaged inventory as a reason to stop and required an explicit lookup to acquire a replacement.
+An unpublished recording that disappeared still needed to be restored locally.
+The [three independent controls](../README.md#what-changes-if-users-choose-warnings) distinguish conflicting IDs, missing IDs and missing paths.
+The [implemented CLI](../README.md#when-should-i-check-the-draft) also tries an anonymous manifest request by default.
+Sending a subject pattern still requires permission.
 
 ## How much could this change the four workflows?
 

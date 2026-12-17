@@ -4,14 +4,17 @@ This audit examines how DANDI can keep recordings for different subjects apart w
 We used public records from DANDI datasets, called Dandisets, to test folder choices.
 With synthetic NWB files, we also tested what `dandi organize` copies and when `dandi upload` would start a transfer.
 
-**A complete Git checkout let the organizer add [52 sessions in a row](final_audit/local_cost/README.md) without contacting the archive.** The Dandiset was registered and the subject label could represent more than one ID.
-Every addition went to the right folder.
-The 52 commands took a median of 1.301 seconds in one Python process.
-The organizer never reopened an earlier recording.
+**The proposed organizer placed [all 52 new sessions](final_audit/manifest_cli/README.md) in the right folder, even when the local copy contained only a Dandiset description.** The earlier default stopped all 52 additions.
+The new version uses the public draft's file list, called a manifest, to find earlier recordings and recover the original folder spelling.
+In our replay of Dandiset 001203, each request for the manifest included the Dandiset ID and omitted the incoming subject label.
 
-**The uploader caught a conflict that appeared after organization.** When we added a recording for another ID to the simulated draft, [the uploader stopped the entire selection](final_audit/upload/README.md) before the first transfer.
-Checking one new recording still took one asset request.
-For 52 recordings of one subject in a single command, the number of asset requests dropped from 52 to one.
+**A manifest can miss a recent change.** We simulated a draft edit that changed the participant ID of an earlier recording.
+Both the default command and `--allow-archive-lookup` grouped different IDs because the manifest still appeared complete.
+`--force-latest` checked the current draft and stopped the addition.
+
+**The uploader checks the draft again.** It [caught all six conflicts](final_audit/manifest_cli/README.md#what-does-the-uploader-catch) when the simulated draft stayed stable and returned every page.
+It missed a change made while it was reading the next page.
+We intercepted transfers before any files left the machine.
 
 **A folder name can be misleading even when it contains only letters and digits.** The organizer stopped all 101 simulated additions where the incoming ID matched the folder name but differed from every recorded subject ID inside.
 The separate validator already warned about the earlier files.
@@ -57,10 +60,13 @@ When we required the organizer to establish that list offline in a copy without 
 
 ### How often could a returning subject reuse the right folder?
 
-**In a copy without Git or a draft search, the organizer stopped 5,977 otherwise correct returns in 10,538 simulations.** We supplied the same recorded IDs in both [workflow tests](final_audit/inventory_workflows/README.md).
+**Knowing which recordings were already present allowed 5,977 more correct returns in 10,538 simulations.** We supplied the same recorded IDs in both [workflow tests](final_audit/manifest_cli/README.md#what-could-full-coverage-change-in-the-four-workflows).
 In the first, we gave the organizer the list of earlier paths.
-In the second, we asked it to establish whether the list was complete in a nonempty copy without Git or a draft search.
+In the second, we asked it to establish whether the list was complete in a nonempty offline copy without Git, a manifest or a saved search.
+Supplying the paths also led to 27 more cases where one ID ended up in two folders.
 Neither test grouped a returning subject with another ID.
+These results show what a complete list can enable.
+They do not measure how often a public manifest is current.
 
 | What we added | Trials | Correct reuse with paths supplied | Correct reuse in the offline copy | Split in the offline copy | Stopped in the offline copy |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -76,7 +82,7 @@ The [comparison with earlier IDs withheld](final_audit/workflows/README.md) show
 
 ### What happens as a Dandiset grows?
 
-**Starting with all the recordings in one batch avoided the inventory problem in all 637 growth simulations.** The same subjects arrived one recording at a time in a second test.
+**Starting with all the recordings in one batch avoided the inventory problem in all 637 growth simulations.** The same subjects arrived one recording at a time in a second test without Git or a saved inventory.
 The organizer assigned every recording to the same folder as the batch in 395 simulations.
 It could not establish a complete inventory after the first addition in the other 242.
 In a separate test of a new subject in each of 637 existing drafts, 430 got a new folder offline and reused it on the next addition.
@@ -90,40 +96,46 @@ If any incoming subject, session, tissue sample, slice or cell label is ambiguou
 If all labels are plain, containing only letters and digits, a missing folder can still hide a conflict.
 Use `--identity-check plain inventory error` to extend the requirement to those labels.
 
-- **Organize offline in a [complete Git checkout](final_audit/local_inventory/README.md).** The organizer checks the last commit, the index and visible recordings, including new ones.
-  A git-annex link counts as a path even when its content is dropped.
-  Restore missing tracked paths before adding recordings.
-- **Keep earlier IDs available.** Read each locked git-annex link while the content is present.
-  The [local caches](final_audit/lifecycle/README.md) can then verify a known recording after its content is dropped.
-  Neither cache can reveal a missing folder.
-- **In a copy without Git**, use `dandi organize --archive-lookup` to check a public draft.
-  The organizer makes no draft requests by default.
-  Keep unpublished additions together, since a draft search cannot find a recording held only in someone else's copy.
+- **Keep the Dandiset description with the files.** For a public draft, even a minimal `dandiset.yaml` containing its identifier enables a best-effort manifest request.
+  The organizer also tries this in a Git checkout and on a dry run.
+  A saved manifest, a saved search for the subject or a [complete Git checkout](final_audit/local_inventory/README.md) can support offline additions if the request fails.
+- **Keep earlier IDs available.** A git-annex link counts as a path even when its content is dropped.
+  Reading the locked link while the content is present lets the [local caches](final_audit/lifecycle/README.md) retain verified IDs after a drop.
+  A matching path and SHA-256 checksum can also connect a dropped link with archive metadata.
+  Someone can edit those IDs independently of the NWB file.
+- **Choose when to search the draft.** `dandi organize --allow-archive-lookup` permits a search when paths or IDs are missing or saved records disagree.
+  Use `--force-latest` to require a current check even if the manifest looks complete.
+  Both options let the organizer send a pattern derived from the incoming subject ID.
+  Restore missing local additions separately, since an archive search cannot recover unpublished work.
 - **Upload the new files together when possible.** The uploader checks the current draft on the chosen archive and reuses each subject listing to check the proposed filenames.
   It can warn about a possible split if the subject ID agrees but an existing folder has a different spelling.
   The draft can still change after the check.
 
 The [three independent controls](final_audit/README.md) distinguish conflicting IDs, unverifiable IDs and a potentially incomplete list of paths.
-In [41 tests of the organizer](final_audit/local_inventory/README.md), the proposed default allowed one incorrect grouping, involving entirely plain labels.
+In [41 tests without a manifest](final_audit/local_inventory/README.md), the organizer allowed one incorrect grouping, involving entirely plain labels.
 It stopped all six earlier cases where a missing folder hid a conflicting ID behind an ambiguous label.
 Lowering only the inventory error to a warning let all six through.
 
 **The public draft helped when a matching link was present.** In [ten live tests across seven public drafts](final_audit/public/README.md) with no local IDs, the organizer accepted five matches and stopped five conflicts, using one request per test.
 Only two tests used an independently sourced checksum.
-The [current revision reproduced those decisions offline](final_audit/local_inventory/README.md#did-the-upload-changes-affect-offline-placement) with saved metadata.
+The [upload revision reproduced those decisions offline](final_audit/local_inventory/README.md#did-the-upload-changes-affect-offline-placement) with saved metadata.
 
-## Could a saved list of recordings help without Git?
+## How much does the organizer download?
 
-**A [prototype that saved one subject search](final_audit/manifest/README.md) placed 52 new sessions offline.** The proposed CLI currently repeats the search each time a user selects `--archive-lookup`.
-Saving that response would avoid 51 requests for a subject whose earlier recordings fit on one page.
-Checking the saved list added about 90 ms of local work across the 52 commands in the replay.
+**In [52 separate additions](final_audit/manifest_cli/README.md), the organizer downloaded the manifest once and checked for changes 51 times.** Each later request returned no body.
+For this subject in Dandiset 001203, downloading all 706 asset records once took 1,148,808 bytes.
+Forcing a search on each addition took 105,976 bytes in total because each response contained only two earlier recordings and used compression.
+These counts come from replaying [saved public responses](final_audit/manifest_live/README.md).
+They exclude HTTP headers.
 
-DANDI also provides a downloadable list of files and metadata called `assets.jsonld`.
-In [Dandiset 001203](final_audit/manifest_live/README.md), it agreed with the draft on all 706 paths and the recorded IDs.
-The list can lag behind draft edits.
-In [tests with simulated drafts](final_audit/manifest_upload/README.md), relying on that list alone at upload would have missed five of six conflicts.
-The proposed CLI caught all six in stable, complete listings.
-It missed an edit made to an earlier page while it read the next page.
+**If the manifest was unavailable and the user allowed searches, one search was enough for all 52 additions.** The organizer reused the saved answer for the next 51 commands.
+It still tried to refresh the manifest each time.
+The [prototype study](final_audit/manifest/README.md) compares saving a subject search with downloading and checking the entire draft.
+
+**In [four live previews](final_audit/manifest_check/README.md), the CLI made one anonymous request per command.** The initial manifest request took 734 ms and the next check took 247 ms, even though the response contained no body.
+A forced search for the public subject took 304 ms.
+The fourth preview stopped on a conflict we introduced locally.
+All four used Dandiset 001203, and the earlier participant IDs on the archive agreed with the incoming ID.
 
 ## What does verification cost?
 
@@ -131,10 +143,11 @@ Checking every occupied subject folder [roughly tripled the number of earlier re
 In [tests with small synthetic NWB files](final_audit/annex/README.md), the extra command time to check a plain folder with 100 recordings was 1.397 seconds with an empty cache, 80 ms with a warm cache and 47 ms after dropping the content.
 Verifying a link's checksum initially can require reading the entire file.
 
-In the [52-session test](final_audit/local_cost/README.md), the organizer made 1,378 cached ID checks in a registered Git checkout.
-In a copy without Git, all 52 ambiguous additions stopped offline.
-With simulated draft lookup in that copy, separate additions took a median of 0.782 seconds and one batch took 0.493 seconds.
-These timings exclude interpreter startup and network delays.
+In the [registered Git checkout](final_audit/manifest_cli/README.md#what-do-52-additions-cost), the organizer made 1,378 cached ID checks and placed all 52 recordings without reopening earlier files.
+Across those 52 commands, local time rose from 1.230 to 1.687 seconds, about 8.8 ms more per addition.
+The revised organizer made a second Git query to distinguish staged additions from committed paths.
+Each simulated network failure returned immediately.
+Actual connection delays can add to the local cost of every command.
 
 [Uploading each file separately](final_audit/upload/README.md) used 52 asset requests in both versions of the uploader.
 The revised uploader received 1,378 earlier metadata records as the simulated draft grew.
@@ -160,8 +173,10 @@ Each report describes the revision tested at that stage.
 
 | Question | Results | Methods and evidence |
 | --- | --- | --- |
+| What does the organizer send to the public archive? | [Four live previews](final_audit/manifest_check/README.md) | [Request details and timings](final_audit/manifest_check/results.json) |
+| How does the organizer use a public manifest? | [Repeated additions, conflicts and upload checks](final_audit/manifest_cli/README.md) | [Recorded commands](final_audit/manifest_cli/results/commands.csv) · [Missing and changing evidence](final_audit/manifest_cli/results/controls.csv) |
 | Can I organize offline in a registered checkout? | [What Git establishes](final_audit/local_inventory/README.md) | [52 separate additions](final_audit/local_cost/README.md) |
-| Could a saved manifest support offline additions? | [What a saved subject listing can do](final_audit/manifest/README.md) | [Public comparison](final_audit/manifest_live/README.md) · [Trust and freshness](final_audit/manifest_authority/README.md) · [Missing and changed files](final_audit/manifest/controls/README.md) |
+| Which alternatives did the prototype compare? | [What a saved subject listing can do](final_audit/manifest/README.md) | [Public comparison](final_audit/manifest_live/README.md) · [Trust and freshness](final_audit/manifest_authority/README.md) · [Missing and changed files](final_audit/manifest/controls/README.md) |
 | How much of an earlier search can the uploader reuse? | [Changes since organization](final_audit/manifest_upload/README.md) | [Observed checks](final_audit/manifest_upload/results/observations.csv) · [Modeled shortcuts](final_audit/manifest_upload/results/models.csv) |
 | What if the draft changes before upload? | [Conflicts and request counts](final_audit/upload/README.md) | [Decisions before transfer](final_audit/upload/results/trials.csv) |
 | What does the current CLI proposal change? | [Key results and commit guide](final_audit/README.md) | [Four workflows](final_audit/workflows/README.md) · [Error and warning controls](final_audit/controls/README.md) |
@@ -211,6 +226,10 @@ pixi run --locked python -m final_audit.manifest.coverage
 pixi run --locked python -m final_audit.manifest.cases
 pixi run --locked python -m final_audit.manifest.run
 pixi run --locked python -m final_audit.manifest_upload.run
+pixi run --locked python -m final_audit.manifest_cli.run
+pixi run --locked python -m final_audit.manifest_cli.cache
+pixi run --locked python -m final_audit.manifest_cli.workflows
+pixi run --locked python -B final_audit/manifest_check/run.py
 ```
 
 ### Run one part of the original study

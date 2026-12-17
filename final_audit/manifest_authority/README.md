@@ -5,7 +5,9 @@ This review asks when `dandi organize` and `dandi upload` can rely on `assets.js
 **A trusted manifest can support offline additions to a known snapshot.**
 It can reveal a folder missing from a local copy.
 It cannot tell the uploader whether someone added a conflicting recording five minutes ago.
-Keep archive searches opt-in during organization and check the target draft before uploading.
+The [revised organizer](../manifest_cli/README.md) attempts an anonymous manifest request by default.
+Only a subject search requires permission during organization.
+Upload checks the target draft separately.
 
 ## What can the organizer trust offline?
 
@@ -13,9 +15,10 @@ Keep archive searches opt-in during organization and check the target draft befo
 In [Dandiset 001203][tree], the [committed inventory][sidecar] contained 706 records.
 Its 83 NWB paths matched all 83 NWB symlinks in Git.
 [Retrieving the content][get] is a separate operation.
-The [proposed CLI][local] checks Git and visible paths without importing either `.dandi/assets.json` or the archive’s `assets.jsonld`.
+The [earlier implementation][local] checked Git and visible paths without importing either `.dandi/assets.json` or the archive’s `assets.jsonld`.
 
-For copies without Git, a future organizer could use a manifest under these conditions.
+For copies without Git, the [prototype](../manifest/README.md) explored a stricter policy than the implemented CLI.
+The following conditions describe how to check a manifest against an independent listing at acquisition.
 
 1. **Establish the source.** Save the complete download during an explicit lookup.
    Check the paths and IDs against an independent inventory covering the same scope, such as the complete draft API response for that subject.
